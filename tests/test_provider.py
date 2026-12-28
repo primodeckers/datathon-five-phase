@@ -13,6 +13,7 @@ def test_provider_contract(name, caplog):
     def handler(req):
         assert req.extensions["timeout"]["read"] == (90 if name == "ollama" else 45)
         body = json.loads(req.content)
+        assert "Archer AX12 V1" in req.content.decode()
         assert "secret" not in str(req.url) and "secret" not in req.content.decode()
         if name == "gemini":
             assert req.headers["x-goog-api-key"] == "secret"
