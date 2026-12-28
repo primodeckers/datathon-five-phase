@@ -1,6 +1,10 @@
-# Validação · Etapa 1
+[Copiloto de suporte](../README.md)　/　Etapa 1  ·  Validação
 
-## Resultado
+# <img src="../docs/visual/resultado.svg" width="30" alt=""> Resultados da triagem
+
+[Base de dados](../docs/dados.md)　·　[Plano de testes](../docs/testes.md)　·　[Reprodução](../docs/reproducao.md)
+
+## <img src="../docs/visual/resultado.svg" width="23" alt=""> Desempenho no teste reservado
 
 O classificador acertou **103 de 126 chamados** no teste reservado. Entre os 15 chamados técnicos, 12 foram identificados. Os outros três foram classificados como dúvida de serviço, reclamação e saudação, um em cada categoria. Houve três falsos positivos técnicos, provenientes de dúvida de produto, outros e saudação.
 
@@ -12,7 +16,7 @@ O classificador acertou **103 de 126 chamados** no teste reservado. Entre os 15 
 
 A referência sempre prevê a classe mais comum no treino, `suporte_tecnico` após o complemento de domínio. Por isso identifica todos os 15 casos técnicos da validação, mas também classificaria os 110 chamados restantes como técnicos.
 
-### T01 · Integridade dos dados
+## <img src="../docs/visual/dados.svg" width="23" alt=""> T01 · Integridade dos dados
 
 Dos 944 registros públicos, descartamos 102 duplicatas e oito registros com rótulos conflitantes. Após o particionamento, acrescentamos 30 chamados autorais somente ao treino. O teste de integração confirmou que nenhuma chave normalizada se repete. Consulte a [fonte e as limitações](../docs/dados.md).
 
@@ -29,11 +33,15 @@ Dos 944 registros públicos, descartamos 102 duplicatas e oito registros com ró
 | suporte_tecnico | 89 | 15 | 15 | 0,8000 |
 | **Total** | **613** | **125** | **126** | **0,8074 macro** |
 
-O grupo `outros` concentrou oito erros em 13 casos. Cinco foram classificados como reclamações. As métricas descrevem uma amostra sintética pequena e não estimam diretamente o desempenho em produção.
+> [!IMPORTANT]
+> O grupo `outros` concentrou oito erros em 13 casos. Cinco foram classificados como reclamações. As métricas descrevem uma amostra sintética pequena e não estimam diretamente o desempenho em produção.
 
-### T02 · Seleção e rastreamento
+## <img src="../docs/visual/testes.svg" width="23" alt=""> T02 · Seleção e rastreamento
 
 A grade comparou palavras (1–2) e caracteres dentro de palavras (3–5) com `C` em 1, 5 e 20. Escolhemos pelo F1 macro de validação, com desempate pelo recall técnico. Venceram palavras e `C=20`. A busca do limiar de roteamento maximizou o F1 binário técnico em validação, com preferência pelo menor limiar em empate. O resultado foi 0,20. Não ajustamos parâmetros com o teste reservado.
+
+<details>
+<summary>Consultar versões, execuções do MLflow e hash do arquivo</summary>
 
 | Referência local | Identificador |
 | --- | --- |
@@ -46,7 +54,9 @@ A grade comparou palavras (1–2) e caracteres dentro de palavras (3–5) com `C
 
 No experimento `triagem-suporte`, abrir `validation.json`, `test.json`, `selection.json` e `manifest.json` da execução selecionada. Os JSONs de avaliação contêm as matrizes de confusão com linhas reais e colunas previstas. Cada treino gera IDs próprios. O hash do arquivo do modelo também muda porque o pacote inclui o ID da execução.
 
-### T03 · Inferência e reprodução
+</details>
+
+## <img src="../docs/visual/reproducao.svg" width="23" alt=""> T03 · Inferência e reprodução
 
 No Windows com Python 3.12.10, scikit-learn 1.8.0, MLflow 3.19.0 e semente 42, os **39 testes locais e 2 de integração** passaram. O ensaio isolado usou um clone sem ambiente virtual, dados, artefatos ou banco anteriores. A instalação via pip e a nova coleta produziram o mesmo manifesto. Os dois treinos tiveram as mesmas métricas e as mesmas 126 classificações no teste.
 
