@@ -1,18 +1,20 @@
-# Datathon · Fase 5 — Copiloto de suporte
+# ![Copiloto de suporte · MLET Datathon, fase 5](docs/visual/capa.svg)
 
-Uma API para classificar chamados, consultar um manual em PDF quando o problema for técnico e responder com a página usada como evidência. Um experimento em lote deve mostrar quando os dados recebidos mudam de perfil.
+[**Roteiro**](docs/roteiro.md)　·　[Arquitetura](docs/especificacao.md)　·　[Dados](docs/dados.md)　·　[Testes](docs/testes.md)　·　[Resultados](reports/validacao.md)
 
-**Etapa 1 · Triagem local** — a API classifica chamados em nove intenções e indica quando encaminhar para suporte técnico. A geração de respostas com PDF começa na [etapa 2](docs/roteiro.md). A triagem não depende de uma chave de LLM.
+“Como reiniciar o roteador?” e “Quero cancelar meu plano de internet” chegam pelo mesmo canal. A primeira pergunta pede uma orientação técnica. A segunda precisa ir para a equipe que cuida do contrato.
 
-## Resultados da triagem
+A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e devolve a categoria, a confiança e a versão do modelo. Na [próxima etapa](docs/roteiro.md), os chamados técnicos poderão receber uma resposta com a página do manual que sustenta a orientação.
+
+## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
 No teste reservado, a regressão logística com TF-IDF acertou **103 de 126** chamados (81,75%). O F1 macro foi **0,8074** e o recall de suporte técnico foi **80%** (12 de 15). A base é sintética. Consulte as [decisões de dados](docs/dados.md) antes de extrapolar os resultados.
 
-## Executar no Windows com PowerShell
+## <img src="docs/visual/terminal.svg" width="23" alt=""> Execução no Windows
 
 Use Git, Python 3.12.10 e dois terminais na raiz do clone. As dependências e os dados públicos requerem internet no primeiro uso. O download é verificado por SHA-256. O treinamento gera os artefatos locais que a API carrega ao iniciar.
 
-**Terminal 1 — instalar e iniciar o [MLflow local](http://127.0.0.1:5000).**
+### 01 · Instale as dependências e inicie o MLflow
 
 ```powershell
 git clone https://github.com/primodeckers/datathon-five-phase.git
@@ -24,7 +26,9 @@ $env:MLFLOW_ENABLE_TELEMETRY = "false"
 .\.venv\Scripts\python.exe -m mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlruns --workers 1
 ```
 
-**Terminal 2 — preparar dados, treinar, validar e iniciar a API.** Aguarde o servidor do primeiro terminal ficar disponível.
+### 02 · Treine o modelo e inicie a API
+
+Quando o [MLflow local](http://127.0.0.1:5000) abrir no navegador, execute os comandos em um segundo terminal, na pasta do projeto.
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
@@ -37,7 +41,9 @@ $env:MLFLOW_ENABLE_TELEMETRY = "false"
 & $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-No [Swagger](http://127.0.0.1:8000/docs), abra `POST /triagem`, clique em **Try it out** e execute os exemplos abaixo. O campo `modelo_versao` corresponde ao ID da execução `tfidf-logistica` no experimento `triagem-suporte`. Compare com `majoritaria` usando as métricas de validação.
+### 03 · Compare dois chamados no Swagger
+
+No [Swagger](http://127.0.0.1:8000/docs), abra `POST /triagem`, clique em **Try it out** e execute um exemplo de cada vez. Para conferir qual modelo respondeu, procure o valor de `modelo_versao` no experimento `triagem-suporte` do MLflow.
 
 | Corpo JSON | Categoria esperada | `tecnico` |
 | --- | --- | --- |
@@ -48,14 +54,10 @@ A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazi
 
 `GET /health` verifica o processo e `GET /ready` informa a versão ou retorna 503 se o modelo não estiver disponível. Em caso de 503, confira `ARTIFACT_DIR` (padrão `artifacts`), gere `triagem.joblib` e reinicie a API. Use somente artefatos locais de origem confiável. O serviço de inferência requer apenas `requirements.txt` e o modelo gerado. O MLflow pode ficar desligado durante a inferência.
 
-## Como vamos demonstrar o projeto
+> [!TIP]
+> Para comparar os modelos no MLflow, selecione `majoritaria` e `tfidf-logistica`. Use `validation_f1_macro` para dar o mesmo peso a cada uma das nove categorias.
 
-1. Um pedido de cancelamento segue para atendimento sem usar o modelo generativo.
-2. Uma dúvida sobre o roteador aciona a busca no manual. A resposta identifica a página que sustenta a orientação.
-3. Uma pergunta sem evidência recebe uma mensagem de limite. Uma tentativa de ignorar o manual é bloqueada.
-4. Uma simulação compara chamados de referência com um lote degradado. O relatório HTML do Evidently mostra quais distribuições mudaram.
-
-## Documentação
+## <img src="docs/visual/guia.svg" width="23" alt=""> Guia de leitura
 
 | Para consultar | Documento |
 | --- | --- |
@@ -66,6 +68,4 @@ A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazi
 | Ambiente, comandos previstos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
 
-## Entrega planejada
-
-As próximas etapas incluem pipeline RAG com guardrails, simulação de drift e relatório HTML, Dockerfile, arquitetura de nuvem, proteção de dados e vídeo STAR de cinco minutos.
+O [roteiro de entrega](docs/roteiro.md) também cobre a simulação de drift, o empacotamento com Docker, a proposta de nuvem, a proteção de dados e o vídeo de cinco minutos.

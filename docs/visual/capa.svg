@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" role="img" aria-labelledby="title desc">
+  <title id="title">Copiloto de suporte</title>
+  <desc id="desc">Datathon de Machine Learning Engineering, fase 5. Dois balões de conversa ligados por um circuito.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".4">
+      <stop stop-color="#0b1327"/><stop offset="1" stop-color="#151b3d"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#6854d5" stop-opacity=".55"/><stop offset="1" stop-color="#574bcb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mint" x2=".65" y2="1">
+      <stop stop-color="#c1ffee"/><stop offset="1" stop-color="#42dcbc"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".7" y2="1">
+      <stop stop-color="#d6caff"/><stop offset="1" stop-color="#8367ff"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#a8baff" opacity=".32"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="316" rx="26"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="316" fill="url(#ink)"/>
+    <ellipse cx="958" cy="162" rx="370" ry="325" fill="url(#light)"/>
+    <path d="M810 0H1200V316H625Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#a5aaff" opacity=".29">
+      <circle cx="964" cy="159" r="135"/><circle cx="964" cy="159" r="173"/>
+      <circle cx="964" cy="159" r="212" stroke-dasharray="3 7"/>
+      <path d="M650 314l174-174h370M787 0l103 103h360M700 0l215 215h285"/>
+    </g>
+    <g fill="#73f5d4">
+      <circle cx="791" cy="159" r="5"/><circle cx="1137" cy="159" r="5"/>
+      <path d="m1090 29 4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+    </g>
+    <path fill="#ffad82" d="m820 214 4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+    <g transform="rotate(-8 930 137)">
+      <path d="M881 63h113q25 0 25 25v76q0 25-25 25h-82l-34 26v-26q-22-1-22-25V88q0-25 25-25" fill="#4835a2" transform="translate(0 9)"/>
+      <path d="M881 63h113q25 0 25 25v76q0 25-25 25h-82l-34 26v-26q-22-1-22-25V88q0-25 25-25" fill="url(#violet)" stroke="#d9d4ff" stroke-width="2"/>
+      <path d="M886 101h93m-93 23h57m-57 23h36" fill="none" stroke="#352568" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(8 1012 186)">
+      <path id="bubble" d="M969 127h91q26 0 26 26v52q0 24-24 24h-4v25l-35-25h-54q-26 0-26-24v-52q0-26 26-26" fill="#176868" transform="translate(0 8)"/>
+      <path d="M969 127h91q26 0 26 26v52q0 24-24 24h-4v25l-35-25h-54q-26 0-26-24v-52q0-26 26-26" fill="url(#mint)" stroke="#cefff3" stroke-width="2"/>
+      <path d="m990 179 17 17 31-36" fill="none" stroke="#103b46" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <path d="M62 68h8l11-19h-8zm14 0h8l11-19h-8z" fill="#63f3ce"/>
+      <text x="108" y="66" fill="#87f6dc" font-size="18" font-weight="700" letter-spacing="3">MLET  /  DATATHON  •  FASE 5</text>
+      <text x="58" y="164" fill="#f5f8ff" font-size="71" font-weight="700" letter-spacing="-2.7">Copiloto de suporte</text>
+      <text x="63" y="222" fill="#c0cbe7" font-size="26">Triagem de chamados, RAG e observabilidade</text>
+      <path d="M64 263h45" stroke="#6cf1cc" stroke-width="5" stroke-linecap="round"/>
+      <path d="M120 263h19" stroke="#a38aff" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
