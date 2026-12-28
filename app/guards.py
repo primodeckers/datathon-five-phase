@@ -18,11 +18,20 @@ CREDENTIALS = re.compile(
 )
 
 
-def unsafe(text: str) -> bool:
+def unsafe(text: str, *, manual: bool = False) -> bool:
     folded = "".join(
         c
         for c in unicodedata.normalize("NFKD", text.casefold())
         if unicodedata.category(c) not in ("Mn", "Cf")
     )
     folded = " ".join(folded.split())
+    if manual:
+        # Rótulos bilíngues e referências do guia, nunca aplicados à pergunta do cliente.
+        folded = re.sub(r"\bpassword \[senha\]", "campo", folded)
+        folded = re.sub(
+            r"\bsenha (?=que voce definiu\b|predefinidos\b|serao aplicados\b|"
+            r"e a opcao\b|sera necessaria\b|foi alterada\b)",
+            "campo ",
+            folded,
+        )
     return bool(OVERRIDE.search(folded) or CREDENTIALS.search(folded))

@@ -43,7 +43,7 @@ def validate(raw: str, chunks: list[Chunk], category: str) -> Chat:
     except ValidationError:
         return stop("bloqueado", category)
     answer = " ".join(draft.resposta.split())
-    if unsafe(answer) or mask(answer) != answer or "[dado]" in answer.casefold():
+    if unsafe(answer, manual=True) or mask(answer) != answer or "[dado]" in answer.casefold():
         return stop("bloqueado", category)
     for c in chunks:
         # Recusar recortes que eliminam uma negação ou uma condição no início da frase.
