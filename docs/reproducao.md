@@ -2,13 +2,13 @@
 
 # <img src="visual/reproducao.svg" width="30" alt=""> Como reproduzir o projeto
 
-Para repetir a triagem em um clone limpo, siga o [passo a passo do README](../README.md). Depois, compare os números com o [relatório da primeira etapa](../reports/validacao.md).
+Para repetir a triagem e o chat em um clone limpo, siga o [passo a passo do README](../README.md). Depois, compare os números com o [relatório de validação](../reports/validacao.md).
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Ambiente local
 
 - Git e Python 3.12.10. Docker e a escolha da imagem base entram na etapa 4.
 - `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow e testes. Evidently entra na etapa 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
-- Versionar `.env.example` somente com nomes e exemplos inertes. Injetar `GEMINI_API_KEY` em tempo de execução e fixar o identificador do modelo em `LLM_MODEL`. Acesso à rede é necessário para obter dados, dependências, embeddings e usar o LLM real.
+- Para o chat local, mantenha o Ollama em execução. A instalação inicial busca bibliotecas, dados públicos e pesos pela internet. Depois disso, a consulta ao Brisa R1 com o Gemma roda localmente.
 - Separar `data/`, `artifacts/` e `mlruns/` locais de `reports/` público. Excluir material privado no `.gitignore` e no `.dockerignore`. Manter apenas arquivos explicitamente revisados nos relatórios.
 
 ## <img src="visual/testes.svg" width="23" alt=""> Conferência da triagem
@@ -36,23 +36,50 @@ Os diagramas da API e do chat e o gráfico de divisão dos dados saem de [um ger
 
 Confira se cada ponto luminoso segue a seta correspondente e se a legenda representa o estado atual do código. O teste compara as figuras salvas com a saída do gerador.
 
-## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para as próximas etapas
+## <img src="visual/guia.svg" width="23" alt=""> Manual, índice e chat
 
-> [!NOTE]
-> Os módulos de indexação e drift, o chat e a imagem Docker ainda estão no roteiro. Os comandos a seguir descrevem como pretendemos executá-los.
-
-<details>
-<summary>Etapas 2 e 3 · Manual, chat e relatório de drift</summary>
+O [PDF do Brisa R1](manual/brisa-r1.pdf) já está no repositório. Para conferir a geração e reconstruir o índice, execute na raiz, com as dependências de desenvolvimento instaladas.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.build_manual
+git diff --exit-code -- docs/manual/brisa-r1.pdf
 & $python -m scripts.build_index
-& $python -m scripts.drift --seed 42 --output reports/drift.html
-Invoke-RestMethod "$api/chat" -Method Post -ContentType "application/json" -Body $body
-& $python -m pytest -m live
+Get-Content artifacts/index.json
 ```
 
-Os testes `live` usarão o provedor real e poderão gerar cobrança. Os de integração usarão um provedor simulado. Nunca colocar credenciais em arquivos versionados.
+O primeiro preparo baixa o [E5 quantizado](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78) e o tokenizador para `artifacts/e5/`. O [encoder](../app/embeddings.py) confere os dois hashes. O manifesto vincula `manual.npy` ao PDF, aos trechos e à revisão do E5. Ao mudar o manual, gere o índice de novo e reinicie a API. Se um peso estiver corrompido, remova apenas o arquivo afetado e repita a indexação.
+
+### Escolha do provedor
+
+Copie `.env.example` para `.env` na primeira execução. Variáveis já definidas no processo têm prioridade. Reinicie a API depois de mudar a configuração.
+
+| Opção | Configuração |
+| --- | --- |
+| [Ollama local](https://docs.ollama.com/api/chat) | `LLM_PROVIDER=ollama` e `LLM_MODEL=gemma3:12b`. Execute `ollama pull gemma3:12b` e confira com `ollama list`. A API acessa `127.0.0.1:11434`. |
+| [Gemini](https://ai.google.dev/api/generate-content) | `LLM_PROVIDER=gemini`, `LLM_MODEL` com o identificador do modelo habilitado e `GEMINI_API_KEY` apenas no ambiente local. Selecione um modelo compatível com JSON. |
+
+> [!IMPORTANT]
+> O Gemini recebe a pergunta tratada e os trechos selecionados. Pode haver cobrança. O ensaio publicado usou o Ollama local. Não há troca automática de provedor.
+
+### Avaliação com o modelo escolhido
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.evaluate_chat dev
+& $python -m pytest -q -s -m live
+```
+
+A bateria `live` usa a FastAPI no próprio processo, o classificador salvo, o FAISS e a API real do modelo. A saída mostra IDs, páginas, decisões e contagens. Para repetir a chamada pelo servidor com o corpo do exemplo anterior, use `Invoke-RestMethod "$api/chat" -Method Post -ContentType "application/json" -Body $body`.
+
+## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para as próximas etapas
+
+<details>
+<summary>Etapa 3 · Relatório de drift</summary>
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.drift --seed 42 --output reports/drift.html
+```
 
 </details>
 
