@@ -7,3 +7,11 @@
 - O repositório é público. Preserve a exclusão de `docs/intuctions/`. Mantenha fora do Git e da imagem Docker as credenciais, os materiais do curso, dados brutos, registros locais do MLflow e artefatos temporários. Revise o conteúdo do HTML do Evidently antes de publicá-lo.
 - No fim de **cada etapa do roteiro**, rode as verificações acumuladas, registre as evidências e atualize a lista de tarefas. Revise `git log --oneline @{upstream}..HEAD` e o diff completo da etapa. No PowerShell, use aspas simples em `'@{upstream}..HEAD'`.
 - Faça um push por etapa concluída para o ramo de trabalho, inicialmente `git push origin main`. Confira a sincronização com `git fetch origin` e `git status -sb`. Se houver divergência, examine o histórico antes de integrar. Preserve os commits intermediários, sem squash ou push forçado.
+
+## Documentação
+
+- Escreva em português brasileiro, com frases diretas e exemplos de atendimento. Comece pelo que o leitor quer descobrir. Descreva decisões e limites com dados, sem slogans, elogios ao projeto ou fórmulas de apresentação.
+- Separe o que já funciona das propostas das próximas etapas. Ao publicar uma métrica, informe a divisão, o tamanho da amostra e como reproduzir o resultado.
+- Nos guias em `docs/` e `reports/`, inclua um link de volta ao README e identifique o assunto no cabeçalho. Reutilize os ícones de `docs/visual/` com 30 px no título e 23 px nas seções. Use `alt=""` para ícones decorativos. Reserve os destaques do GitHub para decisões, limitações e próximos passos.
+- Desenhe a arquitetura em SVG **estático**. Use o fundo azul-escuro, verde-menta para o fluxo principal, lilás para treino ou geração e coral para interrupções. Combine luz, sombra e contraste com setas fixas e rótulos legíveis. Não use animações, scripts ou recursos externos. Escreva uma descrição alternativa que explique o fluxo.
+- Antes de publicar, confira a renderização, o tamanho dos textos e o sentido das setas. Rode `python -m pytest tests/test_docs.py` para testar os vínculos locais e os vetores.
