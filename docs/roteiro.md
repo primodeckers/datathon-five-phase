@@ -1,0 +1,113 @@
+# Roteiro de desenvolvimento
+
+**Ponto de partida** — planejamento concluído. A próxima tarefa é **1.01**. As quatro etapas seguem a ordem do enunciado. A preparação e a entrega do vídeo estão incluídas na etapa 4.
+
+Cada linha corresponde a um pequeno commit previsto, com o teste do comportamento que introduz. Se uma linha crescer, dividi-la antes de começar. Atualizar o checklist ao longo da execução e fazer **um push no fechamento de cada etapa**. A ordem dos itens representa as dependências. Os IDs T01–T12 remetem ao [plano de testes](testes.md).
+
+| Etapa | Previsão inicial para uma pessoa | Resultado que libera a próxima etapa |
+| --- | ---: | --- |
+| 0. Planejamento | Concluído | Escopo, especificação, testes, reprodução e estratégia Git publicados juntos |
+| 1. Triagem, API e tracking | 3–4 dias | Mesmo classificador no MLflow e na API |
+| 2. IA generativa e RAG | 4–5 dias | Resposta técnica fundamentada e recusa segura demonstradas |
+| 3. Observabilidade e validação | 2 dias | Rejeição de entradas inválidas e drift comprovado no HTML |
+| 4. Docker, nuvem e governança | 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
+
+Reservar mais um dia para imprevistos. A estimativa de 12–15 dias úteis com reserva é interna. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
+
+## Etapa 0 · Planejamento
+
+- [x] Registrar [regras de commits e publicação](../AGENTS.md).
+- [x] Mapear os cinco critérios para [contratos e decisões técnicas](especificacao.md).
+- [x] Definir [testes](testes.md) e [reprodução](reproducao.md).
+- [x] Ordenar o trabalho, as verificações e os entregáveis.
+
+## Etapa 1 · Triagem, API e tracking
+
+**Objetivo** — classificar um chamado enviado pelo Swagger e localizar no MLflow a execução que gerou a previsão.
+
+- [ ] **1.01** `chore: protege arquivos locais` — excluir credenciais, dados, ambientes, pesos, índices, bancos e logs. Conferir com `git check-ignore` e preservar o HTML de entrega.
+- [ ] **1.02** `build: fixa o ambiente Python` — criar dependências de execução e desenvolvimento, ambiente de exemplo e teste de importação.
+- [ ] **1.03** `ci: executa testes locais no GitHub` — automatizar a suíte sem rede externa durante os testes e sem credenciais.
+- [ ] **1.04** `docs(dados): registra a fonte escolhida` — confrontar a base candidata com os critérios da especificação. Conferir licença, idioma, classes, volume e mensagens técnicas. Registrar também o manual e o provedor pretendidos e verificar como obter acesso.
+- [ ] **1.05** `feat(dados): verifica a base pública` — implementar obtenção em revisão fixa, conferência de hash e validação do esquema.
+- [ ] **1.06** `feat(dados): prepara o texto do chamado` — extrair a entrada, normalizar e remover dados pessoais sem incluir a resposta do atendente.
+- [ ] **1.07** `feat(dados): separa os conjuntos` — tratar duplicatas e gerar um manifesto reproduzível das divisões. Verificar T01.
+- [ ] **1.08** `feat(treino): mede a classe majoritária` — criar a referência com as métricas comuns.
+- [ ] **1.09** `feat(treino): treina a triagem textual` — ajustar TF-IDF e regressão logística. Selecionar os parâmetros na validação.
+- [ ] **1.10** `feat(mlflow): registra os experimentos` — executar os dois modelos com a mesma divisão e comparar os resultados no painel local.
+- [ ] **1.11** `feat(treino): exporta o modelo selecionado` — congelar o limiar, avaliar no teste reservado e salvar o pipeline associado à execução. Verificar T02.
+- [ ] **1.12** `feat(api): expõe a triagem` — carregar o modelo, validar o corpo básico e implementar `POST /triagem`. Verificar T03.
+- [ ] **1.13** `feat(api): informa a saúde do serviço` — disponibilizar `/health` e `/ready`, inicialmente para o classificador.
+- [ ] **1.14** `docs: registra resultados da triagem` — documentar comandos testados, distribuição, comparação, erros por classe e execução escolhida.
+
+**Fechamento 1** — refazer treino e inferência, conferir T01–T03, mostrar dois chamados de categorias diferentes no Swagger e confirmar acurácia e F1 no MLflow. Atualizar o roteiro e enviar os commits.
+
+## Etapa 2 · IA generativa, RAG e guardrails
+
+**Objetivo** — resolver apenas o que o manual sustenta. Priorizar esta etapa porque concentra 30% da avaliação.
+
+- [ ] **2.01** `docs(rag): prepara o manual de suporte` — versionar a fonte do manual e o processo para gerar um PDF com páginas estáveis.
+- [ ] **2.02** `test(rag): anota perguntas e fontes` — separar exemplos de desenvolvimento e bateria final com páginas e comportamentos esperados.
+- [ ] **2.03** `feat(rag): extrai páginas do PDF` — validar arquivo, texto e metadados de origem.
+- [ ] **2.04** `feat(rag): divide o manual em trechos` — aplicar a divisão por página com IDs estáveis. Verificar T06.
+- [ ] **2.05** `feat(rag): indexa o manual no FAISS` — gerar embeddings locais e guardar o manifesto do índice.
+- [ ] **2.06** `feat(rag): recupera evidências` — medir Hit@3 em desenvolvimento e calibrar a abstenção. Verificar T07.
+- [ ] **2.07** `feat(seguranca): filtra instruções indevidas` — validar pergunta e contexto antes da geração.
+- [ ] **2.08** `feat(privacidade): restringe o envio externo` — reutilizar a limpeza local e testar o conteúdo exato enviado ao cliente simulado.
+- [ ] **2.09** `feat(rag): integra o gerador` — criar o adaptador do provedor, prompt versionado, limites e tratamento de indisponibilidade.
+- [ ] **2.10** `feat(rag): valida as fontes da resposta` — rejeitar saída insegura e citações incompatíveis. Verificar T08–T09.
+- [ ] **2.11** `feat(api): roteia o chat pela triagem` — conectar `/chat` ao classificador, à busca e ao gerador, com encaminhamento e abstenção. Verificar T05.
+- [ ] **2.12** `feat(api): verifica dependências do chat` — atualizar `/ready` e cobrir falhas sem afetar `/triagem`. Verificar T10.
+- [ ] **2.13** `test(rag): avalia o fluxo completo` — executar os 25 casos finais e separar erros de classificação, recuperação e geração.
+- [ ] **2.14** `docs: registra evidências do chat` — salvar contagens, fontes conferidas e limitações do ensaio real.
+
+**Fechamento 2** — demonstrar resposta com página, bloqueio, encaminhamento e falta de evidência. Conferir T05–T10, resultados reais e ausência de dados pessoais nos registros. Atualizar o roteiro e enviar os commits.
+
+## Etapa 3 · Observabilidade, drift e validação
+
+**Objetivo** — impedir entradas inválidas e mostrar, com um experimento controlado, como uma mudança nos chamados aparece no relatório.
+
+- [ ] **3.01** `feat(api): aplica limites aos chamados` — compartilhar o esquema estrito dos POSTs e sanitizar os erros 422. Verificar T04.
+- [ ] **3.02** `feat(obs): registra decisões sem conteúdo` — medir duração, status e versão com um identificador de requisição. Repetir T09.
+- [ ] **3.03** `feat(drift): extrai sinais da triagem` — gerar somente os atributos agregáveis definidos na especificação.
+- [ ] **3.04** `feat(drift): constrói o lote de controle` — dividir dados de referência e controle em grupos disjuntos, preservando o teste reservado do classificador.
+- [ ] **3.05** `feat(drift): simula degradação` — copiar o controle e substituir, inicialmente, 70% das mensagens por códigos curtos com semente fixa. Registrar as contagens.
+- [ ] **3.06** `feat(drift): gera o relatório Evidently` — aplicar a mesma configuração ao controle e ao lote alterado. Registrar testes, limiares e colunas sinalizadas. Verificar T11.
+- [ ] **3.07** `docs(drift): publica o HTML revisado` — entregar `reports/drift.html` do lote alterado e uma comparação com o controle. Revisar o HTML inclusive dados incorporados.
+
+**Fechamento 3** — repetir T01–T11. Se o controle disparar, investigar amostragem, tamanho e variabilidade. Se a alteração passar despercebida, conferir a transformação e os atributos. Registrar ajustes sem editar manualmente os resultados. Abrir o HTML, explicar o sinal e a ação sugerida, atualizar o roteiro e enviar os commits.
+
+## Etapa 4 · Docker, nuvem, governança e entrega
+
+**Objetivo** — permitir que outra pessoa execute o projeto e confira cada item da avaliação.
+
+- [ ] **4.01** `build: restringe o contexto Docker` — criar `.dockerignore` e conferir arquivos que entram na construção.
+- [ ] **4.02** `build: empacota a FastAPI` — criar `Dockerfile` com dependências fixadas, usuário sem privilégios e diretório de artefatos configurável.
+- [ ] **4.03** `test(docker): verifica a API empacotada` — iniciar o contêiner do zero, montar artefatos somente para leitura e validar as rotas. Verificar T12.
+- [ ] **4.04** `docs: desenha a arquitetura de nuvem` — explicar no README o tráfego, as réplicas, o carregamento dos artefatos, a escala, os segredos e a reversão.
+- [ ] **4.05** `docs: descreve privacidade por design` — mostrar no README quais dados entram, o que sai para o LLM, retenção, acesso e riscos residuais. Vincular a T09.
+- [ ] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
+- [ ] **4.07** `docs: finaliza a demonstração STAR` — ensaiar, gravar e conferir vídeo e permissões. Registrar a referência conforme o canal de entrega da turma.
+
+**Fechamento 4** — verificar a lista abaixo, atualizar o roteiro, enviar os commits e testar os links do GitHub sem depender de caminhos locais. Registrar o SHA publicado para a submissão.
+
+## Vídeo de 5 minutos
+
+| Tempo | STAR | Tela e mensagem |
+| --- | --- | --- |
+| 0:00–0:30 | Situação | Mostrar dois chamados. Explicar o custo de mandar uma cobrança para um assistente técnico. |
+| 0:30–0:55 | Tarefa | Mostrar o fluxo e explicar quando a resposta deve se limitar ao PDF. |
+| 0:55–1:40 | Ação | Exibir a comparação no MLflow e explicar F1 macro, acurácia e uma confusão relevante. |
+| 1:40–2:55 | Ação | Mostrar o contêiner e o Swagger local. Executar triagem, pergunta técnica e comparação da fonte com o PDF aberto. |
+| 2:55–3:35 | Ação | Demonstrar uma tentativa bloqueada e um 422. Explicar o tratamento anterior ao envio externo. |
+| 3:35–4:25 | Resultado | Abrir o HTML do Evidently, comparar com o controle, apontar uma coluna alterada e a ação de investigação. |
+| 4:25–5:00 | Resultado | Apresentar métricas reais da bateria, uma limitação, a proposta de escala e o caminho para reproduzir. |
+
+## Conferência da entrega
+
+- [ ] Código de preparação, treino, API, RAG e drift presente no repositório público.
+- [ ] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
+- [ ] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
+- [ ] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
+- [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
+- [ ] A entrega não depende da pasta privada de aulas. O histórico público e os arquivos de entrega foram revisados.
