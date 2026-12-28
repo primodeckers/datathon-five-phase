@@ -116,6 +116,8 @@ R02 também admite a página 101. Em R07, o modelo escolheu a segunda página re
 
 ### Validação complementar
 
+No fechamento em `0dfff84`, passaram **164 testes locais, 4 de integração e 1 ensaio com o modelo real**. As verificações do Ruff e a comparação das figuras com o gerador também passaram.
+
 Nos testes por HTTP, “Como reiniciar o roteador?” inicialmente retornou o agendamento. A partir de `690cc8e`, a consulta curta pede o procedimento imediato na busca local. Com Uvicorn e as dependências de inferência, conferimos as páginas 99, 94 e 35 para reinício imediato, agendamento e troca da senha do Wi-Fi. O Swagger e `/ready` retornaram 200, e os quatro exemplos de `/chat` no README produziram as decisões esperadas.
 
 T04 verifica os limites nos dois POSTs. T05–T07 cobrem roteamento, integridade do documento e recuperação. T08–T10 verificam bloqueios, referências inválidas, mascaramento no cliente simulado e respostas 503 e 504 sem interromper a triagem.
