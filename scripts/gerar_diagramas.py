@@ -166,7 +166,7 @@ def consulta():
     entradas = [
         ("Entrada", "POST /chat", "Validação e filtros", "mascara"),
         ("Triagem", "A classe é técnica", "e a confiança basta?", "modelo"),
-        ("Busca no manual", "O FAISS encontrou um", "trecho sobre o assunto?", "busca"),
+        ("Guia do Archer AX12", "A busca no FAISS trouxe", "evidência suficiente?", "busca"),
         ("Geração", "O LLM usou só os trechos", "e citou uma fonte válida?", "arquivo"),
     ]
     saidas = [
@@ -199,7 +199,7 @@ def consulta():
         )
     )
     return figura(
-        "Quando o chat consulta o manual",
+        "Quando o chat consulta o guia da TP-Link",
         "A triagem decide se é preciso buscar evidências antes de chamar o modelo generativo.",
         556,
         partes,

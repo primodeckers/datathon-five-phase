@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 556" width="1200" height="556" role="img" aria-labelledby="titulo descricao">
-  <title id="titulo">Quando o chat consulta o manual</title>
+  <title id="titulo">Quando o chat consulta o guia da TP-Link</title>
   <desc id="descricao">A triagem decide se é preciso buscar evidências antes de chamar o modelo generativo.</desc>
   <defs>
     <linearGradient id="azul" x2="1" y2="1">
@@ -32,7 +32,7 @@
     }
   </style>
   <rect width="1200" height="556" rx="18" fill="url(#azul)"/>
-  <text x="40" y="46" text-anchor="start" font-size="26" font-weight="700" fill="white">Quando o chat consulta o manual</text>
+  <text x="40" y="46" text-anchor="start" font-size="26" font-weight="700" fill="white">Quando o chat consulta o guia da TP-Link</text>
   <text x="40" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#CDDCF7">A triagem decide se é preciso buscar evidências antes de chamar o modelo generativo.</text>
   <circle cx="1000" cy="40" r="6" fill="#4CC38A"/><text x="1014" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">implementado</text>
   <rect x="20" y="94" width="1160" height="195" rx="14" fill="white" fill-opacity=".04" stroke="white" stroke-opacity=".16"/>
@@ -110,9 +110,9 @@
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone busca" style="--inicio:-1.6s" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0m-2 5 6 6"/>
     </g>
-    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Busca no manual</text>
-    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">O FAISS encontrou um</text>
-    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">trecho sobre o assunto?</text>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Guia do Archer AX12</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">A busca no FAISS trouxe</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">evidência suficiente?</text>
   </g>
   <g class="bloco" transform="translate(628 362)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
