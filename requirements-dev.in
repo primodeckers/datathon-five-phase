@@ -1,6 +1,6 @@
 -c requirements.txt
 mlflow>=3,<4
-httpx
+httpx2
 pytest
 pytest-socket
 ruff
