@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" role="img" aria-labelledby="title desc">
   <title id="title">Copiloto de suporte</title>
-  <desc id="desc">Datathon de Machine Learning Engineering, fase 5. Dois balões de conversa ligados por um circuito.</desc>
+  <desc id="desc">Datathon de Machine Learning Engineering. Dois balões de conversa ligados por um circuito.</desc>
   <defs>
     <linearGradient id="ink" x2="1" y2=".4">
       <stop stop-color="#0b1327"/><stop offset="1" stop-color="#151b3d"/>
@@ -45,7 +45,7 @@
     </g>
     <g font-family="Segoe UI, Arial, sans-serif">
       <path d="M62 68h8l11-19h-8zm14 0h8l11-19h-8z" fill="#63f3ce"/>
-      <text x="108" y="66" fill="#87f6dc" font-size="18" font-weight="700" letter-spacing="3">MLET  /  DATATHON  •  FASE 5</text>
+      <text x="108" y="66" fill="#87f6dc" font-size="18" font-weight="700" letter-spacing="3">MLET  /  DATATHON</text>
       <text x="58" y="164" fill="#f5f8ff" font-size="71" font-weight="700" letter-spacing="-2.7">Copiloto de suporte</text>
       <text x="63" y="222" fill="#c0cbe7" font-size="26">Triagem de chamados, RAG e observabilidade</text>
       <path d="M64 263h45" stroke="#6cf1cc" stroke-width="5" stroke-linecap="round"/>

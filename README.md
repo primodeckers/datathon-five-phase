@@ -1,4 +1,4 @@
-# ![Copiloto de suporte · MLET Datathon, fase 5](docs/visual/capa.svg)
+# ![Copiloto de suporte · MLET Datathon](docs/visual/capa.svg)
 
 <img src="docs/visual/tags/api.svg" width="402" alt="API · Python 3.12 · FastAPI · Pydantic · Uvicorn"> <img src="docs/visual/tags/modelo.svg" width="402" alt="ML · scikit-learn · NumPy · joblib · MLflow · SQLite"><br>
 <img src="docs/visual/tags/dev.svg" width="402" alt="DEV · Git · uv · Ruff · pytest · pytest-socket · HTTPX2"> <img src="docs/visual/tags/nlp.svg" width="402" alt="NLP · TF-IDF · N-gramas · Regressão logística · Classificação"><br>
@@ -7,7 +7,14 @@
 <img src="docs/visual/tags/rag.svg" width="402" alt="ETAPA 2 · RAG · LangChain · FAISS · Gemini"> <img src="docs/visual/tags/busca.svg" width="402" alt="ETAPA 2 · Chunking · Embeddings · Busca vetorial · Guardrails"><br>
 <img src="docs/visual/tags/drift.svg" width="402" alt="ETAPA 3 · Evidently AI · Data drift · Observabilidade"> <img src="docs/visual/tags/nuvem.svg" width="402" alt="ETAPA 4 · Docker · AWS · ECS Fargate · S3 · LGPD">
 
-[**Roteiro**](docs/roteiro.md)　·　[Arquitetura](docs/especificacao.md)　·　[Dados](docs/dados.md)　·　[Testes](docs/testes.md)　·　[Resultados](reports/validacao.md)
+<p align="center">
+  <a href="docs/roteiro.md">Roteiro</a> •
+  <a href="docs/especificacao.md">Arquitetura</a> •
+  <a href="docs/dados.md">Dados</a> •
+  <a href="docs/testes.md">Testes</a> •
+  <a href="reports/validacao.md">Resultados</a> •
+  <a href="docs/reproducao.md">Reprodução</a>
+</p>
 
 ## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como a triagem funciona
 

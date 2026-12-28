@@ -18,6 +18,7 @@ def test_local_links_and_images(doc):
     text = doc.read_text(encoding="utf-8")
     targets = re.findall(r"\]\(([^)]+)\)", text)
     targets.extend(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text))
+    targets.extend(re.findall(r'<a\b[^>]*\bhref="([^"]+)"', text))
     for target in targets:
         if target.startswith(("http:", "https:", "#", "mailto:")):
             continue
@@ -35,7 +36,7 @@ def test_diagrams_are_embedded_without_playback_links():
 
 def test_badges_below_cover():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    header = readme.split("docs/visual/capa.svg)", 1)[1].split("[**Roteiro**]", 1)[0]
+    header = readme.split("docs/visual/capa.svg)", 1)[1].split("<a href=", 1)[0]
     tags = sorted((ROOT / "docs/visual/tags").glob("*.svg"))
     assert tags
     for badge in tags:
