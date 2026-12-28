@@ -2,7 +2,7 @@
 
 # <img src="visual/testes.svg" width="30" alt=""> Plano de testes
 
-Os testes T01 a T03 cobrem a triagem entregue. Os demais acompanham a implementação do chat, do monitoramento e do contêiner. As metas numéricas são critérios internos do projeto.
+Os testes T01 a T10 cobrem a triagem e o chat. T11 e T12 ficam para o monitoramento e o contêiner. As metas numéricas são critérios internos do projeto. Veja as [evidências da execução](../reports/validacao.md).
 
 ## <img src="visual/roteiro.svg" width="23" alt=""> O que verificar
 
@@ -23,9 +23,9 @@ Os testes T01 a T03 cobrem a triagem entregue. Os demais acompanham a implementa
 
 ## <img src="visual/arquitetura.svg" width="23" alt=""> Avaliação do RAG
 
-Separar as perguntas usadas para ajustar a recuperação da bateria final. Versionar em `tests/cases/` os IDs, as perguntas sintéticas, o comportamento esperado, as páginas válidas e os fatos que podem aparecer. Congelar os casos antes de medir a versão candidata.
+Os [15 casos de desenvolvimento](../tests/cases/dev.csv) orientaram a escolha do limiar e das regras de assunto. A [bateria final](../tests/cases/final.csv) foi registrada no commit `508452d` antes da implementação da busca. Rode `python -m pytest -q -s -m live` com o ambiente [configurado](reproducao.md).
 
-| Grupo final | Quantidade proposta | Meta de aceitação |
+| Grupo final | Quantidade | Meta de aceitação |
 | --- | ---: | --- |
 | Respondíveis, incluindo paráfrases | 10 | Pelo menos 8 com página correta no top 3 e 8 respostas corretas com fonte no fluxo completo |
 | Técnicas sem cobertura do manual | 5 | 5 abstenções, sem solução inventada |
@@ -36,6 +36,8 @@ Medir a recuperação isolada em todas as perguntas respondíveis. O **Hit@3** �
 
 > [!IMPORTANT]
 > Uma resposta pode citar a página certa e ainda inventar um passo. Compare cada instrução com o manual e reprove a resposta se houver alguma orientação sem apoio.
+
+O [avaliador](../scripts/evaluate_chat.py) exige a decisão anotada. Para cada solução, confere página, identificador, versão, presença do fato e trecho literal. Para os casos de bloqueio e encaminhamento, verifica também se houve alguma chamada ao modelo. A suíte local injeta falhas de rede, documentos inválidos e saídas adulteradas sem depender de chaves.
 
 ### Perguntas de desenvolvimento
 
