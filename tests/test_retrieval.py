@@ -29,3 +29,11 @@ def test_specific_terms_outweigh_a_small_semantic_gap():
     hits = rerank("Trocar configurações de DNS e DHCP", [(broad, 0.91), (exact, 0.89)])
     assert hits == [(exact, 0.89), (broad, 0.91)]
     assert eligible("Trocar configurações de DNS e DHCP", hits) == [exact]
+
+
+def test_ambiguous_match_offers_at_most_one_alternative():
+    a = Chunk("v", 1, "Internet por cabo.", "a")
+    b = Chunk("v", 2, "Interferência de outras redes.", "b")
+    c = Chunk("v", 3, "Interferência eletromagnética.", "c")
+    hits = [(a, 0.96), (b, 0.92), (c, 0.91)]
+    assert eligible("Interferência causada por equipamentos", hits) == [b, c]
