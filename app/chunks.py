@@ -14,7 +14,12 @@ class Chunk(Page):
 
 
 def split(pages: list[Page]) -> list[Chunk]:
-    splitter = RecursiveCharacterTextSplitter(chunk_size=SIZE, chunk_overlap=OVERLAP)
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=SIZE,
+        chunk_overlap=OVERLAP,
+        separators=[r"(?<=[.!?]) ", " ", ""],
+        is_separator_regex=True,
+    )
     return [
         Chunk(p.manual_id, p.pagina, text, f"{p.manual_id[:12]}-p{p.pagina}-t{i}")
         for p in pages

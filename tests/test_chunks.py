@@ -12,3 +12,10 @@ def test_split_is_page_local_and_stable():
     assert len({a.trecho_id, b.trecho_id, c.trecho_id}) == 3
     assert split(sample) == [a, b, c]
     assert split([Page("xyz", 1, long.text)])[0].trecho_id != a.trecho_id
+
+
+def test_steps_stay_whole_when_they_fit():
+    step = "Conecte o cabo. "
+    chunks = split([Page("v1", 12, step * 80)])
+    assert len(chunks) > 1
+    assert all(c.text.startswith("Conecte") and c.text.endswith("cabo.") for c in chunks)
