@@ -41,7 +41,7 @@ def test_badges_below_cover():
     for badge in tags:
         title = ET.parse(badge).getroot().findtext("{*}title")
         assert title
-        assert f'src="docs/visual/tags/{badge.name}" alt="{title}"' in header
+        assert f'src="docs/visual/tags/{badge.name}" width="402" alt="{title}"' in header
 
 
 @pytest.mark.parametrize(
