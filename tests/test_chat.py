@@ -57,3 +57,13 @@ def test_outage_is_isolated(client, error, status, caplog):
     for private in ["segredo", "example.org"]:
         assert private not in response.text + caplog.text + str(app.state.provider.call_args)
     assert client.post("/triagem", json={"texto": "reiniciar"}).status_code == 200
+
+
+@pytest.mark.parametrize("dependency", ["provider", "index"])
+def test_readiness_is_local(client, dependency):
+    assert client.get("/ready").status_code == 200
+    app.state.provider.assert_not_called()
+    setattr(app.state, dependency, None)
+    assert client.get("/ready").status_code == 503
+    assert ask(client).status_code == 503
+    assert client.post("/triagem", json={"texto": "oi"}).status_code == 200

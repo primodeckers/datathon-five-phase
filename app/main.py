@@ -110,9 +110,23 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/ready", summary="Verificar o classificador")
+@app.get("/ready", summary="Verificar o modelo, o índice e a configuração do gerador")
 def ready(request: Request):
-    return {"status": "ready", "modelo_versao": get_bundle(request)["run_id"]}
+    state = request.app.state
+    checks = {
+        "classificador": state.bundle is not None,
+        "indice": state.index is not None,
+        "provedor_configurado": state.provider is not None,
+    }
+    ok = all(checks.values())
+    return JSONResponse(
+        status_code=200 if ok else 503,
+        content={
+            "status": "ready" if ok else "unavailable",
+            "modelo_versao": state.bundle["run_id"] if state.bundle else None,
+            **checks,
+        },
+    )
 
 
 @app.post("/triagem", summary="Classificar um chamado")

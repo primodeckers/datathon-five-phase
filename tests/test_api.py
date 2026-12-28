@@ -61,7 +61,10 @@ def test_invalid_json(client, route):
 
 
 def test_ready_identifies_model(client):
-    assert client.get("/ready").json() == {"status": "ready", "modelo_versao": "abc"}
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json()["modelo_versao"] == "abc"
+    assert not response.json()["indice"]
 
 
 @pytest.mark.parametrize("corrupted", [True, False])
