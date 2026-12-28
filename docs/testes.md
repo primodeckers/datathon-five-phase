@@ -41,6 +41,8 @@ Medir a recuperação isolada em todas as perguntas respondíveis. O **Hit@3** �
 
 O [avaliador](../scripts/evaluate_chat.py) exige a decisão anotada. Para cada solução, confere página, identificador, versão, presença do fato e trecho literal. Para os casos de bloqueio e encaminhamento, verifica também se houve alguma chamada ao modelo. A suíte local injeta falhas de rede, documentos inválidos e saídas adulteradas sem depender de chaves.
 
+Os testes de integração também distinguem três consultas curtas fora da bateria. Reinício imediato remete às páginas 99 ou 101, reinício programado à 94 e troca da senha do Wi-Fi à 35. ReportLab gera apenas PDFs temporários para os testes sem rede.
+
 ### Perguntas de desenvolvimento
 
 | Entrada sintética | Caminho esperado |
