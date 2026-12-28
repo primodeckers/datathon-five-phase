@@ -1,6 +1,6 @@
 # Roteiro de desenvolvimento
 
-**Ponto de partida** — planejamento concluído. A próxima tarefa é **1.01**. As quatro etapas seguem a ordem do enunciado. A preparação e a entrega do vídeo estão incluídas na etapa 4.
+**Progresso** — etapa 1 concluída. A próxima tarefa é **2.01**. Confira as [evidências da etapa 1](../reports/validacao.md). As quatro etapas seguem a ordem do enunciado. A preparação e a entrega do vídeo estão incluídas na etapa 4.
 
 Cada linha corresponde a um pequeno commit previsto, com o teste do comportamento que introduz. Se uma linha crescer, dividi-la antes de começar. Atualizar o checklist ao longo da execução e fazer **um push no fechamento de cada etapa**. A ordem dos itens representa as dependências. Os IDs T01–T12 remetem ao [plano de testes](testes.md).
 
@@ -25,20 +25,20 @@ Reservar mais um dia para imprevistos. A estimativa de 12–15 dias úteis com r
 
 **Objetivo** — classificar um chamado enviado pelo Swagger e localizar no MLflow a execução que gerou a previsão.
 
-- [ ] **1.01** `chore: protege arquivos locais` — excluir credenciais, dados, ambientes, pesos, índices, bancos e logs. Conferir com `git check-ignore` e preservar o HTML de entrega.
-- [ ] **1.02** `build: fixa o ambiente Python` — criar dependências de execução e desenvolvimento, ambiente de exemplo e teste de importação.
-- [ ] **1.03** `ci: executa testes locais no GitHub` — automatizar a suíte sem rede externa durante os testes e sem credenciais.
-- [ ] **1.04** `docs(dados): registra a fonte escolhida` — confrontar a base candidata com os critérios da especificação. Conferir licença, idioma, classes, volume e mensagens técnicas. Registrar também o manual e o provedor pretendidos e verificar como obter acesso.
-- [ ] **1.05** `feat(dados): verifica a base pública` — implementar obtenção em revisão fixa, conferência de hash e validação do esquema.
-- [ ] **1.06** `feat(dados): prepara o texto do chamado` — extrair a entrada, normalizar e remover dados pessoais sem incluir a resposta do atendente.
-- [ ] **1.07** `feat(dados): separa os conjuntos` — tratar duplicatas e gerar um manifesto reproduzível das divisões. Verificar T01.
-- [ ] **1.08** `feat(treino): mede a classe majoritária` — criar a referência com as métricas comuns.
-- [ ] **1.09** `feat(treino): treina a triagem textual` — ajustar TF-IDF e regressão logística. Selecionar os parâmetros na validação.
-- [ ] **1.10** `feat(mlflow): registra os experimentos` — executar os dois modelos com a mesma divisão e comparar os resultados no painel local.
-- [ ] **1.11** `feat(treino): exporta o modelo selecionado` — congelar o limiar, avaliar no teste reservado e salvar o pipeline associado à execução. Verificar T02.
-- [ ] **1.12** `feat(api): expõe a triagem` — carregar o modelo, validar o corpo básico e implementar `POST /triagem`. Verificar T03.
-- [ ] **1.13** `feat(api): informa a saúde do serviço` — disponibilizar `/health` e `/ready`, inicialmente para o classificador.
-- [ ] **1.14** `docs: registra resultados da triagem` — documentar comandos testados, distribuição, comparação, erros por classe e execução escolhida.
+- [x] **1.01** `chore: protege arquivos locais` — excluir credenciais, dados, ambientes, pesos, índices, bancos e logs. Conferir com `git check-ignore` e preservar o HTML de entrega.
+- [x] **1.02** `build: fixa o ambiente Python` — criar dependências de execução e desenvolvimento, ambiente de exemplo e teste de importação.
+- [x] **1.03** `ci: executa testes locais no GitHub` — automatizar a suíte sem rede externa durante os testes e sem credenciais.
+- [x] **1.04** `docs(dados): registra a fonte escolhida` — confrontar a base candidata com os critérios da especificação. Conferir licença, idioma, classes, volume e mensagens técnicas. Registrar também o manual e o provedor pretendidos e verificar como obter acesso.
+- [x] **1.05** `feat(dados): verifica a base pública` — implementar obtenção em revisão fixa, conferência de hash e validação do esquema.
+- [x] **1.06** `feat(dados): prepara o texto do chamado` — extrair a entrada, normalizar e remover dados pessoais sem incluir a resposta do atendente.
+- [x] **1.07** `feat(dados): separa os conjuntos` — tratar duplicatas e gerar um manifesto reproduzível das divisões. Verificar T01.
+- [x] **1.08** `feat(treino): mede a classe majoritária` — criar a referência com as métricas comuns.
+- [x] **1.09** `feat(treino): treina a triagem textual` — ajustar TF-IDF e regressão logística. Selecionar os parâmetros na validação.
+- [x] **1.10** `feat(mlflow): registra os experimentos` — executar os dois modelos com a mesma divisão e comparar os resultados no painel local.
+- [x] **1.11** `feat(treino): exporta o modelo selecionado` — congelar o limiar, avaliar no teste reservado e salvar o pipeline associado à execução. Verificar T02.
+- [x] **1.12** `feat(api): expõe a triagem` — carregar o modelo, validar o corpo básico e implementar `POST /triagem`. Verificar T03.
+- [x] **1.13** `feat(api): informa a saúde do serviço` — disponibilizar `/health` e `/ready`, inicialmente para o classificador.
+- [x] **1.14** `docs: registra resultados da triagem` — documentar comandos testados, distribuição, comparação, erros por classe e execução escolhida.
 
 **Fechamento 1** — refazer treino e inferência, conferir T01–T03, mostrar dois chamados de categorias diferentes no Swagger e confirmar acurácia e F1 no MLflow. Atualizar o roteiro e enviar os commits.
 
