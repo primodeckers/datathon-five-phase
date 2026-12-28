@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
+<svg id="animar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
   <title id="title">Arquitetura proposta para o chat</title>
   <desc id="desc">A consulta ao manual depende da triagem. Só respostas validadas incluem a fonte e a página.</desc>
   <style>
     .signal { opacity: 0 }
-    @media (prefers-reduced-motion: no-preference) {
+    @media screen {
       .link { stroke-opacity: .55 }
       .signal { animation: travel 1.65s linear infinite; animation-delay: var(--delay) }
       .down .signal { animation-duration: 2.4s }
@@ -14,7 +14,7 @@
       100% { transform: translateX(var(--distance)); opacity: 0 }
     }
     .icon, .icon > *, .halo { transform-box: fill-box; transform-origin: center }
-    @media (prefers-reduced-motion: no-preference) {
+    @media screen {
       .halo { animation: glow 3.2s ease-in-out var(--phase) infinite }
       .icon { animation: lift 3.2s ease-in-out var(--phase) infinite }
       .branch circle { animation: ping 2.4s ease-in-out var(--phase) infinite }
@@ -52,6 +52,11 @@
       50% { transform: rotate(8deg) scale(1.1) }
     }
     @keyframes nod { 50% { transform: translateY(2px) } }
+    /* O link #animar permite optar pelo movimento nesta figura. */
+    @media (prefers-reduced-motion: reduce) {
+      svg:not(:target) * { animation: none !important }
+      svg:not(:target) .link { stroke-opacity: 1 }
+    }
   </style>
   <defs>
     <linearGradient id="bg" x2="1" y2=".8">

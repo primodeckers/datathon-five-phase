@@ -10,6 +10,8 @@ A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e
 
 ![O treino registra o modelo no MLflow e salva uma cópia local. A API carrega essa cópia para classificar os chamados.](docs/visual/triagem.svg)
 
+[▶ Ver a triagem em movimento](https://raw.githubusercontent.com/primodeckers/datathon-five-phase/main/docs/visual/triagem.svg#animar)
+
 O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no MLflow. A API lê o arquivo uma vez, na inicialização. Assim, cada pedido pode ser classificado mesmo com o servidor de experimentos desligado.
 
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem

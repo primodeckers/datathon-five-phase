@@ -43,12 +43,14 @@ def test_self_contained_vectors(image):
     assert "@import" not in css
     assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
     if "@keyframes" in css:
-        assert "prefers-reduced-motion: no-preference" in css
+        assert "prefers-reduced-motion: reduce" in css
+        assert "animation: none" in css
 
 
 @pytest.mark.parametrize("name", ["triagem", "chat"])
 def test_diagram_motion(name):
     root = ET.parse(ROOT / f"docs/visual/{name}.svg").getroot()
+    assert root.get("id") == "animar"
     links = root.findall(".//{*}path[@marker-end]")
     signals = root.findall(".//{*}g[@class='signal']")
     assert len(links) == len(signals) == 7
