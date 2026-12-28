@@ -29,10 +29,15 @@ def support_text(number: int, raw: str) -> str:
         lines = lines[1:]
     body = []
     for line in lines:
+        if re.match(r"^\d{1,2}\.\s*\d{1,2}\.\s+", line):
+            body.append("\n")
+            if not line.endswith((".", ":", "?")):
+                line += "."
         # Remover marcadores de lista sem alterar durações, endereços ou valores.
         line = re.sub(r"^(?:•\s*|(?:\d{1,2}\.\s+)+|\d{1,2}\s*\)\s+)", "", line)
         body.append(line)
-    return " ".join(" ".join(body).split()).replace("Wi- Fi", "Wi-Fi")
+    sections = " ".join(body).split("\n")
+    return "\n".join(" ".join(s.split()) for s in sections if s.strip()).replace("Wi- Fi", "Wi-Fi")
 
 
 def pages(path: Path, *, official: bool = True) -> list[Page]:

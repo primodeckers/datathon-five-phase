@@ -17,7 +17,7 @@ def split(pages: list[Page]) -> list[Chunk]:
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=SIZE,
         chunk_overlap=OVERLAP,
-        separators=[r"(?<=[.!?]) ", " ", ""],
+        separators=["\n", r"(?<=[.!?]) ", " ", ""],
         is_separator_regex=True,
     )
     return [

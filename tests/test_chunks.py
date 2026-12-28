@@ -19,3 +19,10 @@ def test_steps_stay_whole_when_they_fit():
     chunks = split([Page("v1", 12, step * 80)])
     assert len(chunks) > 1
     assert all(c.text.startswith("Conecte") and c.text.endswith("cabo.") for c in chunks)
+
+
+def test_new_section_keeps_its_last_step():
+    section = "Configure o horário. " * 25 + "Salve."
+    p = Page("v1", 94, "Assunto anterior. " * 20 + "\n" + section)
+    a, b = split([p])
+    assert a.text.endswith("anterior.") and b.text == section
