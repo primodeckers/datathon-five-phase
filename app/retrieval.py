@@ -3,23 +3,28 @@ import unicodedata
 
 from app.chunks import Chunk
 
-MIN_SCORE = 0.86
-# Exigir um assunto do guia. Só "roteador" ou "Wi-Fi" costuma dar cosseno alto.
-TOPICS = (
-    r"instala\w*|wan|cabo",
-    r"conexa\w*|caiu|queda|reconect\w*",
-    r"vermelh\w*",
-    r"reinici\w*|desliga\w*",
-    r"senha\w*",
-    r"ssid|nome",
-    r"alcance|sinal|comodo\w*",
-    r"painel|administrativ\w*",
+MIN_SCORE = 0.88
+# Palavras comuns de atendimento não identificam um procedimento do manual.
+GENERIC = set(
+    "como onde devo qual para pelo minha tenho posso consigo fazer quero preciso "
+    "configurar configuracao instalar instalacao conectar roteador archer ax12 "
+    "wifi rede esse essa neste nesse este isso ajuda quando quais sobre usar".split()
 )
 
 
-def topics(text: str):
-    text = unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()
-    return {pattern for pattern in TOPICS if re.search(rf"\b(?:{pattern})\b", text)}
+def topics(text: str) -> set[str]:
+    folded = unicodedata.normalize("NFD", text.casefold()).encode("ascii", "ignore").decode()
+    words = re.findall(r"[a-z0-9]{3,}", folded)
+    # Flexões como reinício, reiniciar e reinicialização compartilham o prefixo.
+    return {
+        w[:5]
+        for w in words
+        if w not in GENERIC
+        and (
+            len(w) >= 4
+            or w in {"led", "wan", "lan", "wps", "vpn", "dns", "qos", "mac", "nat", "pin", "usb"}
+        )
+    }
 
 
 def eligible(question: str, hits: list[tuple[Chunk, float]]) -> list[Chunk]:
