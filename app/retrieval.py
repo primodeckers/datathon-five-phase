@@ -17,7 +17,7 @@ def topics(text: str) -> set[str]:
     words = re.findall(r"[a-z0-9]{3,}", folded)
     # Flexões como reinício, reiniciar e reinicialização compartilham o prefixo.
     return {
-        w[:5]
+        ("alter" if w[:5] in {"troca", "mudar", "alter"} else w[:5])
         for w in words
         if w not in GENERIC
         and (
@@ -25,6 +25,17 @@ def topics(text: str) -> set[str]:
             or w in {"led", "wan", "lan", "wps", "vpn", "dns", "qos", "mac", "nat", "pin", "usb"}
         )
     }
+
+
+def rerank(question: str, hits: list[tuple[Chunk, float]]) -> list[tuple[Chunk, float]]:
+    intent = topics(question)
+
+    def relevance(hit):
+        chunk, score = hit
+        matched = intent & topics(chunk.text)
+        return score + 0.07 * len(matched) / max(1, len(intent))
+
+    return sorted(hits, key=relevance, reverse=True)[:3]
 
 
 def eligible(question: str, hits: list[tuple[Chunk, float]]) -> list[Chunk]:

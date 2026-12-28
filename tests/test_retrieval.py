@@ -1,5 +1,5 @@
 from app.chunks import Chunk
-from app.retrieval import eligible
+from app.retrieval import eligible, rerank
 
 
 def test_reject_generic_matches_and_weak_evidence():
@@ -21,3 +21,11 @@ def test_only_best_eligible_passage_is_sent():
     b = Chunk("v", 2, "Porta WAN.", "b")
     c = Chunk("v", 3, "Conexão WAN.", "c")
     assert eligible("Onde conectar na WAN?", [(a, 0.95), (b, 0.93), (c, 0.91)]) == [b]
+
+
+def test_specific_terms_outweigh_a_small_semantic_gap():
+    broad = Chunk("v", 2, "Salvar as configurações do roteador.", "x")
+    exact = Chunk("v", 3, "Alterar configurações de DNS e DHCP.", "y")
+    hits = rerank("Trocar configurações de DNS e DHCP", [(broad, 0.91), (exact, 0.89)])
+    assert hits == [(exact, 0.89), (broad, 0.91)]
+    assert eligible("Trocar configurações de DNS e DHCP", hits) == [exact]
