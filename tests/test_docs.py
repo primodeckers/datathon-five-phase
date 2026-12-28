@@ -33,8 +33,19 @@ def test_diagrams_are_embedded_without_playback_links():
         assert "#animar" not in doc
 
 
+def test_badges_below_cover():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    header = readme.split("docs/visual/capa.svg)", 1)[1].split("[**Roteiro**]", 1)[0]
+    tags = sorted((ROOT / "docs/visual/tags").glob("*.svg"))
+    assert tags
+    for badge in tags:
+        title = ET.parse(badge).getroot().findtext("{*}title")
+        assert title
+        assert f'src="docs/visual/tags/{badge.name}" alt="{title}"' in header
+
+
 @pytest.mark.parametrize(
-    "image", sorted((ROOT / "docs/visual").glob("*.svg")), ids=lambda path: path.name
+    "image", sorted((ROOT / "docs/visual").rglob("*.svg")), ids=lambda path: path.stem
 )
 def test_self_contained_vectors(image):
     root = ET.parse(image).getroot()

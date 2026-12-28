@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="30" viewBox="0 0 422 30" role="img" font-family="Arial, sans-serif" font-weight="bold">
+  <title>ETAPA 3 · Evidently AI · Data drift · Observabilidade</title>
+  <rect x="0.5" y="1.5" width="82" height="27" rx="6" fill="#41283a" stroke="#68414b"/>
+  <text x="17" y="19" fill="#ffbd93" font-size="11" letter-spacing=".65">ETAPA 3</text>
+  <rect x="87.5" y="1.5" width="105" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="104" y="19.5" fill="#f0f4ff" font-size="12.5">Evidently AI</text>
+  <rect x="197.5" y="1.5" width="88" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="214" y="19.5" fill="#f0f4ff" font-size="12.5">Data drift</text>
+  <rect x="290.5" y="1.5" width="131" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="307" y="19.5" fill="#f0f4ff" font-size="12.5">Observabilidade</text>
+</svg>

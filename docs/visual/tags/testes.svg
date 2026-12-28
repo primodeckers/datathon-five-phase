@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="30" viewBox="0 0 422 30" role="img" font-family="Arial, sans-serif" font-weight="bold">
+  <title>TESTES · Unitários · Integração · Reprodutibilidade</title>
+  <rect x="0.5" y="1.5" width="80" height="27" rx="6" fill="#132e50" stroke="#284b75"/>
+  <text x="17" y="19" fill="#8dcaff" font-size="11" letter-spacing=".65">TESTES</text>
+  <rect x="85.5" y="1.5" width="88" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="102" y="19.5" fill="#f0f4ff" font-size="12.5">Unitários</text>
+  <rect x="178.5" y="1.5" width="97" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="195" y="19.5" fill="#f0f4ff" font-size="12.5">Integração</text>
+  <rect x="280.5" y="1.5" width="141" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="298" y="19.5" fill="#f0f4ff" font-size="12.5">Reprodutibilidade</text>
+</svg>

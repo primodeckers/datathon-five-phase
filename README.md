@@ -1,5 +1,12 @@
 # ![Copiloto de suporte · MLET Datathon, fase 5](docs/visual/capa.svg)
 
+<img src="docs/visual/tags/api.svg" alt="API · Python 3.12 · FastAPI · Pydantic · Uvicorn"> <img src="docs/visual/tags/modelo.svg" alt="ML · scikit-learn · NumPy · joblib · MLflow · SQLite"><br>
+<img src="docs/visual/tags/dev.svg" alt="DEV · Git · uv · Ruff · pytest · pytest-socket · HTTPX2"> <img src="docs/visual/tags/nlp.svg" alt="NLP · TF-IDF · N-gramas · Regressão logística · Classificação"><br>
+<img src="docs/visual/tags/dados.svg" alt="DADOS · Deduplicação · Mascaramento · Estratificação"> <img src="docs/visual/tags/metricas.svg" alt="MÉTRICAS · Acurácia · F1 macro · Recall · Matriz de confusão"><br>
+<img src="docs/visual/tags/mlops.svg" alt="MLOps · Tracking · CI · GitHub Actions · SHA-256"> <img src="docs/visual/tags/testes.svg" alt="TESTES · Unitários · Integração · Reprodutibilidade"><br>
+<img src="docs/visual/tags/rag.svg" alt="ETAPA 2 · RAG · LangChain · FAISS · Gemini"> <img src="docs/visual/tags/busca.svg" alt="ETAPA 2 · Chunking · Embeddings · Busca vetorial · Guardrails"><br>
+<img src="docs/visual/tags/drift.svg" alt="ETAPA 3 · Evidently AI · Data drift · Observabilidade"> <img src="docs/visual/tags/nuvem.svg" alt="ETAPA 4 · Docker · AWS · ECS Fargate · S3 · LGPD">
+
 [**Roteiro**](docs/roteiro.md)　·　[Arquitetura](docs/especificacao.md)　·　[Dados](docs/dados.md)　·　[Testes](docs/testes.md)　·　[Resultados](reports/validacao.md)
 
 ## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como a triagem funciona

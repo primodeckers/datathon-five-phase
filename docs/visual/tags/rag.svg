@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="30" viewBox="0 0 422 30" role="img" font-family="Arial, sans-serif" font-weight="bold">
+  <title>ETAPA 2 · RAG · LangChain · FAISS · Gemini</title>
+  <rect x="0.5" y="1.5" width="77" height="27" rx="6" fill="#41283a" stroke="#68414b"/>
+  <text x="14" y="19" fill="#ffbd93" font-size="11" letter-spacing=".65">ETAPA 2</text>
+  <rect x="82.5" y="1.5" width="56" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="97" y="19.5" fill="#f0f4ff" font-size="12.5">RAG</text>
+  <rect x="143.5" y="1.5" width="113" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <path transform="translate(158 7.5) scale(.625)" fill="#ffbd93" d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/>
+  <text x="178" y="19.5" fill="#f0f4ff" font-size="12.5">LangChain</text>
+  <rect x="261.5" y="1.5" width="65" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <text x="276" y="19.5" fill="#f0f4ff" font-size="12.5">FAISS</text>
+  <rect x="331.5" y="1.5" width="90" height="27" rx="6" fill="#162239" stroke="#334662"/>
+  <path transform="translate(345 7.5) scale(.625)" fill="#c1acff" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+  <text x="365" y="19.5" fill="#f0f4ff" font-size="12.5">Gemini</text>
+</svg>
