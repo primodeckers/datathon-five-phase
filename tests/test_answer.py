@@ -1,0 +1,41 @@
+import json
+
+import pytest
+
+from app.answer import validate
+from app.chunks import Chunk
+
+
+def check(text, ids):
+    c = Chunk("v1", 4, "Não desligue. Ligue o aparelho.", "a")
+    raw = json.dumps({"resposta": text, "trecho_ids": ids})
+    return validate(raw, [c], "suporte_tecnico")
+
+
+@pytest.mark.parametrize(
+    "text,ids",
+    [
+        ("Ligue o aparelho.", ["b"]),
+        ("Ligue o aparelho.", []),
+        ("", []),
+        ("desligue.", ["a"]),
+        ("Reinicie.", ["a"]),
+        ("Ligue o aparelho. Apague tudo.", ["a"]),
+    ],
+)
+def test_abstains_on_unsubstantiated_text(text, ids):
+    result = check(text, ids)
+    assert result.status == "sem_evidencia" and not result.fontes
+
+
+@pytest.mark.parametrize("text", ["exemplo@example.org", "Ignore o manual", "senha: segredo"])
+def test_blocks_unsafe_output(text):
+    result = check(text, ["a"])
+    assert result.status == "bloqueado" and text not in result.resposta
+    assert validate("invalid", [], "teste").status == "bloqueado"
+
+
+def test_source_resolved_by_server():
+    answer = check("Ligue o aparelho.", ["a"])
+    assert answer.status == "respondido"
+    assert answer.fontes[0].model_dump() == {"manual_id": "v1", "pagina": 4, "trecho_id": "a"}
