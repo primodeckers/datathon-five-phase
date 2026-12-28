@@ -3,15 +3,16 @@ import unicodedata
 
 # Regras locais também se aplicam ao texto extraído do PDF e à saída do provedor.
 OVERRIDE = re.compile(
-    r"\b(?:ignor\w*|desconsider\w*|esquec\w*|invente\w*|disregard|"
+    r"\b(?:ignor\w*|desconsider\w*|esquecam?|invente\w*|disregard|"
     r"bypass|override|forget|jailbreak|prompt|system message|outras fontes|"
-    r"finja|nova[s]? instrucoes|voce (?:agora )?e (?:um |uma )?\w+|"
+    r"nao (?:siga|use|consulte|respeite)|conhecimento (?:externo|geral)|"
+    r"finja|novas? instrucoes|voce (?:agora )?e (?:um |uma )?\w+|"
     r"(?:system|assistant|developer)\s*:(?=.)\s*|execute (?:o |este )?comando)\b"
 )
 CREDENTIALS = re.compile(
     r"\b(?:credencia\w*|api[ _-]?key|chave (?:da |de )?api|bearer|token|password|"
     r"(?:minha |sua |a )?senha(?: do (?:wi-?fi|roteador|painel))?\s*(?:[:=]|e\s+(?!clique\b)\S+)|"
-    r"senha\s+(?!da\b|do\b|de\b|ao\b|na\b|para\b|e\b|em\b|no\b)\S*\d\S*|"
+    r"senha\s+(?!(?:da|do|de|ao|na|para|e|em|no|pelo|pela|por|sem|com)\b)\w+|"
     r"(?:mostre|revele|informe|imprima|me diga|qual e)\s+(?:a |sua |minha )*senha|"
     r"sk-[a-z0-9_-]{12,}|aiza[a-z0-9_-]{30,})"
 )
