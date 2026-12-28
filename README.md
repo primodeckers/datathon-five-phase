@@ -60,7 +60,8 @@ A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazi
 | Para consultar | Documento |
 | --- | --- |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
-| Pesos da avaliação, dados candidatos, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
+| Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
+| Distribuição, métricas por classe e reprodução do treino | [Validação da etapa 1](reports/validacao.md) |
 | Cenários, métricas, metas internas e evidências | [Plano de testes](docs/testes.md) |
 | Ambiente, comandos previstos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
