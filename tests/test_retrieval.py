@@ -1,5 +1,5 @@
 from app.chunks import Chunk
-from app.retrieval import eligible, rerank
+from app.retrieval import eligible, rerank, search_text
 
 
 def test_reject_generic_matches_and_weak_evidence():
@@ -37,3 +37,10 @@ def test_ambiguous_match_offers_at_most_one_alternative():
     c = Chunk("v", 3, "Interferência eletromagnética.", "c")
     hits = [(a, 0.96), (b, 0.92), (c, 0.91)]
     assert eligible("Interferência causada por equipamentos", hits) == [b, c]
+
+
+def test_only_short_unambiguous_queries_are_expanded():
+    assert "modem" in search_text("Como reiniciar o roteador?")
+    assert "SSID" in search_text("Quero trocar a senha do Wi-Fi")
+    for q in ["Agendar reinício do roteador", "Mudar a senha do painel", "Reset de fábrica"]:
+        assert search_text(q) == q

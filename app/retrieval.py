@@ -28,6 +28,16 @@ def topics(text: str) -> set[str]:
     }
 
 
+def search_text(question: str) -> str:
+    """Desambiguar perguntas curtas apenas para o encoder local."""
+    terms = topics(question)
+    if terms == {"reinic"}:
+        return f"{question} Reiniciar o modem e o roteador."
+    if terms == {"alter", "senha"} and re.search(r"wi-?fi|sem fio", question, re.I):
+        return f"{question} Alterar senha da rede sem fio (SSID)."
+    return question
+
+
 def rerank(question: str, hits: list[tuple[Chunk, float]]) -> list[tuple[Chunk, float]]:
     intent = topics(question)
 

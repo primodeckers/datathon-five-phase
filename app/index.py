@@ -8,7 +8,7 @@ import numpy as np
 from app.chunks import OVERLAP, SIZE, Chunk, split
 from app.embeddings import MODEL, REV, Encoder, checksum
 from app.manual import pages
-from app.retrieval import rerank
+from app.retrieval import rerank, search_text
 from app.source import FILENAME
 
 
@@ -55,7 +55,7 @@ class Index:
         self.db.add(matrix)
 
     def search(self, text: str) -> list[tuple[Chunk, float]]:
-        scores, indices = self.db.search(self.encoder.encode([text], query=True), 10)
+        scores, indices = self.db.search(self.encoder.encode([search_text(text)], query=True), 10)
         hits = [
             (self.chunks[i], float(score))
             for i, score in zip(indices[0], scores[0], strict=True)

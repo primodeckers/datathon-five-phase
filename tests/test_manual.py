@@ -5,7 +5,10 @@ from pathlib import Path
 import pytest
 from pypdf import PdfReader
 
+from app.embeddings import Encoder
+from app.index import Index
 from app.manual import pages
+from app.retrieval import eligible
 from app.source import FILENAME, SHA256
 from scripts.evaluate_chat import expected_pages
 
@@ -24,3 +27,15 @@ def test_official_guide_matches_annotations():
             for case in csv.DictReader(file, delimiter=";"):
                 for page in expected_pages(case):
                     assert case["fato"] in texts[page], case["id"]
+
+
+@pytest.mark.integration
+def test_distinguishes_immediate_and_scheduled_reboot():
+    root = Path(os.getenv("ARTIFACT_DIR", "artifacts"))
+    index = Index(root, Encoder(root / "e5"))
+    for question, expected in [
+        ("como reiniciar o roteador?", {99, 101}),
+        ("como agendar o reinício do roteador?", {94}),
+        ("como trocar a senha do wi-fi?", {35}),
+    ]:
+        assert eligible(question, index.search(question))[0].pagina in expected
