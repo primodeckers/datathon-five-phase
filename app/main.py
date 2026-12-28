@@ -1,3 +1,4 @@
+import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -45,7 +46,14 @@ class Triagem(BaseModel):
 async def lifespan(app: FastAPI):
     path = Path(os.getenv("ARTIFACT_DIR", "artifacts")) / "triagem.joblib"
     # Carregar apenas o artefato local gerado pelo treino de confiança.
-    app.state.bundle = joblib.load(path) if path.is_file() else None
+    app.state.bundle = None
+    if path.is_file():
+        try:
+            bundle = joblib.load(path)
+            classify("teste de disponibilidade", bundle)
+            app.state.bundle = bundle
+        except Exception:
+            logging.getLogger(__name__).error("Não foi possível validar o classificador local.")
     yield
 
 
@@ -76,8 +84,22 @@ def classify(text: str, bundle: dict) -> Triagem:
     )
 
 
-@app.post("/triagem", summary="Classificar um chamado")
-def triagem(chamado: Chamado, request: Request) -> Triagem:
+def get_bundle(request: Request) -> dict:
     if request.app.state.bundle is None:
         raise HTTPException(503, "Classificador indisponível")
-    return classify(chamado.texto, request.app.state.bundle)
+    return request.app.state.bundle
+
+
+@app.get("/health", summary="Verificar o processo")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/ready", summary="Verificar o classificador")
+def ready(request: Request):
+    return {"status": "ready", "modelo_versao": get_bundle(request)["run_id"]}
+
+
+@app.post("/triagem", summary="Classificar um chamado")
+def triagem(chamado: Chamado, request: Request) -> Triagem:
+    return classify(chamado.texto, get_bundle(request))

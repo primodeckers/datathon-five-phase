@@ -53,3 +53,18 @@ def test_invalid_json(client):
     )
     assert result.status_code == 422
     assert "segredo" not in result.text
+
+
+def test_ready_identifies_model(client):
+    assert client.get("/ready").json() == {"status": "ready", "modelo_versao": "abc"}
+
+
+@pytest.mark.parametrize("corrupted", [True, False])
+def test_process_survives_unavailable_model(monkeypatch, tmp_path, corrupted):
+    monkeypatch.setenv("ARTIFACT_DIR", str(tmp_path))
+    if corrupted:
+        (tmp_path / "triagem.joblib").write_bytes(b"")
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 200
+        assert client.get("/ready").status_code == 503
+        assert client.post("/triagem", json={"texto": "olá"}).status_code == 503
