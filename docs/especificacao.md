@@ -1,8 +1,12 @@
-# Especificação do copiloto de suporte
+[Copiloto de suporte](../README.md)　/　Engenharia
 
-O enunciado do Datathon da Fase 5 (pp. 2–4) define o que será avaliado. As tecnologias escolhidas entre as alternativas, os contratos HTTP, os parâmetros e os critérios internos abaixo são propostas do projeto.
+# <img src="visual/arquitetura.svg" width="30" alt=""> Arquitetura e contratos da API
 
-## Critérios da banca
+O que acontece entre a chegada de um chamado e a resposta ao cliente? A triagem já funciona. A consulta ao manual, o monitoramento de drift e o desenho de nuvem entram nas etapas seguintes.
+
+## <img src="visual/roteiro.svg" width="23" alt=""> Critérios da banca
+
+Os pesos seguem o enunciado do Datathon da Fase 5 (pp. 2–4). Os contratos HTTP, os parâmetros e a escolha das ferramentas são decisões do projeto.
 
 | Critério | Peso | Evidência a entregar |
 | --- | ---: | --- |
@@ -14,27 +18,26 @@ O enunciado do Datathon da Fase 5 (pp. 2–4) define o que será avaliado. As te
 
 A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste fino de LLM e infraestrutura multicloud ficam fora do escopo inicial. O Swagger da API atende à demonstração.
 
-## Fluxo de uma solicitação
+## <img src="visual/fluxo.svg" width="23" alt=""> Caminho de um chamado
 
-```mermaid
-flowchart TD
-    A["POST /chat"] --> B{"Entrada válida?"}
-    B -->|Não| C["422 sem eco do texto"]
-    B -->|Sim| D["Redação local de dados pessoais e filtro de instruções"]
-    D -->|Bloqueada| E["Recusa padronizada"]
-    D -->|Permitida| F["Classificador local"]
-    F -->|Não técnico ou incerto| G["Encaminhar sem LLM"]
-    F -->|Técnico| H["Buscar no manual com FAISS"]
-    H -->|Sem evidência| I["Informar ausência de fonte"]
-    H -->|Com evidência| J["Revisar contexto e consultar LLM"]
-    J --> K{"Saída segura com fonte válida?"}
-    K -->|Sim| L["Resposta com página"]
-    K -->|Não| E
-```
+### Em operação · Triagem local
 
-O treinamento e a simulação de drift são processos separados da API. O drift compara **lotes** de entradas com uma referência. A geração do HTML não deve bloquear uma solicitação individual.
+![A API usa o modelo treinado localmente. O MLflow armazena a execução, o modelo e as métricas.](visual/triagem.svg)
 
-## Contrato planejado da FastAPI
+O campo `modelo_versao` liga a previsão à execução do MLflow. O [relatório de validação](../reports/validacao.md) mostra como verificamos essa ligação nos 126 chamados de teste.
+
+### Etapa 2 · Consulta ao manual
+
+![O chat filtra a entrada, classifica o pedido, busca no PDF e só devolve uma resposta validada com fonte.](visual/chat.svg)
+
+O fluxo termina cedo se a pergunta violar uma regra de segurança, se exigir atendimento humano ou se faltar evidência no PDF. Mesmo depois da geração, uma fonte inválida impede o envio da orientação. A tabela abaixo detalha cada saída.
+
+> [!NOTE]
+> A análise de drift compara lotes de chamados. Ela roda fora do caminho de atendimento, sem atrasar cada resposta.
+
+## <img src="visual/terminal.svg" width="23" alt=""> Contrato HTTP
+
+`POST /triagem`, `GET /health` e `GET /ready` já estão disponíveis. A descrição de `/chat` e as verificações do índice e do provedor em `/ready` antecipam a etapa 2.
 
 Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como reconectar?"}`. Usar Pydantic com string estrita, limite bruto de 1.000 caracteres, pelo menos um caractere após remover espaços externos e rejeição de campos extras. O cliente não pode escolher a categoria, substituir o prompt ou fornecer o caminho do PDF.
 
@@ -56,15 +59,15 @@ Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como
 
 Nos resultados sem solução, `fontes` é uma lista vazia. A categoria pode ser nula quando o bloqueio antecede o classificador. A ausência de chave de LLM não impede `/triagem`. Não repetir a classificação por chamada HTTP interna.
 
-## Dados e treino
+## <img src="visual/dados.svg" width="23" alt=""> Dados e treino
 
-1. Avaliar primeiro a base [Brazilian Customer Service Conversations](https://huggingface.co/datasets/RichardSakaguchiMS/brazilian-customer-service-conversations). A ficha descreve conversas sintéticas em português com intenção `suporte_tecnico`. Simular o chamado a partir da primeira mensagem do cliente e usar `metadata.intent` como alvo. Verificar nos arquivos se a mensagem inicial contém o problema e se os rótulos são utilizáveis.
-2. Conferir licença, revisão, contagens, distribuição, duplicatas e exemplos de erros de rótulo. Se predominarem saudações ou faltar cobertura técnica, avaliar [Customer Support Tickets](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets) com `subject` e `body` como entrada e `queue` como alvo. Nesse caso alinhar idioma, manual e exemplos antes de prosseguir. Registrar a decisão e as limitações.
-3. Usar a mesma limpeza local no treino e na API. Excluir respostas do atendente, metadados de classificação e identificadores das variáveis de entrada. Preservar as divisões originais se forem independentes. Caso contrário, separar por grupos de textos equivalentes, buscando 70/15/15 e preservando classes, com semente 42.
-4. Comparar `DummyClassifier` majoritário com `Pipeline` de TF-IDF e regressão logística do scikit-learn. Ajustar vocabulário e pesos apenas no treino. Usar validação para escolher parâmetros e limiar de confiança, observando F1 macro, recall da classe técnica e custo de acionar o RAG indevidamente. Abrir teste reservado uma vez após congelar as escolhas.
-5. Registrar no MLflow local a versão do código e dos dados, semente, parâmetros, acurácia, F1 macro, métricas por classe, matriz de confusão e pipeline completo. Associar a inferência ao identificador da execução selecionada.
+Usamos a primeira mensagem de cada conversa para prever a intenção do cliente. Separar os dados exigiu um cuidado extra. Havia perguntas repetidas em conjuntos diferentes, por isso removemos duplicatas antes de dividir a base.
 
-## RAG, segurança e privacidade
+- [Origem, licença e critérios de limpeza](dados.md)
+- [Comparação de modelos e análise dos erros](../reports/validacao.md)
+- [Como repetir o treino](reproducao.md)
+
+## <img src="visual/guia.svg" width="23" alt=""> RAG, segurança e privacidade
 
 - Começar com um manual autoral em português para um roteador fictício, com páginas numeradas sobre instalação, conexão, LEDs e reinício. Gerar o PDF de fonte versionada e conferir o texto extraído. Usar um PDF independente dos materiais didáticos.
 - Com LangChain, dividir **por página** em trechos de até 800 caracteres, com sobreposição inicial de 120. Indexar embeddings multilíngues locais normalizados em FAISS em memória. Comparar os três vizinhos mais próximos por similaridade de cosseno. Ajustar tamanho e limiar em exemplos de desenvolvimento. Guardar versão do manual, página e ID em cada trecho.
@@ -72,7 +75,7 @@ Nos resultados sem solução, `fontes` é uma lista vazia. A categoria pode ser 
 - Propor Gemini via API, configurável por ambiente. Enviar somente pergunta tratada e trechos necessários. Limitar tempo e tamanho da resposta. Pedir uma resposta estruturada com IDs de evidência e permitir abstenção. Resolver as páginas no servidor, rejeitar IDs desconhecidos e conferir suporte textual. Avaliar também a fidelidade por revisão humana.
 - Registrar apenas ID aleatório, versão dos componentes, decisão, duração e contagens. Desabilitar captura do corpo em logs, exceções e rastreamento. Prever no README finalidade, acesso, retenção, descarte, limitações dos filtros e tratamento de incidentes.
 
-## Drift e desenho de nuvem
+## <img src="visual/resultado.svg" width="23" alt=""> Drift e desenho de nuvem
 
 **Drift.** Extrair comprimento do texto, número de palavras, fração de dígitos e categoria prevista. Comparar no Evidently uma referência com um controle independente e com uma cópia degradada do controle. Simular mensagens curtas e códigos numéricos em uma fração declarada do lote. Mostrar a mudança das distribuições e explicar o que investigar. Uma mudança de distribuição isolada não comprova perda de acurácia.
 
