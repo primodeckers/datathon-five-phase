@@ -34,8 +34,7 @@
   <rect width="1200" height="556" rx="18" fill="url(#azul)"/>
   <text x="40" y="46" text-anchor="start" font-size="26" font-weight="700" fill="white">Quando o chat consulta o manual</text>
   <text x="40" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#CDDCF7">A triagem decide se é preciso buscar evidências antes de chamar o modelo generativo.</text>
-  <circle cx="891" cy="40" r="6" fill="#4CC38A"/><text x="905" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">implementado</text>
-  <circle cx="1050" cy="40" r="6" fill="#99ACCC"/><text x="1064" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">previsto</text>
+  <circle cx="1000" cy="40" r="6" fill="#4CC38A"/><text x="1014" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">implementado</text>
   <rect x="20" y="94" width="1160" height="195" rx="14" fill="white" fill-opacity=".04" stroke="white" stroke-opacity=".16"/>
   <g letter-spacing="1.5"><text x="40" y="123" text-anchor="start" font-size="14" font-weight="700" fill="#F2C14E">CONSULTA  ·  CAMINHO DA PERGUNTA</text></g>
   <rect x="20" y="312" width="1160" height="195" rx="14" fill="white" fill-opacity=".04" stroke="white" stroke-opacity=".16"/>
@@ -43,7 +42,7 @@
   <g class="bloco" transform="translate(40 144)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone mascara" style="--inicio:-2.2s" d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/>
@@ -55,14 +54,14 @@
   <g class="bloco" transform="translate(40 362)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone bloqueio" style="--inicio:-2.4s" d="M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M6 6l12 12"/>
     </g>
     <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Recusa segura</text>
-    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">A política bloqueia o envio</text>
-    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">ao provedor externo.</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">A pergunta fica retida</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">antes da geração.</text>
   </g>
   <path class="rota" d="M159 263V360" marker-end="url(#seta)"/>
   <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
@@ -84,14 +83,14 @@
   <g class="bloco" transform="translate(334 362)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone pessoa" style="--inicio:-2.1s" d="M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/>
     </g>
     <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Atendimento humano</text>
-    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">A equipe recebe o pedido</text>
-    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">sem consultar o LLM.</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">O chat orienta o cliente</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">a procurar a equipe.</text>
   </g>
   <path class="rota" d="M279 203h53" marker-end="url(#seta)"/>
   <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
@@ -106,19 +105,19 @@
   <g class="bloco" transform="translate(628 144)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone busca" style="--inicio:-1.6s" d="M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0m-2 5 6 6"/>
     </g>
     <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Busca no manual</text>
-    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Há um trecho do PDF</text>
-    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">que responda à pergunta?</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">O FAISS encontrou um</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">trecho sobre o assunto?</text>
   </g>
   <g class="bloco" transform="translate(628 362)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone livro" style="--inicio:-1.8s" d="M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 5v15"/>
@@ -140,7 +139,7 @@
   <g class="bloco" transform="translate(922 144)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone arquivo" style="--inicio:-1.3s" d="M4 3h11l5 5v13H4zM14 3v6h6M8 12h8M8 16h5"/>
@@ -152,7 +151,7 @@
   <g class="bloco" transform="translate(922 362)">
     <rect width="238" height="118" rx="12" fill="#1E3A6E"
           stroke="#547EC3" stroke-width="1.6"/>
-    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
     <g transform="translate(107 11)" fill="none" stroke-linecap="round"
        stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
       <path class="icone resposta" style="--inicio:-1.5s" d="M3 4h18v13H9l-5 4v-4H3zM8 10l3 3 5-5"/>
@@ -171,5 +170,5 @@
     <animateMotion path="M1041 263V360" begin="-1.5s" dur="2.6s" repeatCount="indefinite"/>
   </circle>
   <text x="1055" y="305" text-anchor="start" font-size="14" font-weight="700" fill="#F2C14E">Sim</text>
-  <text x="40" y="531" text-anchor="start" font-size="15" font-weight="400" fill="#CDDCF7">O chat bloqueia respostas inseguras ou sem apoio nos trechos do manual.</text>
+  <text x="40" y="531" text-anchor="start" font-size="15" font-weight="400" fill="#CDDCF7">Se o texto gerado não confere com a fonte, o chat se abstém. Instruções inseguras geram bloqueio.</text>
 </svg>

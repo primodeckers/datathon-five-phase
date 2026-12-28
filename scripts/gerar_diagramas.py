@@ -166,25 +166,24 @@ def consulta():
     entradas = [
         ("Entrada", "POST /chat", "Validação e filtros", "mascara"),
         ("Triagem", "A classe é técnica", "e a confiança basta?", "modelo"),
-        ("Busca no manual", "Há um trecho do PDF", "que responda à pergunta?", "busca"),
+        ("Busca no manual", "O FAISS encontrou um", "trecho sobre o assunto?", "busca"),
         ("Geração", "O LLM usou só os trechos", "e citou uma fonte válida?", "arquivo"),
     ]
     saidas = [
-        ("Recusa segura", "A política bloqueia o envio", "ao provedor externo.", "bloqueio"),
-        ("Atendimento humano", "A equipe recebe o pedido", "sem consultar o LLM.", "pessoa"),
+        ("Recusa segura", "A pergunta fica retida", "antes da geração.", "bloqueio"),
+        ("Atendimento humano", "O chat orienta o cliente", "a procurar a equipe.", "pessoa"),
         ("Sem evidência", "O chat informa que o manual", "não cobre a dúvida.", "livro"),
         ("Resposta", "O cliente recebe a orientação", "com a página do manual.", "resposta"),
     ]
     partes = [
-        legenda(891, VERDE, "implementado"),
-        legenda(1050, CINZA, "previsto"),
+        legenda(1000, VERDE, "implementado"),
         faixa(94, "CONSULTA  ·  CAMINHO DA PERGUNTA"),
         faixa(312, "SAÍDAS"),
     ]
     for i, (entrada, saida) in enumerate(zip(entradas, saidas, strict=True)):
         x = 40 + 294 * i
-        partes.append(bloco(x, 144, *entrada, largura=238, pronto=i == 1))
-        partes.append(bloco(x, 362, *saida, largura=238, pronto=False))
+        partes.append(bloco(x, 144, *entrada, largura=238))
+        partes.append(bloco(x, 362, *saida, largura=238))
         if i:
             partes.append(ligar(f"M{x - 55} 203h53", i * 0.5))
             partes.append(texto(x - 28, 188, "OK" if i == 1 else "Sim", 14, OURO, 700, "middle"))
@@ -194,7 +193,7 @@ def consulta():
         texto(
             40,
             531,
-            "O chat bloqueia respostas inseguras ou sem apoio nos trechos do manual.",
+            "Se o texto gerado não confere com a fonte, o chat se abstém. Instruções inseguras geram bloqueio.",
             15,
         )
     )
