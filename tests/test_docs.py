@@ -59,7 +59,11 @@ def test_self_contained_vectors(image):
     assert root.get("viewBox")
     for element in root.iter():
         name = element.tag.split("}")[-1]
-        if name.startswith("animate"):
+        if name == "animate":
+            assert image.name == "amostra.svg"
+            assert element.get("attributeName") == "width"
+            assert int(element.attrib["to"]) > 0
+        elif name.startswith("animate"):
             assert name == "animateMotion"
             assert element.attrib["repeatCount"] == "indefinite"
         assert name not in {"script", "set", "foreignObject"}

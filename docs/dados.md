@@ -21,6 +21,10 @@ Contamos os três arquivos uma vez e deixamos de fora a cópia consolidada. O ca
 
 Os 944 IDs são distintos, mas há mensagens equivalentes dentro e entre conjuntos. A inspeção por letras e dígitos sem acentos encontrou 837 chaves e três grupos com rótulos conflitantes. Excluímos os oito registros desses grupos e 102 repetições. Com a semente 42, distribuímos os 834 chamados restantes entre treino (583), validação (125) e teste (126), preservando a proporção das classes. Os resultados valem para essa divisão.
 
+<p align="center">
+  <img src="visual/amostra.svg" width="100%" alt="Dos 834 chamados públicos, 583 foram para treino, 125 para validação e 126 para teste. Os 30 exemplos adicionais entraram só no treino.">
+</p>
+
 ## <img src="visual/testes.svg" width="23" alt=""> O que a base consegue medir
 
 O alvo é a intenção da conversa inteira e uma saudação inicial pode trazer sinal insuficiente. Dos 88 exemplos técnicos no treino original, apenas dez são de telecomunicações. O teste dessa base mede triagem geral. Para o caso específico de roteadores, avaliar também perguntas independentes, inclusive frases curtas sem vocabulário típico de atendimento.

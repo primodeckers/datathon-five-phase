@@ -206,8 +206,50 @@ def consulta():
     )
 
 
+def amostra():
+    grupos = [
+        ("Treino", 583, "#5079BC", "Ajuste do modelo"),
+        ("Validação", 125, "#A78BFA", "Escolha dos parâmetros"),
+        ("Teste", 126, OURO, "Avaliação final"),
+    ]
+    total = sum(contagem for _, contagem, _, _ in grupos)
+    elementos = []
+    inicio = 40
+    for i, (nome, n, cor, uso) in enumerate(grupos):
+        largura = round(1112 * n / total)
+        meio = inicio + largura // 2
+        elementos.extend(
+            [
+                f'<rect x="{inicio}" y="103" width="{largura}" height="55" rx="8" fill="{cor}">'
+                f'<animate attributeName="width" from="0" to="{largura}" '
+                f'dur="{0.65 + i * 0.25}s" fill="freeze"/></rect>',
+                texto(
+                    meio, 138, f"{nome} · {n}", 18, "white" if i == 0 else "#14254A", 700, "middle"
+                ),
+                texto(meio, 185, uso, 14, TEXTO, 400, "middle"),
+            ]
+        )
+        inicio += largura + 4
+    elementos.append(
+        texto(
+            40,
+            226,
+            "Os 30 exemplos autorais entraram depois da divisão. "
+            "O treino passou de 583 para 613 chamados.",
+            15,
+        )
+    )
+    return figura(
+        "Como dividimos os dados públicos",
+        f"Das 944 conversas, {total} ficaram após a limpeza. "
+        "Mantivemos a proporção das nove categorias em cada conjunto.",
+        250,
+        elementos,
+    )
+
+
 def gerar():
-    return {"pipeline.svg": triagem(), "consulta.svg": consulta()}
+    return {"pipeline.svg": triagem(), "consulta.svg": consulta(), "amostra.svg": amostra()}
 
 
 if __name__ == "__main__":
