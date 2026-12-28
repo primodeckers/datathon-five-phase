@@ -60,7 +60,9 @@ class Provider:
                 },
             }
         try:
-            with httpx.Client(timeout=45, trust_env=False, transport=self.transport) as client:
+            # O primeiro pedido local também carrega os pesos do disco para a GPU.
+            timeout = 90 if self.name == "ollama" else 45
+            with httpx.Client(timeout=timeout, trust_env=False, transport=self.transport) as client:
                 response = client.post(url, headers=headers, json=body)
                 response.raise_for_status()
                 result = response.json()

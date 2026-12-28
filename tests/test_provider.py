@@ -11,6 +11,7 @@ def test_provider_contract(name, caplog):
     payload = {"pergunta": "teste", "trechos": []}
 
     def handler(req):
+        assert req.extensions["timeout"]["read"] == (90 if name == "ollama" else 45)
         body = json.loads(req.content)
         assert "secret" not in str(req.url) and "secret" not in req.content.decode()
         if name == "gemini":
