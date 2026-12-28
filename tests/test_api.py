@@ -17,6 +17,11 @@ def client(tmp_path, monkeypatch):
         yield c
 
 
+@pytest.fixture(params=["/triagem", "/chat"])
+def route(request):
+    return request.param
+
+
 @pytest.mark.parametrize("text", ["x", "x" * 1000])
 def test_low_confidence_does_not_route(client, text):
     response = client.post("/triagem", json={"texto": text})
@@ -41,15 +46,15 @@ def test_low_confidence_does_not_route(client, text):
         {"texto": "segredo", "campo": "segredo"},
     ],
 )
-def test_rejects_bad_input_without_echo(client, body):
-    response = client.post("/triagem", json=body)
+def test_rejects_bad_input_without_echo(client, body, route):
+    response = client.post(route, json=body)
     assert response.status_code == 422
     assert "segredo" not in response.text
 
 
-def test_invalid_json(client):
+def test_invalid_json(client, route):
     result = client.post(
-        "/triagem", content=b'{"segredo":', headers={"Content-Type": "application/json"}
+        route, content=b'{"segredo":', headers={"Content-Type": "application/json"}
     )
     assert result.status_code == 422
     assert "segredo" not in result.text
@@ -68,3 +73,8 @@ def test_process_survives_unavailable_model(monkeypatch, tmp_path, corrupted):
         assert client.get("/health").status_code == 200
         assert client.get("/ready").status_code == 503
         assert client.post("/triagem", json={"texto": "olá"}).status_code == 503
+
+
+@pytest.mark.parametrize("text", ["x", "x" * 1000])
+def test_chat_low_confidence(client, text):
+    assert client.post("/chat", json={"texto": text}).json()["status"] == "encaminhado"

@@ -4,11 +4,19 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import joblib
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.answer import Chat, stop, validate
+from app.context import Blocked, generate
+from app.embeddings import Encoder
+from app.guards import unsafe
+from app.index import Index
+from app.provider import TimedOut, Unavailable, configured
+from app.retrieval import eligible
 from app.text import clean_text
 
 
@@ -44,6 +52,7 @@ class Triagem(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    load_dotenv(".env")
     path = Path(os.getenv("ARTIFACT_DIR", "artifacts")) / "triagem.joblib"
     # Carregar apenas o artefato local gerado pelo treino de confiança.
     app.state.bundle = None
@@ -54,6 +63,12 @@ async def lifespan(app: FastAPI):
             app.state.bundle = bundle
         except Exception:
             logging.getLogger(__name__).error("Não foi possível validar o classificador local.")
+    app.state.provider = configured()
+    app.state.index = None
+    try:
+        app.state.index = Index(path.parent, Encoder(path.parent / "e5"))
+    except Exception:
+        logging.getLogger(__name__).error("Índice indisponível. Execute scripts.build_index.")
     yield
 
 
@@ -103,3 +118,35 @@ def ready(request: Request):
 @app.post("/triagem", summary="Classificar um chamado")
 def triagem(chamado: Chamado, request: Request) -> Triagem:
     return classify(chamado.texto, get_bundle(request))
+
+
+@app.post("/chat", summary="Consultar o manual do roteador")
+def chat(chamado: Chamado, request: Request) -> Chat:
+    text = chamado.texto
+    if unsafe(text):
+        return stop("bloqueado")
+    result = classify(text, get_bundle(request))
+    category = result.categoria
+    if not result.tecnico:
+        return stop("encaminhado", category)
+    state = request.app.state
+    if state.index is None:
+        raise HTTPException(503, "Índice indisponível")
+    try:
+        hits = state.index.search(text)
+    except Exception:
+        raise HTTPException(503, "Falha na busca") from None
+    chunks = eligible(text, hits)
+    if not chunks:
+        return stop("sem_evidencia", category)
+    if state.provider is None:
+        raise HTTPException(503, "Gerador indisponível")
+    try:
+        raw, evidence = generate(state.provider, text, chunks)
+    except Blocked:
+        return stop("bloqueado", category)
+    except TimedOut:
+        raise HTTPException(504, "Tempo de geração esgotado") from None
+    except Unavailable:
+        raise HTTPException(503, "Gerador indisponível") from None
+    return validate(raw, evidence, category)
