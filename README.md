@@ -11,7 +11,7 @@
 
 ## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como a triagem funciona
 
-![O treino registra o modelo no MLflow e salva uma cópia local. A API carrega essa cópia para classificar os chamados.](docs/visual/triagem.svg)
+![O treino registra o modelo no MLflow e salva uma cópia local. A API carrega essa cópia para classificar os chamados.](docs/visual/fluxo-triagem.svg)
 
 “Como reiniciar o roteador?” e “Quero cancelar meu plano de internet” chegam pelo mesmo canal. A primeira pergunta pede uma orientação técnica. A segunda precisa ir para a equipe que cuida do contrato.
 

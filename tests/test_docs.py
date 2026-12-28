@@ -29,7 +29,7 @@ def test_diagrams_are_embedded_without_playback_links():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     spec = (ROOT / "docs/especificacao.md").read_text(encoding="utf-8")
     for doc, diagram in [(readme, "triagem"), (spec, "triagem"), (spec, "chat")]:
-        assert re.search(rf"!\[[^\]]+\]\((?:docs/)?visual/{diagram}\.svg\)", doc)
+        assert re.search(rf"!\[[^\]]+\]\((?:docs/)?visual/fluxo-{diagram}\.svg\)", doc)
         assert "#animar" not in doc
 
 
@@ -65,7 +65,7 @@ def test_self_contained_vectors(image):
 
 @pytest.mark.parametrize("name", ["triagem", "chat"])
 def test_diagram_motion(name):
-    root = ET.parse(ROOT / f"docs/visual/{name}.svg").getroot()
+    root = ET.parse(ROOT / f"docs/visual/fluxo-{name}.svg").getroot()
     css = "".join(root.itertext())
     assert ":target" not in css and ":hover" not in css
     assert ".signal { animation: travel " in css
