@@ -13,6 +13,55 @@
       13%, 83% { opacity: 1 }
       100% { transform: translateX(var(--distance)); opacity: 0 }
     }
+    .icon, .icon > *, .halo { transform-box: fill-box; transform-origin: center }
+    @media (prefers-reduced-motion: no-preference) {
+      .halo { animation: glow 3.2s ease-in-out var(--phase) infinite }
+      .icon { animation: lift 3.2s ease-in-out var(--phase) infinite }
+      .branch circle { animation: ping 2.4s ease-in-out var(--phase) infinite }
+      .branch circle:nth-of-type(2) { animation-delay: calc(var(--phase) + .35s) }
+      .branch circle:nth-of-type(3) { animation-delay: calc(var(--phase) + .7s) }
+      .branch circle:nth-of-type(4) { animation-delay: calc(var(--phase) + 1.05s) }
+      .writing { animation: write 2.8s ease-in-out var(--phase) infinite; stroke-dasharray: 1 }
+      .storage ellipse { animation: ping 3.2s ease-in-out infinite }
+      .filter .drop { animation: sift 1.6s ease-in infinite }
+      .bars path { transform-origin: center bottom; animation: level 1.9s ease-in-out infinite }
+      .bars path:nth-child(2) { animation-delay: -.55s }
+      .bars path:nth-child(3) { animation-delay: -1.3s }
+      .bars path:nth-child(4) { animation-delay: -.9s }
+      .code path:first-child { animation: expand 2.4s ease-in-out infinite }
+      .flag { transform-origin: left bottom; animation-name: wave }
+    }
+    @keyframes glow {
+      0%, 100% { opacity: .09 }
+      50% { opacity: .25; transform: scale(1.16) }
+    }
+    @keyframes lift {
+      0%, 100% { transform: translateY(1.5px) }
+      50% { transform: translateY(-2px) scale(1.12) }
+    }
+    @keyframes ping {
+      0%, 55%, 100% { fill-opacity: 0; fill: currentColor }
+      25% { fill-opacity: 1; fill: currentColor; transform: scale(1.24) }
+    }
+    @keyframes write {
+      0%, 100% { stroke-dashoffset: .96 }
+      35%, 78% { stroke-dashoffset: 0 }
+    }
+    .drop { opacity: 0 }
+    @keyframes sift {
+      0% { transform: translateY(-6px); opacity: 0 }
+      30%, 70% { opacity: 1 }
+      100% { transform: translateY(13px); opacity: 0 }
+    }
+    @keyframes level {
+      0%, 100% { transform: scaleY(.42) }
+      50% { transform: scaleY(1.1) }
+    }
+    @keyframes expand { 50% { transform: scaleX(1.28) } }
+    @keyframes wave {
+      0%, 100% { transform: rotate(-6deg) }
+      50% { transform: rotate(7deg) scale(1.08) }
+    }
   </style>
   <defs>
     <linearGradient id="bg" x2="1" y2=".8">
@@ -34,32 +83,57 @@
   <g transform="translate(34 70)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></g>
+    <circle class="halo" style="--phase: -2.4s" cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon storage" style="--phase: -2.4s; color: #b6a5ff">
+        <ellipse cx="12" cy="5.5" rx="8" ry="3"/>
+        <path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Dados</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Públicos + autorais</text>
   </g>
   <g transform="translate(298 70)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20l-8 9v6l-4 2v-8z"/></g>
+    <circle class="halo" style="--phase: -1.75s" cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon filter" style="--phase: -1.75s; color: #b6a5ff">
+        <path d="M2 4h20l-8 9v6l-4 2v-8z"/>
+        <circle class="drop" cx="12" cy="6" r="1.6" fill="currentColor" stroke="none"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Preparação</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Limpeza e divisão</text>
   </g>
   <g transform="translate(562 70)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h7v14h9M11 5h9M11 12h9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></g>
+    <circle class="halo" style="--phase: -1.1s" cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon branch" style="--phase: -1.1s; color: #b6a5ff">
+        <path d="M4 5h7v14h9M11 5h9M11 12h9"/>
+        <circle cx="4" cy="5" r="2"/>
+        <circle cx="20" cy="5" r="2"/>
+        <circle cx="20" cy="12" r="2"/>
+        <circle cx="20" cy="19" r="2"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Treino</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">TF-IDF + logística</text>
   </g>
   <g transform="translate(826 70)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20V12m6 8V8m6 12V11m5 9V4"/></g>
+    <circle class="halo" style="--phase: -0.45s" cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon bars" style="--phase: -0.45s; color: #b6a5ff">
+        <path d="M4 20V10"/>
+        <path d="M10 20V5"/>
+        <path d="M16 20V9"/>
+        <path d="M21 20V3"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">MLflow</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Métricas e modelo</text>
   </g>
@@ -104,32 +178,55 @@
   <g transform="translate(34 318)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/></g>
+    <circle class="halo" style="--phase: -2.8s" cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon message" style="--phase: -2.8s; color: #65e7c7">
+        <path d="M3 4h18v13H9l-5 4v-4H3z"/>
+        <path class="writing" pathLength="1" d="M7 9h10"/>
+        <path class="writing" pathLength="1" d="M7 13h6"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Chamado</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Texto do cliente</text>
   </g>
   <g transform="translate(298 318)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></g>
+    <circle class="halo" style="--phase: -2.15s" cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon code" style="--phase: -2.15s; color: #65e7c7">
+        <path d="m7 6-5 6 5 6m10-12 5 6-5 6"/>
+        <path d="M14 3l-4 18"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">FastAPI</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">POST /triagem</text>
   </g>
   <g transform="translate(562 318)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h7v14h9M11 5h9M11 12h9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></g>
+    <circle class="halo" style="--phase: -1.5s" cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon branch" style="--phase: -1.5s; color: #65e7c7">
+        <path d="M4 5h7v14h9M11 5h9M11 12h9"/>
+        <circle cx="4" cy="5" r="2"/>
+        <circle cx="20" cy="5" r="2"/>
+        <circle cx="20" cy="12" r="2"/>
+        <circle cx="20" cy="19" r="2"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Classificador</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Modelo em memória</text>
   </g>
   <g transform="translate(826 318)">
     <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
     <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
-    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
-    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></g>
+    <circle class="halo" style="--phase: -0.85s" cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <g class="icon flag" style="--phase: -0.85s; color: #65e7c7">
+        <path d="M5 20V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/>
+      </g>
+    </g>
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Decisão</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Categoria e confiança</text>
   </g>

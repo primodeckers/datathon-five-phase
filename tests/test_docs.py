@@ -53,3 +53,7 @@ def test_diagram_motion(name):
     signals = root.findall(".//{*}g[@class='signal']")
     assert len(links) == len(signals) == 7
     assert "@keyframes travel" in "".join(root.itertext())
+    icons = [g for g in root.findall(".//{*}g") if "icon" in g.get("class", "").split()]
+    assert len(icons) == 8
+    assert all(not icon.findall(".//{*}text") for icon in icons)
+    assert "@keyframes lift" in "".join(root.itertext())
