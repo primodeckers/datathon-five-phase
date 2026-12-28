@@ -50,20 +50,24 @@ def test_self_contained_vectors(image):
     css = "".join(root.itertext())
     assert "@import" not in css
     assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
-    if "@keyframes" in css:
-        assert "prefers-reduced-motion: reduce" in css
-        assert "animation: none" in css
 
 
 @pytest.mark.parametrize("name", ["triagem", "chat"])
 def test_diagram_motion(name):
     root = ET.parse(ROOT / f"docs/visual/{name}.svg").getroot()
-    assert root.get("id") == "animar"
+    css = "".join(root.itertext())
+    assert ":target" not in css and ":hover" not in css
+    assert ".signal { animation: travel " in css
+    assert ".icon { animation: lift " in css
+    reduced = css.split("@media (prefers-reduced-motion: reduce)", 1)[1]
+    assert ".signal { animation-duration:" in reduced
+    assert ".icon { animation-duration:" in reduced
+    assert not re.search(r"(?:\*|\.icon|\.signal)\s*\{[^}]*animation:\s*none", reduced)
     links = root.findall(".//{*}path[@marker-end]")
     signals = root.findall(".//{*}g[@class='signal']")
     assert len(links) == len(signals) == 7
-    assert "@keyframes travel" in "".join(root.itertext())
+    assert "@keyframes travel" in css
     icons = [g for g in root.findall(".//{*}g") if "icon" in g.get("class", "").split()]
     assert len(icons) == 8
     assert all(not icon.findall(".//{*}text") for icon in icons)
-    assert "@keyframes lift" in "".join(root.itertext())
+    assert "@keyframes lift" in css

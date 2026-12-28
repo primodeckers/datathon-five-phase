@@ -1,4 +1,4 @@
-<svg id="animar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
   <title id="title">Treinamento e triagem local</title>
   <desc id="desc">O treino registra resultados no MLflow e exporta o classificador usado pela API.</desc>
   <style>
@@ -62,10 +62,11 @@
       0%, 100% { transform: rotate(-6deg) }
       50% { transform: rotate(7deg) scale(1.08) }
     }
-    /* O link #animar permite optar pelo movimento nesta figura. */
     @media (prefers-reduced-motion: reduce) {
-      svg:not(:target) * { animation: none !important }
-      svg:not(:target) .link { stroke-opacity: 1 }
+      .halo { animation: none; opacity: .13 }
+      .signal { animation-duration: 2.6s }
+      .down .signal { animation-duration: 3.8s }
+      .icon { animation-duration: 5s }
     }
   </style>
   <defs>
