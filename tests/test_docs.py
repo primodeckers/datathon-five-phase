@@ -28,11 +28,19 @@ def test_local_links_and_images(doc):
 @pytest.mark.parametrize(
     "image", sorted((ROOT / "docs/visual").glob("*.svg")), ids=lambda path: path.name
 )
-def test_static_vectors(image):
+def test_self_contained_vectors(image):
     root = ET.parse(image).getroot()
     assert root.get("viewBox")
     for element in root.iter():
         name = element.tag.split("}")[-1]
         assert not name.startswith("animate")
         assert name not in {"script", "set", "foreignObject"}
-    assert "@keyframes" not in image.read_text(encoding="utf-8")
+        for attr, value in element.attrib.items():
+            assert not attr.lower().startswith("on")
+            if attr.endswith("href"):
+                assert value.startswith("#")
+    css = "".join(root.itertext())
+    assert "@import" not in css
+    assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
+    if "@keyframes" in css:
+        assert "prefers-reduced-motion: no-preference" in css
