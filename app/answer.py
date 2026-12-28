@@ -40,7 +40,7 @@ class Draft(BaseModel):
 def supported(answer: str, text: str) -> bool:
     if not answer.endswith("."):
         return False
-    if f". {answer}" in f". {text}":
+    if any(f"{prefix} {answer}" in f". {text}" for prefix in (".", "Nota:", "Dicas:")):
         return True
     # Na tabela de LEDs o pypdf junta a célula de status à de descrição.
     return "LED Status Indicação" in text and any(
