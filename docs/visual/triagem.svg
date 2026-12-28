@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
   <title id="title">Treinamento e triagem local</title>
   <desc id="desc">O treino registra resultados no MLflow e exporta o classificador usado pela API.</desc>
+  <style>
+    .signal { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      .link { stroke-opacity: .55 }
+      .signal { animation: travel 1.65s linear infinite; animation-delay: var(--delay) }
+      .down .signal { animation-duration: 2.4s }
+    }
+    @keyframes travel {
+      0%   { transform: translateX(2px); opacity: 0 }
+      13%, 83% { opacity: 1 }
+      100% { transform: translateX(var(--distance)); opacity: 0 }
+    }
+  </style>
   <defs>
     <linearGradient id="bg" x2="1" y2=".8">
       <stop stop-color="#131938"/><stop offset="1" stop-color="#09162a"/>
@@ -50,10 +63,42 @@
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">MLflow</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Métricas e modelo</text>
   </g>
-  <path d="M234 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
-  <path d="M498 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
-  <path d="M762 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
-  <path d="M662 206v102" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
+  <g class="flow right" transform="translate(234 136)"
+     style="--distance: 47px; --delay: -1.38s" fill="#b6a5ff">
+    <path class="link" d="M0 0h54" stroke="#b6a5ff" stroke-width="3" marker-end="url(#violet)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g class="flow right" transform="translate(498 136)"
+     style="--distance: 47px; --delay: -0.91s" fill="#b6a5ff">
+    <path class="link" d="M0 0h54" stroke="#b6a5ff" stroke-width="3" marker-end="url(#violet)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g class="flow right" transform="translate(762 136)"
+     style="--distance: 47px; --delay: -0.44s" fill="#b6a5ff">
+    <path class="link" d="M0 0h54" stroke="#b6a5ff" stroke-width="3" marker-end="url(#violet)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g class="flow down" transform="translate(662 206) rotate(90)"
+     style="--distance: 95px; --delay: -1.15s" fill="#b6a5ff">
+    <path class="link" d="M0 0h102" stroke="#b6a5ff" stroke-width="3" marker-end="url(#violet)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
   <text x="755" y="261" fill="#b6a5ff" font-size="16" font-weight="600">triagem.joblib</text>
   <text x="34" y="289" text-anchor="start" font-size="17" font-weight="700" fill="#65e7c7" letter-spacing="2.3">02   /   INFERÊNCIA LOCAL</text>
   <g transform="translate(34 318)">
@@ -88,7 +133,31 @@
     <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Decisão</text>
     <text x="100" y="112" fill="#cad5ed" font-size="17">Categoria e confiança</text>
   </g>
-  <path d="M234 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
-  <path d="M498 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
-  <path d="M762 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
+  <g class="flow right" transform="translate(234 384)"
+     style="--distance: 47px; --delay: -0.38s" fill="#65e7c7">
+    <path class="link" d="M0 0h54" stroke="#65e7c7" stroke-width="3" marker-end="url(#mint)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g class="flow right" transform="translate(498 384)"
+     style="--distance: 47px; --delay: -1.59s" fill="#65e7c7">
+    <path class="link" d="M0 0h54" stroke="#65e7c7" stroke-width="3" marker-end="url(#mint)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g class="flow right" transform="translate(762 384)"
+     style="--distance: 47px; --delay: -0.76s" fill="#65e7c7">
+    <path class="link" d="M0 0h54" stroke="#65e7c7" stroke-width="3" marker-end="url(#mint)"/>
+    <g class="signal">
+      <circle r="10" opacity=".16"/>
+      <circle r="6" opacity=".6"/>
+      <circle r="3.5" fill="#fff"/>
+    </g>
+  </g>
 </svg>
