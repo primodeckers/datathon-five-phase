@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.provider import PROMPT_VERSION
-from app.text import clean_text
+from app.text import clean_text, mask
 
 
 def expected_pages(case):
@@ -31,7 +31,7 @@ def correct(case, answer, chunks, calls):
             and answer["fontes"][0]
             == dict(manual_id=c.manual_id, pagina=c.pagina, trecho_id=c.trecho_id)
             and case["fato"].casefold() in answer["resposta"].casefold()
-            and answer["resposta"] in c.text
+            and answer["resposta"] in mask(c.text)
             for c in chunks
         )
     )

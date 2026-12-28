@@ -10,6 +10,11 @@ def test_requires_fact_and_source():
     ref = dict(manual_id="v1", pagina=1, trecho_id="a")
     answer = dict(status="respondido", resposta="Cabo azul.", fontes=[ref])
     assert correct(case, answer, [chunk], 1)
+    annotated = {**case, "pagina": "1|2"}
+    page = Chunk("v1", 2, "Cabo\nazul.", "b")
+    second = {**answer, "fontes": [dict(manual_id="v1", pagina=2, trecho_id="b")]}
+    assert correct(annotated, second, [page], 1)
+    assert not correct(case, second, [page], 1)
     assert not correct(case, {**answer, "resposta": "Cabo verde."}, [chunk], 1)
     assert not correct(case, {**answer, "fontes": []}, [chunk], 1)
 
