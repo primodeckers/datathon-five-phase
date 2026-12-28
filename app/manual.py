@@ -7,7 +7,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
 
-MANUAL = Path("docs/manual/brisa-r1.pdf")
+from app.source import verify_pdf
 
 
 @dataclass(frozen=True)
@@ -17,19 +17,42 @@ class Page:
     text: str
 
 
-def pages(path: Path = MANUAL) -> list[Page]:
+def support_text(number: int, raw: str) -> str:
+    """Capítulos e FAQ da edição 1910013387. A referência é a página física do PDF."""
+    lines = [line.strip() for line in raw.splitlines() if line.strip()]
+    if number < 96:
+        # As aberturas de capítulo não têm número impresso abaixo do cabeçalho.
+        if len(lines) < 2 or not lines[1].isdigit():
+            return ""
+        lines = lines[2:]
+    elif lines and lines[0].isdigit():
+        lines = lines[1:]
+    body = []
+    for line in lines:
+        # Remover marcadores de lista sem alterar durações, endereços ou valores.
+        line = re.sub(r"^(?:•\s*|(?:\d{1,2}\.\s+)+|\d{1,2}\s*\)\s+)", "", line)
+        body.append(line)
+    return " ".join(" ".join(body).split()).replace("Wi- Fi", "Wi-Fi")
+
+
+def pages(path: Path, *, official: bool = True) -> list[Page]:
     raw = path.read_bytes()
+    if official:
+        verify_pdf(raw)
     version = hashlib.sha256(raw).hexdigest()
     result = []
     try:
         reader = PdfReader(BytesIO(raw), strict=True)
         for n, page in enumerate(reader.pages, 1):
-            lines = page.extract_text().splitlines()
-            if len(lines) >= 3 and " ".join(lines[0].split()) == "BRISA R1 / GUIA DO ROTEADOR":
-                # Marcar o fim do título para validar frases completas na resposta.
-                lines = [lines[1] + ".", *lines[2:]]
-            text = " ".join(" ".join(lines).split())
-            text = re.sub(r" COPILOTO DE SUPORTE / MODELO FICTÍCIO / V1 \d+ / \d+$", "", text)
+            if official and not 7 <= n <= 104:
+                continue
+            text = page.extract_text()
+            if official:
+                text = support_text(n, text)
+                if not text:
+                    continue
+            else:
+                text = " ".join(text.split())
             if not text:
                 raise ValueError(f"Página {n} sem texto")
             result.append(Page(version, n, text))

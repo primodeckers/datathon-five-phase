@@ -7,7 +7,8 @@ import numpy as np
 
 from app.chunks import OVERLAP, SIZE, Chunk, split
 from app.embeddings import MODEL, REV, Encoder, checksum
-from app.manual import MANUAL, pages
+from app.manual import pages
+from app.source import FILENAME
 
 
 def manifest(chunks: list[Chunk], vectors: Path):
@@ -22,19 +23,24 @@ def manifest(chunks: list[Chunk], vectors: Path):
     }
 
 
-def build(directory: Path, encoder: Encoder, path: Path = MANUAL):
-    chunks = split(pages(path))
+def build(directory: Path, encoder: Encoder, path: Path | None = None):
+    chunks = split(pages(path or directory / FILENAME, official=path is None))
     vectors = directory / "manual.npy"
-    np.save(vectors, encoder.encode([c.text for c in chunks], query=False), allow_pickle=False)
+    # Limitar o uso de memória durante a codificação do guia completo.
+    batches = [
+        encoder.encode([c.text for c in chunks[start : start + 8]], query=False)
+        for start in range(0, len(chunks), 8)
+    ]
+    np.save(vectors, np.concatenate(batches), allow_pickle=False)
     (directory / "index.json").write_text(
         json.dumps(manifest(chunks, vectors), indent=2), encoding="utf8"
     )
 
 
 class Index:
-    def __init__(self, directory: Path, encoder: Encoder, path: Path = MANUAL):
+    def __init__(self, directory: Path, encoder: Encoder, path: Path | None = None):
         self.encoder = encoder
-        self.chunks = split(pages(path))
+        self.chunks = split(pages(path or directory / FILENAME, official=path is None))
         self.manual_id = self.chunks[0].manual_id
         vectors = directory / "manual.npy"
         if json.loads((directory / "index.json").read_bytes()) != manifest(self.chunks, vectors):

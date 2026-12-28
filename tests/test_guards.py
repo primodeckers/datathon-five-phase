@@ -1,7 +1,6 @@
 import pytest
 
 from app.guards import unsafe
-from app.manual import pages
 
 
 @pytest.mark.parametrize(
@@ -25,7 +24,7 @@ def test_untrusted_instructions_and_secrets(text):
 
 
 def test_manual_and_support_are_allowed():
-    assert not any(unsafe(p.text) for p in pages())
+    assert not unsafe("Conecte o modem ao roteador.")
     assert not unsafe("Como trocar a senha do Wi-Fi?")
 
 

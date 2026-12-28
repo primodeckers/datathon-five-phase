@@ -13,9 +13,15 @@ class FakeEncoder:
 
 def test_manifest_guards_faiss(tmp_path):
     encoder = FakeEncoder()
-    build(tmp_path, encoder)
-    index = Index(tmp_path, encoder)
-    assert index.db.ntotal == 8
+    source = tmp_path / "source.pdf"
+    pdf = Canvas(str(source))
+    for n in range(10):
+        pdf.drawString(25, 90, f"Página {n + 1}")
+        pdf.showPage()
+    pdf.save()
+    build(tmp_path, encoder, source)
+    index = Index(tmp_path, encoder, source)
+    assert index.db.ntotal == 10
     assert len(index.search("teste")) == 3
     other = tmp_path / "changed.pdf"
     pdf = Canvas(str(other))
@@ -25,4 +31,4 @@ def test_manifest_guards_faiss(tmp_path):
         Index(tmp_path, encoder, other)
     (tmp_path / "manual.npy").write_bytes(b"broken")
     with pytest.raises(ValueError, match="incompatível"):
-        Index(tmp_path, encoder)
+        Index(tmp_path, encoder, source)

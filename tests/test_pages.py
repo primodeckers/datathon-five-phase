@@ -1,8 +1,7 @@
 import pytest
 from reportlab.pdfgen.canvas import Canvas
 
-from app.manual import pages
-from scripts.build_manual import PAGES
+from app.manual import pages, support_text
 
 
 def test_page_order_and_origin(tmp_path):
@@ -12,10 +11,20 @@ def test_page_order_and_origin(tmp_path):
         pdf.drawString(25, 90, title)
         pdf.showPage()
     pdf.save()
-    first, second = pages(path)
-    assert first.manual_id == second.manual_id != pages()[0].manual_id
+    first, second = pages(path, official=False)
+    assert first.manual_id == second.manual_id
     assert (first.pagina, first.text, second.pagina, second.text) == (1, "Teste", 2, "Conexão")
-    assert [p.text for p in pages()] == [f"{title}. {body} {check}" for title, body, check in PAGES]
+    with pytest.raises(ValueError, match="incompatível"):
+        pages(path)
+
+
+def test_chapter_and_faq_layout():
+    assert support_text(12, "Capítulo 2\n9\n1. Conecte o cabo.\n2. Aguarde 2 minutos.") == (
+        "Conecte o cabo. Aguarde 2 minutos."
+    )
+    assert support_text(56, "Capítulo 11\n53") == ""
+    assert support_text(14, "Capítulo 3\nTítulo") == ""
+    assert support_text(99, "96\n• Rede Wi-\nFi\n1) Teste.") == "Rede Wi-Fi Teste."
 
 
 @pytest.mark.parametrize("kind", ["invalid", "empty", "blank"])
@@ -29,4 +38,4 @@ def test_reject_unusable_pdf(tmp_path, kind):
             pdf.showPage()
         pdf.save()
     with pytest.raises(ValueError):
-        pages(path)
+        pages(path, official=False)

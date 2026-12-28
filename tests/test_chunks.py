@@ -1,5 +1,5 @@
 from app.chunks import split
-from app.manual import Page, pages
+from app.manual import Page
 
 
 def test_split_is_page_local_and_stable():
@@ -12,4 +12,3 @@ def test_split_is_page_local_and_stable():
     assert len({a.trecho_id, b.trecho_id, c.trecho_id}) == 3
     assert split(sample) == [a, b, c]
     assert split([Page("xyz", 1, long.text)])[0].trecho_id != a.trecho_id
-    assert len(split(pages())) == 8
