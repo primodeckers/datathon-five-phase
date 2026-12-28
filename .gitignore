@@ -1,1 +1,36 @@
 /docs/intuctions/
+
+# Configuração e credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/secrets/
+
+# Python e testes
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Dados, pesos e rastreamento local
+/tmp/
+/data/
+/artifacts/
+/mlruns/
+/mlartifacts/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.joblib
+*.pkl
+*.faiss
+*.safetensors
