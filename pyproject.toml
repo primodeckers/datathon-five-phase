@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers"
+addopts = "--strict-markers -m 'not integration and not live'"
 markers = [
     "integration: exige dados e serviços locais",
     "live: exige provedor externo",
