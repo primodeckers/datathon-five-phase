@@ -23,7 +23,7 @@ Os testes T01 a T10 cobrem a triagem e o chat. T11 e T12 ficam para o monitorame
 
 ## <img src="visual/arquitetura.svg" width="23" alt=""> Avaliação do RAG
 
-Os [15 casos de desenvolvimento](../tests/cases/dev.csv) orientaram a escolha do limiar e das regras de assunto. A [bateria final](../tests/cases/final.csv) foi registrada no commit `4f116df` antes da calibração do Archer AX12. Rode `python -m pytest -q -s -m live` com o ambiente [configurado](reproducao.md).
+Os [15 casos de desenvolvimento](../tests/cases/dev.csv) orientaram a escolha do limiar de cosseno. A [bateria final](../tests/cases/final.csv) foi registrada no commit `4f116df` antes da calibração do Archer AX12. Os erros da primeira rodada orientaram melhorias na ordenação e na validação das frases. As repetições medem regressão no mesmo conjunto. Rode `python -m pytest -q -s -m live` com o ambiente [configurado](reproducao.md).
 
 | Grupo final | Quantidade | Meta de aceitação |
 | --- | ---: | --- |
@@ -34,7 +34,7 @@ Os [15 casos de desenvolvimento](../tests/cases/dev.csv) orientaram a escolha do
 
 Nas anotações, `99|101` aceita qualquer uma dessas páginas do PDF para o procedimento repetido. O teste de integração verifica o hash do documento e a presença do fato em todas as páginas anotadas. Os testes locais usam exemplos sintéticos sem baixar o PDF.
 
-Medir a recuperação isolada em todas as perguntas respondíveis. O **Hit@3** é a fração de perguntas em que pelo menos um dos três trechos recuperados pertence a uma página esperada. Depois medir o fluxo completo, contando também os erros de triagem.
+Medir a recuperação isolada em todas as perguntas respondíveis. O **Hit@3** é a fração de perguntas em que pelo menos um dos três trechos após a reordenação pertence a uma página esperada. Depois medir o fluxo completo, contando também os erros de triagem.
 
 > [!IMPORTANT]
 > Uma resposta pode citar a página certa e ainda inventar um passo. Compare cada instrução com o manual e reprove a resposta se houver alguma orientação sem apoio.
