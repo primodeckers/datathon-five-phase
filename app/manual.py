@@ -33,6 +33,8 @@ def support_text(number: int, raw: str) -> str:
             body.append("\n")
             if not line.endswith((".", ":", "?")):
                 line += "."
+        if line.startswith("• Para "):
+            body.append("\n")
         # Remover marcadores de lista sem alterar durações, endereços ou valores.
         line = re.sub(r"^(?:•\s*|(?:\d{1,2}\.\s+)+|\d{1,2}\s*\)\s+)", "", line)
         body.append(line)

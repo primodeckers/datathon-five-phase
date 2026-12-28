@@ -39,3 +39,8 @@ def test_reject_unusable_pdf(tmp_path, kind):
         pdf.save()
     with pytest.raises(ValueError):
         pages(path, official=False)
+
+
+def test_new_procedure_has_a_boundary():
+    text = support_text(35, "Capítulo 7\n32\nOutro assunto.\n• Para alterar o nome:\n1. Escolha.")
+    assert text == "Outro assunto.\nPara alterar o nome: Escolha."
