@@ -27,7 +27,16 @@ def test_manifest_detects_tampering(monkeypatch, tmp_path):
     monkeypatch.setattr("scripts.prepare_data.load_source", lambda _: samples())
     manifest = prepare(tmp_path, 42)
     directory = tmp_path / "processed"
-    assert len(read_split("train", manifest, directory)[0]) == 70
+    assert len(read_split("train", manifest, directory)[0]) == 70 + manifest["domain_train_only"]
+    assert len(read_split("test", manifest, directory)[0]) == 15
     (directory / "train.jsonl").write_bytes(b"changed")
     with pytest.raises(ValueError, match="alterado"):
         read_split("train", manifest, directory)
+
+
+def test_domain_cannot_repeat_an_evaluation_example():
+    from scripts.prepare_data import extend_training
+
+    splits = {"train": [], "test": [{"text": "Conexão!"}]}
+    with pytest.raises(ValueError, match="duplicado"):
+        extend_training(splits, {"suporte_tecnico": ["conexao"]})

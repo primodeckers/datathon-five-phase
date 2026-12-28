@@ -7,7 +7,7 @@ from pathlib import Path
 from sklearn.model_selection import train_test_split
 
 from app.text import clean_text, group_key
-from scripts.source import HASHES, REVISION, load_source
+from scripts.source import HASHES, LABELS, REVISION, load_source
 
 DATA = Path("data/processed")
 
@@ -40,9 +40,26 @@ def partition(rows: list[dict], seed: int) -> tuple[dict, dict]:
     return {"train": train, "validation": validation, "test": test}, dict(rejected)
 
 
+def extend_training(splits: dict, examples: dict) -> int:
+    seen = {group_key(row["text"]) for part in splits.values() for row in part}
+    added = 0
+    for label, texts in examples.items():
+        for text in texts:
+            key = group_key(text)
+            if not key or key in seen or label not in LABELS:
+                raise ValueError("Exemplo de domínio inválido ou duplicado")
+            seen.add(key)
+            splits["train"].append(
+                {"id": f"local-{added}", "text": clean_text(text), "label": label}
+            )
+            added += 1
+    return added
+
+
 def prepare(root: Path, seed: int) -> dict:
     rows = load_source(root / "raw")
     splits, rejected = partition(rows, seed)
+    domain = Path(__file__).with_name("domain.json").read_text(encoding="utf-8").encode()
     output = root / "processed"
     output.mkdir(parents=True, exist_ok=True)
     manifest = {
@@ -50,6 +67,8 @@ def prepare(root: Path, seed: int) -> dict:
         "sources": HASHES,
         "seed": seed,
         "rows": len(rows),
+        "domain_train_only": extend_training(splits, json.loads(domain)),
+        "domain_sha256": hashlib.sha256(domain).hexdigest(),
         "rejected": rejected,
         "splits": {},
     }

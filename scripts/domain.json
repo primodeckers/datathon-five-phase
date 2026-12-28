@@ -1,0 +1,42 @@
+{
+  "suporte_tecnico": [
+    "Preciso configurar o roteador pela primeira vez",
+    "Não consigo instalar meu roteador",
+    "Como faço para reiniciar o modem?",
+    "Onde fica o botão para reiniciar?",
+    "Posso restaurar as configurações de fábrica do roteador?",
+    "A conexão caiu e não volta",
+    "Perdi a conexão com a rede sem fio",
+    "Meu Wi-Fi sumiu, como conectar novamente?",
+    "Minha internet caiu depois de desligar o roteador",
+    "Quero trocar a senha do Wi-Fi",
+    "Como alterar o nome da rede?",
+    "O LED de internet está piscando em vermelho",
+    "A luz de energia não acende",
+    "O que significa a luz laranja no roteador?",
+    "Como ligar o cabo de rede na porta WAN?",
+    "Meu aparelho não encontra a rede wifi",
+    "O sinal está fraco em outro cômodo",
+    "Como recuperar o acesso ao painel de configuração?"
+  ],
+  "compra": [
+    "Quero comprar um roteador novo",
+    "Gostaria de contratar internet residencial",
+    "Como faço para adquirir outro modem?"
+  ],
+  "cancelamento": [
+    "Preciso cancelar o aluguel do roteador",
+    "Quero cancelar minha assinatura de internet",
+    "Como encerrar meu contrato de banda larga?"
+  ],
+  "duvida_produto": [
+    "Qual é o preço do roteador?",
+    "Quanto custa esse modelo de modem?",
+    "Tem roteador disponível para venda?"
+  ],
+  "reclamacao": [
+    "Fui cobrado duas vezes pelo aluguel do modem",
+    "A conta da internet veio errada",
+    "Ainda não entregaram meu equipamento"
+  ]
+}
