@@ -14,3 +14,10 @@ def test_manual_features_and_generic_words():
     assert eligible("Como ativar o Wi-Fi para convidados?", [(c, 0.88)]) == [c]
     assert not eligible("Como configurar a rede?", [(c, 0.99)])
     assert not eligible("Rede de convidados", [(c, 0.879)])
+
+
+def test_only_best_eligible_passage_is_sent():
+    a = Chunk("v", 1, "Apresentação geral.", "a")
+    b = Chunk("v", 2, "Porta WAN.", "b")
+    c = Chunk("v", 3, "Conexão WAN.", "c")
+    assert eligible("Onde conectar na WAN?", [(a, 0.95), (b, 0.93), (c, 0.91)]) == [b]

@@ -29,4 +29,7 @@ def topics(text: str) -> set[str]:
 
 def eligible(question: str, hits: list[tuple[Chunk, float]]) -> list[Chunk]:
     intent = topics(question)
-    return [c for c, score in hits if score >= MIN_SCORE and intent & topics(c.text)]
+    for c, score in hits:
+        if score >= MIN_SCORE and intent & topics(c.text):
+            return [c]
+    return []
