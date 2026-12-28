@@ -95,15 +95,15 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 
 ### Como o chat escolhe a fonte
 
-1. O pypdf extrai o texto do [manual](manual/brisa-r1.pdf). O divisor do LangChain respeita cada página, com limite de 800 caracteres e sobreposição de até 120. Na versão atual, cada página cabe em um trecho.
+1. O pypdf lê o [Guia do Usuário do Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf). As 82 páginas de suporte geram 164 trechos. O divisor do LangChain prioriza seções e frases dentro de cada página, com limite de 800 caracteres e sobreposição de até 120.
 2. O E5 multilíngue usa os prefixos `query:` e `passage:`. Calculamos a média dos vetores dos tokens sem o preenchimento e normalizamos o resultado. O FAISS compara os vetores de 384 dimensões por produto interno em memória.
-3. Dos três vizinhos mais próximos, seguem para o gerador os que alcançam cosseno de 0,86 e compartilham pelo menos um [assunto do guia](../app/retrieval.py) com a pergunta. Termos genéricos como “roteador” são insuficientes.
-4. O [prompt brisa-v1](../app/provider.py) pede frases consecutivas de um único trecho ou uma resposta vazia. O servidor confere o ID, o texto literal e os limites das frases. A página vem do índice. A resposta está limitada a 800 caracteres, com até 512 tokens de geração.
+3. Entre os três resultados ordenados por similaridade, selecionamos o primeiro com cosseno de pelo menos 0,88 e um [termo em comum](../app/retrieval.py). Comparamos prefixos de até cinco caracteres e descartamos termos genéricos como “roteador”. Só esse trecho segue para o provedor. Assim, instruções de procedimentos diferentes não se misturam.
+4. O [prompt ax12-guia-2](../app/provider.py) pede frases consecutivas de um único trecho ou uma resposta vazia. O servidor confere o ID, o texto literal e os limites das frases. Na tabela de LEDs, a descrição de uma célula também pode servir de resposta. A página vem do índice e corresponde à contagem do visualizador, incluindo a capa. A resposta está limitada a 800 caracteres, com até 512 tokens de geração.
 5. No [ensaio publicado](../reports/validacao.md), o Ollama serviu o Gemma 3 localmente. O adaptador do Gemini passou por testes simulados. Os limites de espera por operação HTTP são 90 segundos no Ollama e 45 no Gemini.
 
 ### O que sai da API
 
-O filtro procura tentativas de mudar instruções e padrões de credenciais. Antes da geração, a aplicação substitui e-mail, CPF e telefone por `[dado]`. O provedor recebe a pergunta tratada e os pares de ID e texto dos trechos selecionados, além das instruções fixas. A aplicação rejeita respostas com padrões de dados pessoais ou instruções bloqueadas.
+O filtro procura tentativas de mudar instruções e padrões de credenciais. Antes da geração, a aplicação substitui e-mail, CPF e telefone por `[dado]`. O provedor recebe a pergunta tratada e o ID e o texto do trecho escolhido, além das instruções fixas. A aplicação rejeita respostas com padrões de dados pessoais ou instruções bloqueadas.
 
 > [!WARNING]
 > As regras podem deixar passar nomes, dados escritos por extenso ou instruções disfarçadas. Use apenas dados fictícios. A conferência literal evita passos inventados, mas uma frase verdadeira ainda pode ser inadequada à pergunta.
