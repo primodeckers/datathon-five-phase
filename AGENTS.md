@@ -10,6 +10,8 @@
 
 ## Documentação
 
+- Atualize sempre a documentação afetada por cada mudança. No mesmo ciclo de trabalho, revise README, roteiro, contratos, comandos, testes, resultados e diagramas. Antes do push, confira se exemplos e indicadores de progresso refletem o comportamento testado.
+
 - Escreva em português brasileiro, com frases diretas e exemplos de atendimento. Comece pelo que o leitor quer descobrir. Descreva decisões e limites com dados, sem slogans, elogios ao projeto ou fórmulas de apresentação.
 - Separe o que já funciona das propostas das próximas etapas. Ao publicar uma métrica, informe a divisão, o tamanho da amostra e como reproduzir o resultado.
 - Nos guias em `docs/` e `reports/`, inclua um link de volta ao README e identifique o assunto no cabeçalho. Reutilize os ícones de `docs/visual/` com 30 px no título e 23 px nas seções. Use `alt=""` para ícones decorativos. Reserve os destaques do GitHub para decisões, limitações e próximos passos.
