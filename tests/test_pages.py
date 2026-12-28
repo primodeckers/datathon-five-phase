@@ -15,7 +15,7 @@ def test_page_order_and_origin(tmp_path):
     first, second = pages(path)
     assert first.manual_id == second.manual_id != pages()[0].manual_id
     assert (first.pagina, first.text, second.pagina, second.text) == (1, "Teste", 2, "Conexão")
-    assert [p.text for p in pages()] == [" ".join(parts) for parts in PAGES]
+    assert [p.text for p in pages()] == [f"{title}. {body} {check}" for title, body, check in PAGES]
 
 
 @pytest.mark.parametrize("kind", ["invalid", "empty", "blank"])

@@ -24,8 +24,11 @@ def pages(path: Path = MANUAL) -> list[Page]:
     try:
         reader = PdfReader(BytesIO(raw), strict=True)
         for n, page in enumerate(reader.pages, 1):
-            text = " ".join(page.extract_text().split())
-            text = text.removeprefix("BRISA R1 / GUIA DO ROTEADOR ")
+            lines = page.extract_text().splitlines()
+            if len(lines) >= 3 and " ".join(lines[0].split()) == "BRISA R1 / GUIA DO ROTEADOR":
+                # Marcar o fim do título para validar frases completas na resposta.
+                lines = [lines[1] + ".", *lines[2:]]
+            text = " ".join(" ".join(lines).split())
             text = re.sub(r" COPILOTO DE SUPORTE / MODELO FICTÍCIO / V1 \d+ / \d+$", "", text)
             if not text:
                 raise ValueError(f"Página {n} sem texto")
