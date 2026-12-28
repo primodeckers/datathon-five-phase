@@ -6,6 +6,12 @@
 
 A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e devolve a categoria, a confiança e a versão do modelo. Na [próxima etapa](docs/roteiro.md), os chamados técnicos poderão receber uma resposta com a página do manual que sustenta a orientação.
 
+## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como a triagem funciona
+
+![O treino registra o modelo no MLflow e salva uma cópia local. A API carrega essa cópia para classificar os chamados.](docs/visual/triagem.svg)
+
+O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no MLflow. A API lê o arquivo uma vez, na inicialização. Assim, cada pedido pode ser classificado mesmo com o servidor de experimentos desligado.
+
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
 No teste reservado, a regressão logística com TF-IDF acertou **103 de 126** chamados (81,75%). O F1 macro foi **0,8074** e o recall de suporte técnico foi **80%** (12 de 15). A base é sintética. Consulte as [decisões de dados](docs/dados.md) antes de extrapolar os resultados.

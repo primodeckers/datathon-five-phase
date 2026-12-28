@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 490" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" role="img" aria-labelledby="title desc">
+  <title id="title">Treinamento e triagem local</title>
+  <desc id="desc">O treino registra resultados no MLflow e exporta o classificador usado pela API.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".8">
+      <stop stop-color="#131938"/><stop offset="1" stop-color="#09162a"/>
+    </linearGradient>
+    <linearGradient id="panel" x2=".4" y2="1">
+      <stop stop-color="#263353"/><stop offset="1" stop-color="#15213b"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1" fill="#afc0ff" opacity=".15"/>
+    </pattern>
+    <marker id="mint" markerWidth="5" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#65e7c7"/></marker>
+    <marker id="violet" markerWidth="5" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#b6a5ff"/></marker>
+    <marker id="coral" markerWidth="5" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#ffb287"/></marker>
+  </defs>
+  <rect width="1060" height="490" rx="22" fill="url(#bg)"/>
+  <rect width="1060" height="490" rx="22" fill="url(#grid)"/>
+  <text x="34" y="44" text-anchor="start" font-size="17" font-weight="700" fill="#b6a5ff" letter-spacing="2.3">01   /   TREINO E REGISTRO</text>
+  <g transform="translate(34 70)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Dados</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Públicos + autorais</text>
+  </g>
+  <g transform="translate(298 70)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20l-8 9v6l-4 2v-8z"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Preparação</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Limpeza e divisão</text>
+  </g>
+  <g transform="translate(562 70)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h7v14h9M11 5h9M11 12h9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Treino</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">TF-IDF + logística</text>
+  </g>
+  <g transform="translate(826 70)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#b6a5ff" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#b6a5ff" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#b6a5ff" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20V12m6 8V8m6 12V11m5 9V4"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">MLflow</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Métricas e modelo</text>
+  </g>
+  <path d="M234 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
+  <path d="M498 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
+  <path d="M762 136h54" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
+  <path d="M662 206v102" stroke="#b6a5ff" stroke-width="3" fill="none" marker-end="url(#violet)"/>
+  <text x="755" y="261" fill="#b6a5ff" font-size="16" font-weight="600">triagem.joblib</text>
+  <text x="34" y="289" text-anchor="start" font-size="17" font-weight="700" fill="#65e7c7" letter-spacing="2.3">02   /   INFERÊNCIA LOCAL</text>
+  <g transform="translate(34 318)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Chamado</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Texto do cliente</text>
+  </g>
+  <g transform="translate(298 318)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">FastAPI</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">POST /triagem</text>
+  </g>
+  <g transform="translate(562 318)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5h7v14h9M11 5h9M11 12h9"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="20" cy="19" r="2"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Classificador</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Modelo em memória</text>
+  </g>
+  <g transform="translate(826 318)">
+    <rect width="200" height="132" y="5" rx="16" fill="#070e20" opacity=".7"/>
+    <rect width="200" height="132" rx="16" fill="url(#panel)" stroke="#65e7c7" stroke-opacity=".52" stroke-width="1.5"/>
+    <circle cx="100" cy="35" r="22" fill="#65e7c7" opacity=".10"/>
+    <g transform="translate(86 21) scale(1.17)" stroke="#65e7c7" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V4m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></g>
+    <text x="100" y="86" fill="#f4f7ff" font-size="22" font-weight="700">Decisão</text>
+    <text x="100" y="112" fill="#cad5ed" font-size="17">Categoria e confiança</text>
+  </g>
+  <path d="M234 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
+  <path d="M498 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
+  <path d="M762 384h54" stroke="#65e7c7" stroke-width="3" fill="none" marker-end="url(#mint)"/>
+</svg>
