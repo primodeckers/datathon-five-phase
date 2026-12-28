@@ -13,6 +13,10 @@ from app.provider import PROMPT_VERSION
 from app.text import clean_text
 
 
+def expected_pages(case):
+    return {int(p) for p in case["pagina"].split("|") if p}
+
+
 def correct(case, answer, chunks, calls):
     status = case["status"]
     if answer["status"] != status:
@@ -23,7 +27,7 @@ def correct(case, answer, chunks, calls):
         calls == 1
         and len(answer["fontes"]) == 1
         and any(
-            c.pagina == int(case["pagina"])
+            c.pagina in expected_pages(case)
             and answer["fontes"][0]
             == dict(manual_id=c.manual_id, pagina=c.pagina, trecho_id=c.trecho_id)
             and case["fato"].casefold() in answer["resposta"].casefold()
@@ -51,7 +55,7 @@ def evaluate(group):
             if case["pagina"]:
                 hits = state.index.search(clean_text(case["texto"]))
                 top = [c.pagina for c, _ in hits]
-                counts["hit@3"] += int(case["pagina"]) in top
+                counts["hit@3"] += bool(expected_pages(case).intersection(top))
             state.provider = Mock(wraps=provider)
             res = client.post("/chat", json={"texto": case["texto"]})
             calls = state.provider.call_count

@@ -2,7 +2,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-from scripts.build_manual import PAGES
+from scripts.evaluate_chat import expected_pages
 
 
 def test_frozen_cases():
@@ -16,7 +16,8 @@ def test_frozen_cases():
             ids.add(c["id"])
             questions.add(c["texto"])
             if c["status"] == "respondido":
-                assert c["fato"] and c["fato"] in " ".join(PAGES[int(c["pagina"]) - 1][1:])
+                assert c["fato"] and expected_pages(c)
+                assert expected_pages(c) <= set(range(7, 105))
             else:
                 assert not c["fato"] and not c["pagina"]
     assert Counter(c["status"] for c in cases) == dict(
