@@ -1,11 +1,11 @@
 # Como reproduzir a entrega
 
-Este documento especifica a interface de execução que o desenvolvimento deve implementar. **Os comandos de aplicação ainda não estão disponíveis.** Ao fechar cada etapa, testar os comandos correspondentes em um ambiente novo e promover os validados para o README.
+Para reproduzir **a etapa 1**, siga a [sequência validada no Windows](../README.md). O roteiro completo abaixo inclui os passos futuros. Até a conclusão das próximas etapas, pule `scripts.build_index`, `scripts.drift`, `/chat`, a bateria `live` e o contêiner.
 
 ## Ambiente planejado
 
-- Python 3.12, Git e Docker. Fixar a versão de correção do Python e a imagem base após o primeiro teste de compatibilidade.
-- Manter `requirements.txt` com versões resolvidas da aplicação e `requirements-dev.txt` incluindo o primeiro arquivo, treino, MLflow, Evidently e testes. Validar os dois ambientes em Linux e o fluxo local no Windows.
+- Git e Python 3.12.10. Docker e a escolha da imagem base entram na etapa 4.
+- `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow e testes. Evidently entra na etapa 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
 - Versionar `.env.example` somente com nomes e exemplos inertes. Injetar `GEMINI_API_KEY` em tempo de execução e fixar o identificador do modelo em `LLM_MODEL`. Acesso à rede é necessário para obter dados, dependências, embeddings e usar o LLM real.
 - Separar `data/`, `artifacts/` e `mlruns/` locais de `reports/` público. Excluir material privado no `.gitignore` e no `.dockerignore`. Manter apenas arquivos explicitamente revisados nos relatórios.
 
@@ -19,10 +19,11 @@ Set-Location datathon-five-phase
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\mlflow.exe server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlruns
+$env:MLFLOW_ENABLE_TELEMETRY = "false"
+.\.venv\Scripts\python.exe -m mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --artifacts-destination ./mlruns --workers 1
 ```
 
-**2. Em outro terminal na raiz, testar e gerar os artefatos.** Os módulos abaixo representam tarefas a implementar na ordem do roteiro.
+**2. Em outro terminal na raiz, testar e gerar os artefatos.** O treino depende de um repositório Git com histórico disponível para registrar a revisão.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
