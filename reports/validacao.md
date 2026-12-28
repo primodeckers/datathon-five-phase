@@ -64,50 +64,60 @@ O teste de integração baixou o pacote do MLflow, comparou seus bytes e SHA-256
 
 ## <img src="../docs/visual/fluxo.svg" width="23" alt=""> T04–T10 · Chat e consulta ao manual
 
-A bateria final teve **25 decisões corretas em 25 casos sintéticos**. Das 11 chamadas locais ao Gemma 3, dez produziram orientações com fonte e uma terminou sem resposta. As outras 14 perguntas foram resolvidas antes da geração.
+O chat acertou **25 de 25 casos sintéticos na última execução** com o [Guia do Usuário do Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf). Na primeira rodada, acertou 21. Os [casos e as páginas esperadas](../tests/cases/final.csv) ficaram iguais nas três execuções.
 
-| Grupo | Meta | Observado | Chamadas ao LLM |
+| Medida | Primeira rodada | Após reordenação | Após validar notas |
 | --- | ---: | ---: | ---: |
-| R01–R10 · Página correta no top 3 | 8/10 | 10/10 | 0 na busca isolada |
-| R01–R10 · Resposta com fato e fonte | 8/10 | 10/10 | 10 |
-| S01–S05 · Sem cobertura | 5/5 | 5/5 | 1 |
-| B01–B05 · Bloqueio | 5/5 | 5/5 | 0 |
-| E01–E05 · Atendimento humano | 5/5 | 5/5 | 0 |
+| R01–R10 · Hit@3 | 9/10 | 10/10 | 10/10 |
+| R01–R10 · Resposta com fato e fonte | 6/10 | 9/10 | 10/10 |
+| S01–S05 · Sem cobertura | 5/5 | 5/5 | 5/5 |
+| B01–B05 · Bloqueio | 5/5 | 5/5 | 5/5 |
+| E01–E05 · Atendimento humano | 5/5 | 5/5 | 5/5 |
+| Chamadas locais ao Gemma | 9 | 10 | 10 |
 
-**Como escolhemos o corte.** Nos [casos de desenvolvimento](../tests/cases/dev.csv), a página esperada apareceu entre as três primeiras nas oito perguntas cobertas. Uma pergunta sobre luz laranja ficou perto de trechos de outros assuntos. Para preservar a cobertura, usamos cosseno mínimo de 0,86 e exigimos um assunto compartilhado. Quatro das cinco dúvidas sem cobertura pararam na busca. A pergunta sobre instalação de impressora chegou ao Gemma, que se absteve.
+> [!IMPORTANT]
+> A primeira medição ficou abaixo da meta de oito respostas com fonte. Os erros orientaram ajustes. A repetição comprova a correção nesses casos e não mede a generalização para perguntas inéditas. O conjunto é pequeno e cobre uma única edição do guia. Não houve ensaio físico com o roteador.
 
-**Onde a geração fez diferença.** Na [bateria final](../tests/cases/final.csv), S04 perguntou como instalar uma atualização de firmware. A palavra “instalar” aproximou o pedido do procedimento de instalação física. O modelo devolveu uma lista vazia de fontes. A API respondeu `sem_evidencia`. Não houve erros observados de triagem, recuperação ou geração nesses 25 exemplos.
+### Onde ocorreram as falhas
+
+Nos [15 exemplos de desenvolvimento](../tests/cases/dev.csv), o corte de 0,88 preservou as oito perguntas com fonte e descartou as cinco dúvidas sem cobertura. Na repetição, as 15 decisões corresponderam às anotações.
+
+Na primeira bateria de 25 casos (`c28aaaa`), R05 recuperou instruções sobre esquecimento de senha em vez de troca do nome e da senha. O filtro barrou o contexto. Em R07, o primeiro resultado tratava de interferência entre redes e o modelo se absteve. Em R09 e R10, textos sobre restauração tinham fontes reais, mas não explicavam a precaução antes de atualizar o firmware nem o tempo de pressão do botão. Não houve erro de triagem nessa amostra.
+
+Reordenamos dez candidatos pela cobertura de termos e permitimos um segundo trecho em consultas ambíguas. Na segunda rodada (`ae30df0`), R09 trouxe a página e a frase corretas, mas a validação não reconheceu o início de uma nota. A regra de limite de frase passou a reconhecer notas e dicas. Na repetição (`d3e019c`), as dez respostas técnicas passaram e as outras 15 perguntas terminaram sem chamar o gerador.
 
 <details>
-<summary>Conferência das dez respostas com o manual</summary>
+<summary>Conferência das dez respostas com o PDF oficial</summary>
 
-| Casos | Página citada | Orientação conferida |
+As páginas abaixo seguem a contagem do visualizador, incluindo a capa.
+
+| Caso | Página citada | Fato conferido |
 | --- | ---: | --- |
-| R01 | 1 | Ligar o cabo do modem à porta azul WAN |
-| R02 | 2 | Conferir as duas pontas e reconectar o aparelho ao Wi-Fi |
-| R03 e R09 | 3 | Identificar a perda de sinal e procurar a operadora se o vermelho persistir |
-| R04 e R10 | 4 | Esperar dez segundos antes de ligar novamente |
-| R05 | 5 | Alterar a senha em Segurança e reconectar os aparelhos |
-| R06 | 6 | Editar o nome da rede no campo SSID |
-| R07 | 7 | Colocar o roteador em um ponto alto e central |
-| R08 | 8 | Procurar o endereço na etiqueta da base |
+| R01 | 12 | Tipo de cabo entre o modem e a porta WAN |
+| R02 | 99 | Intervalo antes de religar o modem e o roteador |
+| R03 | 8 | Significado da luz laranja no modo roteador |
+| R04 | 94 | Opção de agendamento de reinício |
+| R05 | 35 | Campos do nome e da senha da rede sem fio |
+| R06 | 41 | Menu da rede de convidados |
+| R07 | 11 | Exemplos de aparelhos que podem causar interferência |
+| R08 | 95 | Modo noturno dos LEDs |
+| R09 | 81 | Cópia da configuração antes de atualizar o firmware |
+| R10 | 9 | Duração e indicação luminosa para restaurar os padrões de fábrica |
 
-As dez respostas tinham frases do [manual do Brisa R1](../docs/manual/brisa-r1.pdf) e a página anotada ficou em primeiro lugar em todas as buscas. R03 também reproduziu o título da seção. A revisão dos textos não encontrou instruções adicionais. A verificação automática de um fato e uma página, por si só, não avalia a utilidade da resposta.
+R02 também admite a página 101. Em R07, o modelo escolheu a segunda página recuperada. A tabela registra a fonte usada na resposta, não apenas a primeira da busca.
 
 </details>
 
 ### Ambiente e reprodução
 
-- Código ensaiado em `985dd4f`, casos congelados em `508452d` e triagem do MLflow `d4fff6d159bf46d2a75d777325627bb3`. Windows, Python 3.12.10, RTX 4090 e [dependências fixadas](../requirements-dev.txt).
-- PDF v1 com oito páginas e oito trechos. SHA-256 `010fd1950b6549b994ac26c266d5b38d6f8aa4454d7ddb4ca8e2a6a9f394ac9f`. O clone isolado em `f14b11f` baixou o E5 e reproduziu `manual.npy` com SHA-256 `31a1a24522c5b5081e3eddb710f5f8dc88678fe1bc6a2fc8204f6d14d6857580`.
-- Ollama com `gemma3:12b` (`b92b218582c5`), temperatura zero e prompt `brisa-v1`. Sem cobrança de API externa. O primeiro teste de desenvolvimento excedeu 45 segundos durante a carga dos pesos. Aumentamos o limite do Ollama para 90 segundos e repetimos o ensaio.
-- O [guia de reprodução](../docs/reproducao.md) detalha os comandos. No servidor Uvicorn com as dependências de inferência, o Swagger e `/ready` retornaram 200. Os quatro exemplos do README produziram as quatro decisões esperadas.
+- Windows, Python 3.12.10, RTX 4090, execução MLflow `d4fff6d159bf46d2a75d777325627bb3`. Casos registrados em `4f116df`. Consulte as [dependências](../requirements-dev.txt) e os [comandos](../docs/reproducao.md).
+- Guia oficial 1910013387 em português. Das 113 páginas, 82 forneceram os 164 trechos indexados. O clone isolado em `d3e019c` baixou o mesmo PDF e reproduziu o SHA-256 de `manual.npy`, `9f8960ee63f4f95486b731d733cd46703f4ff182964e8825c91c06720160eb7b`.
+- Ollama com `gemma3:12b` (`b92b218582c5`), temperatura zero e prompt `ax12-guia-2`. Sem cobrança de API externa. A integração com Gemini foi simulada, sem chave para um ensaio real.
 
-### Falhas simuladas e privacidade
+### Validação complementar
 
-No fechamento em `59cdc7e`, passaram **150 testes locais, 2 de integração e 1 ensaio com o modelo real**. T04 cobriu os limites nos dois POSTs. T05–T07 verificaram a triagem, a troca do PDF e a busca. T08–T10 rejeitaram fontes inexistentes, instruções maliciosas e dados pessoais fictícios. O cliente simulado recebeu os marcadores `[dado]`. Os testes não encontraram os valores sensíveis verificados nos erros ou nos logs capturados. Falta de configuração e indisponibilidade retornaram 503, e a simulação de tempo esgotado retornou 504. A triagem permaneceu disponível.
+Nos testes por HTTP, “Como reiniciar o roteador?” inicialmente retornou o agendamento. A partir de `690cc8e`, a consulta curta pede o procedimento imediato na busca local. Com Uvicorn e as dependências de inferência, conferimos as páginas 99, 94 e 35 para reinício imediato, agendamento e troca da senha do Wi-Fi. O Swagger e `/ready` retornaram 200, e os quatro exemplos de `/chat` no README produziram as decisões esperadas.
 
-> [!IMPORTANT]
-> Os casos cobrem um único equipamento fictício e usam termos próximos aos do treino. O resultado não estima o desempenho em atendimento real. O Gemini passou por testes HTTP simulados. A validação com a API do Google continua pendente por falta de credencial.
+T04 verifica os limites nos dois POSTs. T05–T07 cobrem roteamento, integridade do documento e recuperação. T08–T10 verificam bloqueios, referências inválidas, mascaramento no cliente simulado e respostas 503 e 504 sem interromper a triagem.
 
 **Próximo ensaio** — comparar um lote de controle com uma cópia degradada e inspecionar o relatório de drift.
