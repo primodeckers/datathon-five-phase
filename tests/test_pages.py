@@ -44,3 +44,8 @@ def test_reject_unusable_pdf(tmp_path, kind):
 def test_new_procedure_has_a_boundary():
     text = support_text(35, "Capítulo 7\n32\nOutro assunto.\n• Para alterar o nome:\n1. Escolha.")
     assert text == "Outro assunto.\nPara alterar o nome: Escolha."
+
+
+def test_wrapped_heading():
+    raw = "Capítulo 15\n91\n15. 10. Reiniciar\nRegularmente\nSalve."
+    assert support_text(94, raw) == "Reiniciar Regularmente. Salve."

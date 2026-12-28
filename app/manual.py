@@ -28,9 +28,13 @@ def support_text(number: int, raw: str) -> str:
     elif lines and lines[0].isdigit():
         lines = lines[1:]
     body = []
-    for line in lines:
+    for i, line in enumerate(lines):
         if re.match(r"^\d{1,2}\.\s*\d{1,2}\.\s+", line):
             body.append("\n")
+            # Um título longo pode terminar em uma palavra isolada na linha seguinte.
+            if i + 1 < len(lines) and lines[i + 1].isalpha():
+                line += " " + lines[i + 1]
+                lines[i + 1] = ""
             if not line.endswith((".", ":", "?")):
                 line += "."
         if line.startswith("• Para "):
