@@ -193,7 +193,8 @@ def consulta():
         texto(
             40,
             531,
-            "Se o texto gerado não confere com a fonte, o chat se abstém. Instruções inseguras geram bloqueio.",
+            "Se o texto gerado não confere com a fonte, o chat se abstém. "
+            "Instruções inseguras geram bloqueio.",
             15,
         )
     )
