@@ -33,5 +33,8 @@ O alvo é a intenção da conversa inteira e uma saudação inicial pode trazer 
 
 O modelo inicial confundiu uma pergunta sobre reinício com elogio. Acrescentamos [30 exemplos autorais](../scripts/domain.json) só aos 583 itens do treino, incluindo 18 técnicos e 12 comerciais ou de reclamação. A preparação rejeita colisões com qualquer divisão. O F1 macro de validação geral caiu de 0,8630 para 0,8477, mas as perguntas de desenvolvimento sobre reinício e reconexão passaram a seguir para suporte técnico. Priorizamos esse comportamento para o caso de uso. Esses exemplos exploratórios não medem a generalização para outros roteadores.
 
-> [!NOTE]
-> Na etapa 2, vamos criar no próprio projeto um manual fictício de roteador em português e gerar o PDF localmente. O provedor previsto é Gemini, com [acesso por chave do Google AI Studio](https://ai.google.dev/gemini-api/docs/api-key). Disponibilizar `GEMINI_API_KEY` apenas no ambiente da execução real. A etapa 1 funciona inteiramente sem chave de LLM.
+## <img src="visual/guia.svg" width="23" alt=""> Fonte das respostas
+
+O [manual do Brisa R1](manual/brisa-r1.pdf) descreve um roteador fictício. A [fonte em Python](../scripts/build_manual.py) organiza oito assuntos em páginas fixas. A indexação usa apenas o texto extraído desse arquivo. O classificador e o manual têm funções separadas. Um decide se a pergunta é técnica, o outro delimita as orientações possíveis.
+
+Separamos [15 exemplos de desenvolvimento](../tests/cases/dev.csv) e [25 casos finais](../tests/cases/final.csv). Os casos têm perguntas autorais, decisão esperada, página e um fato verificável quando há resposta. Não entram no treino. As perguntas usam vocabulário próximo ao dos exemplos de domínio, o que limita a interpretação dos [resultados](../reports/validacao.md).

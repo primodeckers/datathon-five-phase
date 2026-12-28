@@ -42,7 +42,7 @@ A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste 
 
 O campo `modelo_versao` liga a previsão à execução do MLflow. O [relatório de validação](../reports/validacao.md) mostra como verificamos essa ligação nos 126 chamados de teste.
 
-### Etapa 2 · Consulta ao manual
+### Em operação · Consulta ao manual
 
 <p align="center">
   <img src="visual/consulta.svg" width="100%" alt="O chat filtra a entrada, classifica o pedido, busca no PDF e só devolve uma resposta validada com fonte.">
@@ -57,7 +57,7 @@ O fluxo termina cedo se a pergunta violar uma regra de segurança, se exigir ate
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Contrato HTTP
 
-`POST /triagem`, `GET /health` e `GET /ready` já estão disponíveis. A descrição de `/chat` e as verificações do índice e do provedor em `/ready` antecipam a etapa 2.
+As quatro rotas estão disponíveis no [Swagger local](http://127.0.0.1:8000/docs). A prontidão verifica a configuração do gerador sem testar a conexão ou consumir uma chamada.
 
 Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como reconectar?"}`. Usar Pydantic com string estrita, limite bruto de 1.000 caracteres, pelo menos um caractere após remover espaços externos e rejeição de campos extras. O cliente não pode escolher a categoria, substituir o prompt ou fornecer o caminho do PDF.
 
@@ -93,11 +93,23 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 
 ## <img src="visual/guia.svg" width="23" alt=""> RAG, segurança e privacidade
 
-- Começar com um manual autoral em português para um roteador fictício, com páginas numeradas sobre instalação, conexão, LEDs e reinício. Gerar o PDF de fonte versionada e conferir o texto extraído. Usar um PDF independente dos materiais didáticos.
-- Com LangChain, dividir **por página** em trechos de até 800 caracteres, com sobreposição inicial de 120. Indexar embeddings multilíngues locais normalizados em FAISS em memória. Comparar os três vizinhos mais próximos por similaridade de cosseno. Ajustar tamanho e limiar em exemplos de desenvolvimento. Guardar versão do manual, página e ID em cada trecho.
-- Aplicar filtros locais à entrada, aos trechos e à saída. Mascarar e-mail, CPF e telefone, bloquear credenciais e tentativas de substituir instruções. Em caso de dúvida, recusar. Tratar o texto recuperado como dado. Bloquear trechos que tentem comandar o modelo.
-- Propor Gemini via API, configurável por ambiente. Enviar somente pergunta tratada e trechos necessários. Limitar tempo e tamanho da resposta. Pedir uma resposta estruturada com IDs de evidência e permitir abstenção. Resolver as páginas no servidor, rejeitar IDs desconhecidos e conferir suporte textual. Avaliar também a fidelidade por revisão humana.
-- Registrar apenas ID aleatório, versão dos componentes, decisão, duração e contagens. Desabilitar captura do corpo em logs, exceções e rastreamento. Prever no README finalidade, acesso, retenção, descarte, limitações dos filtros e tratamento de incidentes.
+### Como o chat escolhe a fonte
+
+1. O pypdf extrai o texto do [manual](manual/brisa-r1.pdf). O divisor do LangChain respeita cada página, com limite de 800 caracteres e sobreposição de até 120. Na versão atual, cada página cabe em um trecho.
+2. O E5 multilíngue usa os prefixos `query:` e `passage:`. Calculamos a média dos vetores dos tokens sem o preenchimento e normalizamos o resultado. O FAISS compara os vetores de 384 dimensões por produto interno em memória.
+3. Dos três vizinhos mais próximos, seguem para o gerador os que alcançam cosseno de 0,86 e compartilham pelo menos um [assunto do guia](../app/retrieval.py) com a pergunta. Termos genéricos como “roteador” são insuficientes.
+4. O [prompt brisa-v1](../app/provider.py) pede frases consecutivas de um único trecho ou uma resposta vazia. O servidor confere o ID, o texto literal e os limites das frases. A página vem do índice. A resposta está limitada a 800 caracteres, com até 512 tokens de geração.
+5. No [ensaio publicado](../reports/validacao.md), o Ollama serviu o Gemma 3 localmente. O adaptador do Gemini passou por testes simulados. Os limites de espera por operação HTTP são 90 segundos no Ollama e 45 no Gemini.
+
+### O que sai da API
+
+O filtro procura tentativas de mudar instruções e padrões de credenciais. Antes da geração, a aplicação substitui e-mail, CPF e telefone por `[dado]`. O provedor recebe a pergunta tratada e os pares de ID e texto dos trechos selecionados, além das instruções fixas. A aplicação rejeita respostas com padrões de dados pessoais ou instruções bloqueadas.
+
+> [!WARNING]
+> As regras podem deixar passar nomes, dados escritos por extenso ou instruções disfarçadas. Use apenas dados fictícios. A conferência literal evita passos inventados, mas uma frase verdadeira ainda pode ser inadequada à pergunta.
+
+O serviço não grava o corpo das perguntas e respostas. A medição de duração e decisão por requisição está prevista na etapa 3.
+
 
 ---
 
