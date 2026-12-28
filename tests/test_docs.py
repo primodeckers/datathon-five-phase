@@ -31,7 +31,12 @@ def test_local_links_and_images(doc):
 def test_diagrams_are_embedded_without_playback_links():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     spec = (ROOT / "docs/especificacao.md").read_text(encoding="utf-8")
-    for doc, diagram in [(readme, "pipeline"), (spec, "pipeline"), (spec, "consulta")]:
+    for doc, diagram in [
+        (readme, "pipeline"),
+        (readme, "consulta"),
+        (spec, "pipeline"),
+        (spec, "consulta"),
+    ]:
         assert re.search(rf'<img src="(?:docs/)?visual/{diagram}\.svg" width="100%"', doc)
         assert "#animar" not in doc
 

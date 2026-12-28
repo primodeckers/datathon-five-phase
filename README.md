@@ -19,8 +19,14 @@
 </p>
 
 <p align="center">
-  <img src="docs/visual/tags/planejamento.svg" alt="RAG previsto · LangChain + FAISS + Gemini">
-  <img src="docs/visual/tags/recuperacao.svg" alt="Busca · Chunking + embeddings + busca vetorial • LLM · Guardrails"><br>
+  <img src="docs/visual/tags/manual.svg" alt="PDF · ReportLab + pypdf">
+  <img src="docs/visual/tags/planejamento.svg" alt="RAG · LangChain + FAISS + E5">
+  <img src="docs/visual/tags/geracao.svg" alt="Geração · Ollama + Gemma 3 ou Gemini"><br>
+  <img src="docs/visual/tags/vetores.svg" alt="Vetores · ONNX Runtime + Tokenizers + cosseno">
+  <img src="docs/visual/tags/recuperacao.svg" alt="Busca · Chunking + embeddings + busca vetorial • LLM · Guardrails">
+</p>
+
+<p align="center">
   <img src="docs/visual/tags/monitoramento.svg" alt="Drift · Evidently AI + observabilidade • Dados · LGPD">
   <img src="docs/visual/tags/infra.svg" alt="Infra prevista · Docker + AWS ECS Fargate + S3">
 </p>
@@ -28,6 +34,7 @@
 <p align="center">
   <a href="docs/roteiro.md">Roteiro</a> •
   <a href="docs/especificacao.md">Arquitetura</a> •
+  <a href="docs/manual/brisa-r1.pdf">Manual</a> •
   <a href="docs/dados.md">Dados</a> •
   <a href="docs/testes.md">Testes</a> •
   <a href="reports/validacao.md">Resultados</a> •
@@ -42,9 +49,19 @@
 
 “Como reiniciar o roteador?” e “Quero cancelar meu plano de internet” chegam pelo mesmo canal. A primeira pergunta pede uma orientação técnica. A segunda precisa ir para a equipe que cuida do contrato.
 
-A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e devolve a categoria, a confiança e a versão do modelo. Na [próxima etapa](docs/roteiro.md), os chamados técnicos poderão receber uma resposta com a página do manual que sustenta a orientação.
+A API separa esses pedidos em nove categorias. `POST /triagem` devolve a categoria, a confiança e a versão do modelo. `POST /chat` usa a mesma classificação para decidir quando consultar o [manual do Brisa R1](docs/manual/brisa-r1.pdf), um roteador fictício.
 
 O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no MLflow. A API lê o arquivo uma vez, na inicialização. Assim, cada pedido pode ser classificado mesmo com o servidor de experimentos desligado.
+
+## <img src="docs/visual/fluxo.svg" width="23" alt=""> Quando o chat responde
+
+<p align="center">
+  <img src="docs/visual/consulta.svg" width="100%" alt="O chat filtra a pergunta, faz a triagem, busca no manual e confere a resposta do modelo antes de citar a página.">
+</p>
+
+Para reiniciar o Brisa R1, o manual orienta desligar pelo botão Liga/Desliga, esperar dez segundos e ligar novamente. O chat devolve a orientação com a **página 4** e o identificador do trecho. Se a pergunta for sobre VPN, o manual não cobre a configuração e o chat orienta procurar o suporte.
+
+Na [bateria de 25 casos sintéticos](reports/validacao.md), o Gemma 3 via Ollama respondeu às dez dúvidas cobertas com a página correta. A API também registrou cinco abstenções, cinco bloqueios e cinco encaminhamentos. O encaminhamento orienta o cliente a procurar a equipe. A API não abre tíquetes.
 
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
@@ -90,7 +107,7 @@ No [Swagger](http://127.0.0.1:8000/docs), abra `POST /triagem`, clique em **Try 
 | `{"texto":"Como reiniciar o roteador?"}` | `suporte_tecnico` | `true` |
 | `{"texto":"Quero cancelar meu plano de internet."}` | `cancelamento` | `false` |
 
-A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazio. Dados inválidos retornam 422. A confiança é a probabilidade estimada pelo classificador. Para seguir ao futuro RAG, a classe vencedora deve ser técnica e a confiança deve alcançar 0,20.
+A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazio. Dados inválidos retornam 422. A confiança é a probabilidade estimada pelo classificador. Para consultar o manual, a classe vencedora deve ser técnica e a confiança deve alcançar 0,20.
 
 `GET /health` verifica o processo e `GET /ready` informa a versão ou retorna 503 se o modelo não estiver disponível. Em caso de 503, confira `ARTIFACT_DIR` (padrão `artifacts`), gere `triagem.joblib` e reinicie a API. Use somente artefatos locais de origem confiável. O serviço de inferência requer apenas `requirements.txt` e o modelo gerado. O MLflow pode ficar desligado durante a inferência.
 
@@ -103,7 +120,7 @@ A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazi
 | --- | --- |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
 | Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
-| Distribuição, métricas por classe e reprodução do treino | [Validação da etapa 1](reports/validacao.md) |
+| Distribuição, métricas por classe e reprodução do treino | [Resultados da triagem e do chat](reports/validacao.md) |
 | Cenários, métricas, metas internas e evidências | [Plano de testes](docs/testes.md) |
 | Ambiente, comandos previstos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
