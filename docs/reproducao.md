@@ -25,6 +25,17 @@ Invoke-RestMethod "$api/triagem" -Method Post -ContentType "application/json" -B
 
 O valor de `modelo_versao` deve coincidir nas duas últimas respostas. Procure esse identificador no MLflow e compare as métricas. O comando `.\.venv\Scripts\python.exe -m pytest -m integration` faz a conferência dos artefatos e das previsões de todo o conjunto de teste.
 
+## <img src="visual/arquitetura.svg" width="23" alt=""> Como atualizar as figuras
+
+Os diagramas da API e do chat e o gráfico de divisão dos dados saem de [um gerador em Python](../scripts/gerar_diagramas.py). Se mudar uma rota ou a quantidade de chamados, ajuste os valores no gerador e execute na raiz do projeto.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.gerar_diagramas
+.\.venv\Scripts\python.exe -m pytest tests/test_docs.py -q
+```
+
+Confira se cada ponto luminoso segue a seta correspondente e se a legenda representa o estado atual do código. O teste compara as figuras salvas com a saída do gerador.
+
 ## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para as próximas etapas
 
 > [!NOTE]
