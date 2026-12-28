@@ -37,6 +37,18 @@ class Draft(BaseModel):
     trecho_ids: list[str] = Field(max_length=1)
 
 
+def supported(answer: str, text: str) -> bool:
+    if not answer.endswith("."):
+        return False
+    if f". {answer}" in f". {text}":
+        return True
+    # Na tabela de LEDs o pypdf junta a célula de status à de descrição.
+    return "LED Status Indicação" in text and any(
+        f" {label} {answer}" in text
+        for label in ("Laranja ligado", "Verde ligado", "On [Ligado]", "Off [Desligado]")
+    )
+
+
 def validate(raw: str, chunks: list[Chunk], category: str) -> Chat:
     try:
         draft = Draft.model_validate_json(raw)
@@ -47,11 +59,7 @@ def validate(raw: str, chunks: list[Chunk], category: str) -> Chat:
         return stop("bloqueado", category)
     for c in chunks:
         # Recusar recortes que eliminam uma negação ou uma condição no início da frase.
-        if (
-            draft.trecho_ids == [c.trecho_id]
-            and answer.endswith(".")
-            and (f". {answer}" in f". {c.text}")
-        ):
+        if draft.trecho_ids == [c.trecho_id] and supported(answer, c.text):
             ref = Citation(manual_id=c.manual_id, pagina=c.pagina, trecho_id=c.trecho_id)
             return Chat(status="respondido", categoria=category, resposta=answer, fontes=[ref])
     return stop("sem_evidencia", category)

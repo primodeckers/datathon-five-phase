@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from app.answer import validate
+from app.answer import supported, validate
 from app.chunks import Chunk
 
 
@@ -39,3 +39,10 @@ def test_source_resolved_by_server():
     answer = check("Ligue o aparelho.", ["a"])
     assert answer.status == "respondido"
     assert answer.fontes[0].model_dump() == {"manual_id": "v1", "pagina": 4, "trecho_id": "a"}
+
+
+def test_led_table_requires_full_cell():
+    text = "LED Status Indicação Laranja ligado O serviço não está disponível."
+    assert supported("O serviço não está disponível.", text)
+    assert not supported("está disponível.", text)
+    assert not supported("Desligue.", "Laranja ligado Desligue.")
