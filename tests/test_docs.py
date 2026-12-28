@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from scripts.gerar_diagramas import PASTA, gerar
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = [
     ROOT / "README.md",
@@ -29,8 +31,8 @@ def test_local_links_and_images(doc):
 def test_diagrams_are_embedded_without_playback_links():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     spec = (ROOT / "docs/especificacao.md").read_text(encoding="utf-8")
-    for doc, diagram in [(readme, "triagem"), (spec, "triagem"), (spec, "chat")]:
-        assert re.search(rf"!\[[^\]]+\]\((?:docs/)?visual/fluxo-{diagram}\.svg\)", doc)
+    for doc, diagram in [(readme, "pipeline"), (spec, "pipeline"), (spec, "consulta")]:
+        assert re.search(rf'<img src="(?:docs/)?visual/{diagram}\.svg" width="100%"', doc)
         assert "#animar" not in doc
 
 
@@ -57,7 +59,9 @@ def test_self_contained_vectors(image):
     assert root.get("viewBox")
     for element in root.iter():
         name = element.tag.split("}")[-1]
-        assert not name.startswith("animate")
+        if name.startswith("animate"):
+            assert name == "animateMotion"
+            assert element.attrib["repeatCount"] == "indefinite"
         assert name not in {"script", "set", "foreignObject"}
         for attr, value in element.attrib.items():
             assert not attr.lower().startswith("on")
@@ -68,22 +72,25 @@ def test_self_contained_vectors(image):
     assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
 
 
-@pytest.mark.parametrize("name", ["triagem", "chat"])
+@pytest.mark.parametrize("name", ["pipeline", "consulta"])
 def test_diagram_motion(name):
-    root = ET.parse(ROOT / f"docs/visual/fluxo-{name}.svg").getroot()
-    css = "".join(root.itertext())
+    root = ET.parse(PASTA / f"{name}.svg").getroot()
+    css = root.findtext("{*}style")
     assert ":target" not in css and ":hover" not in css
-    assert ".signal { animation: travel " in css
-    assert ".icon { animation: lift " in css
-    reduced = css.split("@media (prefers-reduced-motion: reduce)", 1)[1]
-    assert ".signal { animation-duration:" in reduced
-    assert ".icon { animation-duration:" in reduced
-    assert not re.search(r"(?:\*|\.icon|\.signal)\s*\{[^}]*animation:\s*none", reduced)
-    links = root.findall(".//{*}path[@marker-end]")
-    signals = root.findall(".//{*}g[@class='signal']")
-    assert len(links) == len(signals) == 7
-    assert "@keyframes travel" in css
-    icons = [g for g in root.findall(".//{*}g") if "icon" in g.get("class", "").split()]
-    assert len(icons) == 8
-    assert all(not icon.findall(".//{*}text") for icon in icons)
-    assert "@keyframes lift" in css
+    assert "stroke-dashoffset" in css and "animation: avancar" in css
+    assert "animation: pulso" in css
+    assert "prefers-reduced-motion: reduce" in css
+    routes = root.findall(".//{*}path[@marker-end]")
+    signals = root.findall(".//{*}animateMotion")
+    assert len(routes) == (9 if name == "pipeline" else 7)
+    assert [route.get("d") for route in routes] == [p.get("path") for p in signals]
+    blocks = root.findall(".//{*}g[@class='bloco']")
+    assert len(blocks) == (10 if name == "pipeline" else 8)
+    for block in blocks:
+        assert any(p.get("class", "").startswith("icone ") for p in block.findall(".//{*}path"))
+        assert block.find("{*}circle") is not None
+
+
+def test_generated_diagrams_are_current():
+    for filename, svg in gerar().items():
+        assert (PASTA / filename).read_text(encoding="utf-8") == svg

@@ -1,0 +1,215 @@
+"""Gera as figuras do README e da especificação. Execute python -m scripts.gerar_diagramas."""
+
+from html import escape
+from pathlib import Path
+
+PASTA = Path(__file__).resolve().parents[1] / "docs" / "visual"
+OURO = "#F2C14E"
+VERDE = "#4CC38A"
+CINZA = "#99ACCC"
+TEXTO = "#CDDCF7"
+
+# Cada ícone ocupa uma grade de 24 unidades. A animação fica separada das legendas.
+ICONES = {
+    "base": "M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
+    "filtro": "M2 4h20l-8 9v6l-4 2v-8z",
+    "modelo": "M3 5h8v14h9M11 5h9M11 12h9M18 3l2 2-2 2m0 3 2 2-2 2m0 3 2 2-2 2",
+    "grafico": "M3 20h18M6 16v-6m6 6V3m6 13V7",
+    "arquivo": "M4 3h11l5 5v13H4zM14 3v6h6M8 12h8M8 16h5",
+    "chamado": "M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6",
+    "api": "m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18",
+    "mascara": "M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6",
+    "resposta": "M3 4h18v13H9l-5 4v-4H3zM8 10l3 3 5-5",
+    "busca": "M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0m-2 5 6 6",
+    "livro": "M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 5v15",
+    "pessoa": "M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0",
+    "bloqueio": "M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M6 6l12 12",
+}
+
+ESTILO = """  <defs>
+    <linearGradient id="azul" x2="1" y2="1">
+      <stop stop-color="#14254A"/><stop offset="1" stop-color="#1D3870"/>
+    </linearGradient>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+            markerHeight="6" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#F2C14E"/>
+    </marker>
+    <filter id="luz" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif }
+    .rota { stroke: #F2C14E; stroke-width: 2.3; stroke-dasharray: 7 6;
+            fill: none; animation: avancar .8s linear infinite }
+    @keyframes avancar { to { stroke-dashoffset: -13 } }
+    .icone { transform-origin: center; transform-box: fill-box;
+             animation: pulso 3s ease-in-out infinite; animation-delay: var(--inicio) }
+    .busca { animation-name: procurar }
+    .grafico { transform-origin: center bottom; animation-name: barras }
+    @keyframes pulso { 50% { transform: translateY(-2px) scale(1.12); stroke: #F2C14E } }
+    @keyframes procurar { 50% { transform: translate(4px,-2px) rotate(-12deg) } }
+    @keyframes barras { 50% { transform: scaleY(.65) } }
+    @media (prefers-reduced-motion: reduce) {
+      .icone { animation-duration: 5s }
+      .rota { animation-duration: 1.6s }
+    }
+  </style>"""
+
+
+def texto(x, y, valor, tamanho=15, cor=TEXTO, peso=400, ancora="start"):
+    return (
+        f'<text x="{x}" y="{y}" text-anchor="{ancora}" font-size="{tamanho}" '
+        f'font-weight="{peso}" fill="{cor}">{escape(valor)}</text>'
+    )
+
+
+def figura(titulo, explicacao, altura, elementos):
+    return "\n".join(
+        [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {altura}" '
+            f'width="1200" height="{altura}" role="img" aria-labelledby="titulo descricao">',
+            f'  <title id="titulo">{escape(titulo)}</title>',
+            f'  <desc id="descricao">{escape(explicacao)}</desc>',
+            ESTILO,
+            f'  <rect width="1200" height="{altura}" rx="18" fill="url(#azul)"/>',
+            "  " + texto(40, 46, titulo, 26, "white", 700),
+            "  " + texto(40, 73, explicacao, 16),
+            *["  " + item for item in elementos],
+            "</svg>",
+            "",
+        ]
+    )
+
+
+def faixa(y, titulo):
+    return (
+        f'<rect x="20" y="{y}" width="1160" height="195" rx="14" fill="white" '
+        'fill-opacity=".04" stroke="white" stroke-opacity=".16"/>\n  '
+        f'<g letter-spacing="1.5">{texto(40, y + 29, titulo, 14, OURO, 700)}</g>'
+    )
+
+
+def legenda(x, cor, descricao):
+    return f'<circle cx="{x}" cy="40" r="6" fill="{cor}"/>' + texto(x + 14, 45, descricao, 14)
+
+
+def bloco(x, y, titulo, linha1, linha2, icone, *, largura=192, pronto=True):
+    centro = largura // 2
+    cor = VERDE if pronto else CINZA
+    atraso = -((x + y) % 27) / 10
+    return f"""<g class="bloco" transform="translate({x} {y})">
+    <rect width="{largura}" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="{largura - 17}" cy="0" r="6.5" fill="{cor}" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate({centro - 12} 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone {icone}" style="--inicio:{atraso}s" d="{ICONES[icone]}"/>
+    </g>
+    {texto(centro, 58, titulo, 17, "white", 700, "middle")}
+    {texto(centro, 81, linha1, 14, TEXTO, 400, "middle")}
+    {texto(centro, 100, linha2, 14, TEXTO, 400, "middle")}
+  </g>"""
+
+
+def ligar(caminho, atraso, duracao=1.5):
+    """O ponto luminoso percorre exatamente o mesmo caminho da seta."""
+    return f"""<path class="rota" d="{caminho}" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="{OURO}" filter="url(#luz)">
+    <animateMotion path="{caminho}" begin="-{atraso}s" dur="{duracao}s" repeatCount="indefinite"/>
+  </circle>"""
+
+
+def triagem():
+    treino = [
+        ("Base pública", "944 conversas", "em português", "base"),
+        ("Preparação", "834 após limpeza", "+ 30 só no treino", "filtro"),
+        ("Treino", "TF-IDF e regressão", "logística", "modelo"),
+        ("Validação", "Seis configurações", "F1 macro e recall", "grafico"),
+        ("MLflow", "Métricas de teste", "e modelo escolhido", "arquivo"),
+    ]
+    api = [
+        ("Chamado", "Primeira mensagem", "do cliente", "chamado"),
+        ("FastAPI", "POST /triagem", "1 a 1.000 caracteres", "api"),
+        ("Limpeza", "Normalização e", "mascaramento", "mascara"),
+        ("Classificador", "Nove categorias", "de atendimento", "modelo"),
+        ("Decisão", "Categoria, confiança", "e versão do modelo", "resposta"),
+    ]
+    partes = [
+        legenda(1010, VERDE, "implementado"),
+        faixa(94, "TREINO E REGISTRO"),
+        faixa(312, "INFERÊNCIA LOCAL  ·  UM CHAMADO POR VEZ"),
+    ]
+    for y, grupo in [(144, treino), (362, api)]:
+        for i, dados in enumerate(grupo):
+            x = 40 + i * 232
+            partes.append(bloco(x, y, *dados))
+            if i:
+                partes.append(ligar(f"M{x - 39} {y + 59}h37", round(i * 0.4, 1)))
+    partes.extend(
+        [
+            ligar("M1064 263V301H832V360", 0.7, 4.4),
+            texto(848, 330, "triagem.joblib", 14, OURO, 600),
+            texto(848, 349, "cópia local do modelo", 13),
+        ]
+    )
+    return figura(
+        "Como o copiloto classifica um chamado",
+        "O treino salva o modelo. A API carrega o arquivo uma vez, quando inicia.",
+        528,
+        partes,
+    )
+
+
+def consulta():
+    entradas = [
+        ("Entrada", "POST /chat", "Validação e filtros", "mascara"),
+        ("Triagem", "A classe é técnica", "e a confiança basta?", "modelo"),
+        ("Busca no manual", "Há um trecho do PDF", "que responda à pergunta?", "busca"),
+        ("Geração", "O LLM usou só os trechos", "e citou uma fonte válida?", "arquivo"),
+    ]
+    saidas = [
+        ("Recusa segura", "A política bloqueia o envio", "ao provedor externo.", "bloqueio"),
+        ("Atendimento humano", "A equipe recebe o pedido", "sem consultar o LLM.", "pessoa"),
+        ("Sem evidência", "O chat informa que o manual", "não cobre a dúvida.", "livro"),
+        ("Resposta", "O cliente recebe a orientação", "com a página do manual.", "resposta"),
+    ]
+    partes = [
+        legenda(891, VERDE, "implementado"),
+        legenda(1050, CINZA, "previsto"),
+        faixa(94, "CONSULTA  ·  CAMINHO DA PERGUNTA"),
+        faixa(312, "SAÍDAS"),
+    ]
+    for i, (entrada, saida) in enumerate(zip(entradas, saidas, strict=True)):
+        x = 40 + 294 * i
+        partes.append(bloco(x, 144, *entrada, largura=238, pronto=i == 1))
+        partes.append(bloco(x, 362, *saida, largura=238, pronto=False))
+        if i:
+            partes.append(ligar(f"M{x - 55} 203h53", i * 0.5))
+            partes.append(texto(x - 28, 188, "OK" if i == 1 else "Sim", 14, OURO, 700, "middle"))
+        partes.append(ligar(f"M{x + 119} 263V360", i * 0.5, 2.6))
+        partes.append(texto(x + 133, 305, ["Bloqueio", "Não", "Não", "Sim"][i], 14, OURO, 700))
+    partes.append(
+        texto(
+            40,
+            531,
+            "O chat bloqueia respostas inseguras ou sem apoio nos trechos do manual.",
+            15,
+        )
+    )
+    return figura(
+        "Quando o chat consulta o manual",
+        "A triagem decide se é preciso buscar evidências antes de chamar o modelo generativo.",
+        556,
+        partes,
+    )
+
+
+def gerar():
+    return {"pipeline.svg": triagem(), "consulta.svg": consulta()}
+
+
+if __name__ == "__main__":
+    for nome, conteudo in gerar().items():
+        (PASTA / nome).write_bytes(conteudo.encode("utf-8"))

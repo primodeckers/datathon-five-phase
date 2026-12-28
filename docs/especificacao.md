@@ -22,13 +22,17 @@ A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste 
 
 ### Em operação · Triagem local
 
-![A API usa o modelo treinado localmente. O MLflow armazena a execução, o modelo e as métricas.](visual/fluxo-triagem.svg)
+<p align="center">
+  <img src="visual/pipeline.svg" width="100%" alt="A API usa o modelo treinado localmente. O MLflow armazena a execução, o modelo e as métricas.">
+</p>
 
 O campo `modelo_versao` liga a previsão à execução do MLflow. O [relatório de validação](../reports/validacao.md) mostra como verificamos essa ligação nos 126 chamados de teste.
 
 ### Etapa 2 · Consulta ao manual
 
-![O chat filtra a entrada, classifica o pedido, busca no PDF e só devolve uma resposta validada com fonte.](visual/fluxo-chat.svg)
+<p align="center">
+  <img src="visual/consulta.svg" width="100%" alt="O chat filtra a entrada, classifica o pedido, busca no PDF e só devolve uma resposta validada com fonte.">
+</p>
 
 O fluxo termina cedo se a pergunta violar uma regra de segurança, se exigir atendimento humano ou se faltar evidência no PDF. Mesmo depois da geração, uma fonte inválida impede o envio da orientação. A tabela abaixo detalha cada saída.
 
