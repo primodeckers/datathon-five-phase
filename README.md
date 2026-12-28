@@ -1,4 +1,6 @@
-# ![Copiloto de suporte · MLET Datathon](docs/visual/capa.svg)
+<p align="center">
+  <img src="docs/visual/copiloto.svg" width="100%" alt="Copiloto de suporte · Datathon de Machine Learning Engineering">
+</p>
 
 <p align="center">
   <img src="docs/visual/tags/status.svg" alt="STATUS · EM CONSTRUÇÃO • API · REST">
