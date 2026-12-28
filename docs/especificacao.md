@@ -1,8 +1,20 @@
-[Copiloto de suporte](../README.md)　/　Engenharia
+<p align="center">
+  <img src="visual/copiloto.svg" width="100%" alt="Copiloto de suporte · Datathon de Machine Learning Engineering">
+</p>
 
-# <img src="visual/arquitetura.svg" width="30" alt=""> Arquitetura e contratos da API
+<h1 align="center">Arquitetura e contratos da API</h1>
 
-O que acontece entre a chegada de um chamado e a resposta ao cliente? A triagem já funciona. A consulta ao manual, o monitoramento de drift e o desenho de nuvem entram nas etapas seguintes.
+<p align="center">
+  <a href="../README.md">Início</a> •
+  <a href="roteiro.md">Roteiro</a> •
+  <a href="dados.md">Dados</a> •
+  <a href="testes.md">Testes</a>
+</p>
+
+> [!NOTE]
+> Nos diagramas, o ponto 🟢 identifica o que já passou pelos testes. O ponto ⚪ indica trabalho previsto. As setas amarelas mostram o caminho dos dados.
+
+---
 
 ## <img src="visual/roteiro.svg" width="23" alt=""> Critérios da banca
 
@@ -17,6 +29,8 @@ Os pesos seguem o enunciado do Datathon da Fase 5 (pp. 2–4). Os contratos HTTP
 | Engenharia e apresentação | 15% | Código completo, `Dockerfile`, `requirements.txt`, API local em execução e vídeo STAR de 5 minutos com API, MLflow e interpretação do drift |
 
 A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste fino de LLM e infraestrutura multicloud ficam fora do escopo inicial. O Swagger da API atende à demonstração.
+
+---
 
 ## <img src="visual/fluxo.svg" width="23" alt=""> Caminho de um chamado
 
@@ -38,6 +52,8 @@ O fluxo termina cedo se a pergunta violar uma regra de segurança, se exigir ate
 
 > [!NOTE]
 > A análise de drift compara lotes de chamados. Ela roda fora do caminho de atendimento, sem atrasar cada resposta.
+
+---
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Contrato HTTP
 
@@ -63,6 +79,8 @@ Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como
 
 Nos resultados sem solução, `fontes` é uma lista vazia. A categoria pode ser nula quando o bloqueio antecede o classificador. A ausência de chave de LLM não impede `/triagem`. Não repetir a classificação por chamada HTTP interna.
 
+---
+
 ## <img src="visual/dados.svg" width="23" alt=""> Dados e treino
 
 Usamos a primeira mensagem de cada conversa para prever a intenção do cliente. Separar os dados exigiu um cuidado extra. Havia perguntas repetidas em conjuntos diferentes, por isso removemos duplicatas antes de dividir a base.
@@ -71,6 +89,8 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 - [Comparação de modelos e análise dos erros](../reports/validacao.md)
 - [Como repetir o treino](reproducao.md)
 
+---
+
 ## <img src="visual/guia.svg" width="23" alt=""> RAG, segurança e privacidade
 
 - Começar com um manual autoral em português para um roteador fictício, com páginas numeradas sobre instalação, conexão, LEDs e reinício. Gerar o PDF de fonte versionada e conferir o texto extraído. Usar um PDF independente dos materiais didáticos.
@@ -78,6 +98,8 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 - Aplicar filtros locais à entrada, aos trechos e à saída. Mascarar e-mail, CPF e telefone, bloquear credenciais e tentativas de substituir instruções. Em caso de dúvida, recusar. Tratar o texto recuperado como dado. Bloquear trechos que tentem comandar o modelo.
 - Propor Gemini via API, configurável por ambiente. Enviar somente pergunta tratada e trechos necessários. Limitar tempo e tamanho da resposta. Pedir uma resposta estruturada com IDs de evidência e permitir abstenção. Resolver as páginas no servidor, rejeitar IDs desconhecidos e conferir suporte textual. Avaliar também a fidelidade por revisão humana.
 - Registrar apenas ID aleatório, versão dos componentes, decisão, duração e contagens. Desabilitar captura do corpo em logs, exceções e rastreamento. Prever no README finalidade, acesso, retenção, descarte, limitações dos filtros e tratamento de incidentes.
+
+---
 
 ## <img src="visual/resultado.svg" width="23" alt=""> Drift e desenho de nuvem
 

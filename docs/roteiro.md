@@ -1,21 +1,37 @@
-[Copiloto de suporte](../README.md)　/　Planejamento
+<p align="center">
+  <img src="visual/copiloto.svg" width="100%" alt="Copiloto de suporte · Datathon de Machine Learning Engineering">
+</p>
 
-# <img src="visual/roteiro.svg" width="30" alt=""> Roteiro de desenvolvimento
+<h1 align="center">Roteiro de desenvolvimento</h1>
+
+<p align="center">
+  <a href="../README.md">Início</a> •
+  <a href="especificacao.md">Arquitetura</a> •
+  <a href="testes.md">Testes</a> •
+  <a href="../reports/validacao.md">Resultados</a>
+</p>
+
+> [!IMPORTANT]
+> A API já distingue nove categorias de chamados. No teste reservado, acertou **103 de 126** classificações. O próximo objetivo é responder a dúvidas técnicas com uma página do manual que sustente cada orientação.
 
 > [!TIP]
 > **Próxima tarefa · 2.01** — preparar o manual de suporte que servirá de fonte para o chat. A [triagem já foi validada](../reports/validacao.md).
 
-Cada linha corresponde a um pequeno commit previsto, com o teste do comportamento que introduz. Se uma linha crescer, dividi-la antes de começar. Atualizar o checklist ao longo da execução e fazer **um push no fechamento de cada etapa**. A ordem dos itens representa as dependências. Os IDs T01–T12 remetem ao [plano de testes](testes.md).
+## 📋 Entregas e dependências
 
-| Etapa | Previsão inicial para uma pessoa | Resultado que libera a próxima etapa |
+Cada item da lista inclui o teste do comportamento que introduz. Faça um commit por mudança verificável e **um push no fechamento de cada etapa**. Os códigos T01 a T12 remetem ao [plano de testes](testes.md).
+
+| Etapa | Situação ou estimativa | Resultado que libera a próxima etapa |
 | --- | ---: | --- |
-| 0. Planejamento | Concluído | Escopo, especificação, testes, reprodução e estratégia Git publicados juntos |
-| 1. Triagem, API e tracking | Concluído | Mesmo classificador no MLflow e na API |
-| 2. IA generativa e RAG | 4–5 dias | Resposta técnica fundamentada e recusa segura demonstradas |
-| 3. Observabilidade e validação | 2 dias | Rejeição de entradas inválidas e drift comprovado no HTML |
-| 4. Docker, nuvem e governança | 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
+| 0. Planejamento | 🟢 Concluída | Escopo, especificação, testes, reprodução e estratégia Git publicados juntos |
+| 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
+| 2. IA generativa e RAG | ⚪ 4–5 dias | Resposta técnica fundamentada e recusa segura demonstradas |
+| 3. Observabilidade e validação | ⚪ 2 dias | Rejeição de entradas inválidas e drift comprovado no HTML |
+| 4. Docker, nuvem e governança | ⚪ 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
+
+---
 
 ## <img src="visual/guia.svg" width="23" alt=""> Etapa 0 · Planejamento
 
@@ -23,6 +39,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [x] Mapear os cinco critérios para [contratos e decisões técnicas](especificacao.md).
 - [x] Definir [testes](testes.md) e [reprodução](reproducao.md).
 - [x] Ordenar o trabalho, as verificações e os entregáveis.
+
+---
 
 ## <img src="visual/dados.svg" width="23" alt=""> Etapa 1 · Triagem, API e tracking
 
@@ -45,6 +63,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Fechamento da etapa 1** — T01 a T03 passaram nos dois ambientes locais. O [relatório](../reports/validacao.md) reúne as métricas, os erros e os exemplos do Swagger.
 
+---
+
 ## <img src="visual/arquitetura.svg" width="23" alt=""> Etapa 2 · IA generativa, RAG e guardrails
 
 **Objetivo** — resolver apenas o que o manual sustenta. Priorizar esta etapa porque concentra 30% da avaliação.
@@ -66,6 +86,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Fechamento 2** — demonstrar resposta com página, bloqueio, encaminhamento e falta de evidência. Conferir T05–T10, resultados reais e ausência de dados pessoais nos registros. Atualizar o roteiro e enviar os commits.
 
+---
+
 ## <img src="visual/resultado.svg" width="23" alt=""> Etapa 3 · Observabilidade, drift e validação
 
 **Objetivo** — impedir entradas inválidas e mostrar, com um experimento controlado, como uma mudança nos chamados aparece no relatório.
@@ -79,6 +101,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [ ] **3.07** `docs(drift): publica o HTML revisado` — entregar `reports/drift.html` do lote alterado e uma comparação com o controle. Revisar o HTML inclusive dados incorporados.
 
 **Fechamento 3** — repetir T01–T11. Se o controle disparar, investigar amostragem, tamanho e variabilidade. Se a alteração passar despercebida, conferir a transformação e os atributos. Registrar ajustes sem editar manualmente os resultados. Abrir o HTML, explicar o sinal e a ação sugerida, atualizar o roteiro e enviar os commits.
+
+---
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Etapa 4 · Docker, nuvem, governança e entrega
 
@@ -94,6 +118,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Fechamento 4** — verificar a lista abaixo, atualizar o roteiro, enviar os commits e testar os links do GitHub sem depender de caminhos locais. Registrar o SHA publicado para a submissão.
 
+---
+
 ## <img src="visual/fluxo.svg" width="23" alt=""> Vídeo de 5 minutos
 
 | Tempo | STAR | Tela e mensagem |
@@ -105,6 +131,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 | 2:55–3:35 | Ação | Demonstrar uma tentativa bloqueada e um 422. Explicar o tratamento anterior ao envio externo. |
 | 3:35–4:25 | Resultado | Abrir o HTML do Evidently, comparar com o controle, apontar uma coluna alterada e a ação de investigação. |
 | 4:25–5:00 | Resultado | Apresentar métricas reais da bateria, uma limitação, a proposta de escala e o caminho para reproduzir. |
+
+---
 
 ## <img src="visual/testes.svg" width="23" alt=""> Conferência da entrega
 
