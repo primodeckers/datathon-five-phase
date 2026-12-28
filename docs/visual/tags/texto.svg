@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="20" viewBox="0 0 350 20" role="img" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+  <title>NLP · TF-IDF + n-gramas • Classificação · Regressão logística</title>
+  <rect x="0" width="31" height="20" fill="#555"/>
+  <text x="15.5" y="14" fill="#fff">NLP</text>
+  <rect x="31" width="118" height="20" fill="#7745bd"/>
+  <text x="90" y="14" fill="#ffffff">TF-IDF + n-gramas</text>
+  <rect x="153" width="81" height="20" fill="#555"/>
+  <text x="193.5" y="14" fill="#fff">Classificação</text>
+  <rect x="234" width="116" height="20" fill="#176bbb"/>
+  <text x="292" y="14" fill="#ffffff">Regressão logística</text>
+</svg>

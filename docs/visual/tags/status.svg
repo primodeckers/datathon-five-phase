@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="319" height="28" viewBox="0 0 319 28" role="img" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="700" letter-spacing=".9">
+  <title>STATUS · EM CONSTRUÇÃO • API · REST</title>
+  <rect x="0" width="74" height="28" fill="#555"/>
+  <text x="37" y="18" fill="#fff">STATUS</text>
+  <rect x="74" width="139" height="28" fill="#f5c44e"/>
+  <text x="143.5" y="18" fill="#202020">EM CONSTRUÇÃO</text>
+  <rect x="217" width="46" height="28" fill="#555"/>
+  <text x="240" y="18" fill="#fff">API</text>
+  <rect x="263" width="56" height="28" fill="#2456a4"/>
+  <text x="291" y="18" fill="#ffffff">REST</text>
+</svg>

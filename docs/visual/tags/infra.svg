@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279" height="20" viewBox="0 0 279 20" role="img" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+  <title>Infra prevista · Docker + AWS ECS Fargate + S3</title>
+  <rect x="0" width="85" height="20" fill="#555"/>
+  <text x="42.5" y="14" fill="#fff">Infra prevista</text>
+  <rect x="85" width="194" height="20" fill="#1a70af"/>
+  <text x="182" y="14" fill="#ffffff">Docker + AWS ECS Fargate + S3</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="20" viewBox="0 0 386 20" role="img" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+  <title>Busca · Chunking + embeddings + busca vetorial • LLM · Guardrails</title>
+  <rect x="0" width="43" height="20" fill="#555"/>
+  <text x="21.5" y="14" fill="#fff">Busca</text>
+  <rect x="43" width="240" height="20" fill="#146b82"/>
+  <text x="163" y="14" fill="#ffffff">Chunking + embeddings + busca vetorial</text>
+  <rect x="287" width="32" height="20" fill="#555"/>
+  <text x="303" y="14" fill="#fff">LLM</text>
+  <rect x="319" width="67" height="20" fill="#7a40a8"/>
+  <text x="352.5" y="14" fill="#ffffff">Guardrails</text>
+</svg>

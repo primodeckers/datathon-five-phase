@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="20" viewBox="0 0 350 20" role="img" font-family="Verdana, Arial, sans-serif" font-size="11" text-anchor="middle">
+  <title>Métricas · Acurácia + F1 macro + recall + matriz de confusão</title>
+  <rect x="0" width="56" height="20" fill="#555"/>
+  <text x="28" y="14" fill="#fff">Métricas</text>
+  <rect x="56" width="294" height="20" fill="#105987"/>
+  <text x="203" y="14" fill="#ffffff">Acurácia + F1 macro + recall + matriz de confusão</text>
+</svg>

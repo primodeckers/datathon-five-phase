@@ -36,13 +36,17 @@ def test_diagrams_are_embedded_without_playback_links():
 
 def test_badges_below_cover():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    header = readme.split("docs/visual/capa.svg)", 1)[1].split("<a href=", 1)[0]
+    header = readme.split("docs/visual/capa.svg)", 1)[1].split("## ", 1)[0]
+    groups = re.findall(r'<p align="center">(.*?)</p>', header, re.DOTALL)
+    assert groups and '<a href="docs/roteiro.md">' in groups[-1]
+    badges = "".join(groups[:-1])
+    assert not re.search(r"\b(?:fase|etapa)\s*\d+", header, re.IGNORECASE)
     tags = sorted((ROOT / "docs/visual/tags").glob("*.svg"))
     assert tags
     for badge in tags:
         title = ET.parse(badge).getroot().findtext("{*}title")
         assert title
-        assert f'src="docs/visual/tags/{badge.name}" width="402" alt="{title}"' in header
+        assert f'<img src="docs/visual/tags/{badge.name}" alt="{title}">' in badges
 
 
 @pytest.mark.parametrize(
