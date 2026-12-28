@@ -12,10 +12,10 @@
 </p>
 
 > [!IMPORTANT]
-> A API já distingue nove categorias de chamados. No teste reservado, acertou **103 de 126** classificações. O próximo objetivo é responder a dúvidas técnicas com uma página do manual que sustente cada orientação.
+> A triagem acertou **103 de 126 chamados** no teste reservado. O chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Próxima tarefa · 2.01** — preparar o manual de suporte que servirá de fonte para o chat. A [triagem já foi validada](../reports/validacao.md).
+> **Próxima tarefa · 3.01** — revisar a cobertura de T04 nos dois POSTs antes de registrar duração e decisão por requisição. O esquema de entrada já é compartilhado.
 
 ## 📋 Entregas e dependências
 
@@ -25,7 +25,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | --- | ---: | --- |
 | 0. Planejamento | 🟢 Concluída | Escopo, especificação, testes, reprodução e estratégia Git publicados juntos |
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
-| 2. IA generativa e RAG | ⚪ 4–5 dias | Resposta técnica fundamentada e recusa segura demonstradas |
+| 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
 | 3. Observabilidade e validação | ⚪ 2 dias | Rejeição de entradas inválidas e drift comprovado no HTML |
 | 4. Docker, nuvem e governança | ⚪ 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
 
@@ -69,22 +69,22 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Objetivo** — resolver apenas o que o manual sustenta. Priorizar esta etapa porque concentra 30% da avaliação.
 
-- [ ] **2.01** `docs(rag): prepara o manual de suporte` — versionar a fonte do manual e o processo para gerar um PDF com páginas estáveis.
-- [ ] **2.02** `test(rag): anota perguntas e fontes` — separar exemplos de desenvolvimento e bateria final com páginas e comportamentos esperados.
-- [ ] **2.03** `feat(rag): extrai páginas do PDF` — validar arquivo, texto e metadados de origem.
-- [ ] **2.04** `feat(rag): divide o manual em trechos` — aplicar a divisão por página com IDs estáveis. Verificar T06.
-- [ ] **2.05** `feat(rag): indexa o manual no FAISS` — gerar embeddings locais e guardar o manifesto do índice.
-- [ ] **2.06** `feat(rag): recupera evidências` — medir Hit@3 em desenvolvimento e calibrar a abstenção. Verificar T07.
-- [ ] **2.07** `feat(seguranca): filtra instruções indevidas` — validar pergunta e contexto antes da geração.
-- [ ] **2.08** `feat(privacidade): restringe o envio externo` — reutilizar a limpeza local e testar o conteúdo exato enviado ao cliente simulado.
-- [ ] **2.09** `feat(rag): integra o gerador` — criar o adaptador do provedor, prompt versionado, limites e tratamento de indisponibilidade.
-- [ ] **2.10** `feat(rag): valida as fontes da resposta` — rejeitar saída insegura e citações incompatíveis. Verificar T08–T09.
-- [ ] **2.11** `feat(api): roteia o chat pela triagem` — conectar `/chat` ao classificador, à busca e ao gerador, com encaminhamento e abstenção. Verificar T05.
-- [ ] **2.12** `feat(api): verifica dependências do chat` — atualizar `/ready` e cobrir falhas sem afetar `/triagem`. Verificar T10.
-- [ ] **2.13** `test(rag): avalia o fluxo completo` — executar os 25 casos finais e separar erros de classificação, recuperação e geração.
-- [ ] **2.14** `docs: registra evidências do chat` — salvar contagens, fontes conferidas e limitações do ensaio real.
+- [x] **2.01** `docs(rag): prepara o manual de suporte` — versionar a fonte do manual e o processo para gerar um PDF com páginas estáveis.
+- [x] **2.02** `test(rag): anota perguntas e fontes` — separar exemplos de desenvolvimento e bateria final com páginas e comportamentos esperados.
+- [x] **2.03** `feat(rag): extrai páginas do PDF` — validar arquivo, texto e metadados de origem.
+- [x] **2.04** `feat(rag): divide o manual em trechos` — aplicar a divisão por página com IDs estáveis. Verificar T06.
+- [x] **2.05** `feat(rag): indexa o manual no FAISS` — gerar embeddings locais e guardar o manifesto do índice.
+- [x] **2.06** `feat(rag): recupera evidências` — medir Hit@3 em desenvolvimento e calibrar a abstenção. Verificar T07.
+- [x] **2.07** `feat(seguranca): filtra instruções indevidas` — validar pergunta e contexto antes da geração.
+- [x] **2.08** `feat(privacidade): restringe o envio externo` — reutilizar a limpeza local e testar o conteúdo exato enviado ao cliente simulado.
+- [x] **2.09** `feat(rag): integra o gerador` — criar o adaptador do provedor, prompt versionado, limites e tratamento de indisponibilidade.
+- [x] **2.10** `feat(rag): valida as fontes da resposta` — rejeitar saída insegura e citações incompatíveis. Verificar T08–T09.
+- [x] **2.11** `feat(api): roteia o chat pela triagem` — conectar `/chat` ao classificador, à busca e ao gerador, com encaminhamento e abstenção. Verificar T05.
+- [x] **2.12** `feat(api): verifica dependências do chat` — atualizar `/ready` e cobrir falhas sem afetar `/triagem`. Verificar T10.
+- [x] **2.13** `test(rag): avalia o fluxo completo` — executar os 25 casos finais e separar erros de classificação, recuperação e geração.
+- [x] **2.14** `docs: registra evidências do chat` — salvar contagens, fontes conferidas e limitações do ensaio real.
 
-**Fechamento 2** — demonstrar resposta com página, bloqueio, encaminhamento e falta de evidência. Conferir T05–T10, resultados reais e ausência de dados pessoais nos registros. Atualizar o roteiro e enviar os commits.
+**Fechamento 2** — T05–T10 passaram. O [manual](manual/brisa-r1.pdf), a [bateria final](../tests/cases/final.csv) e a [reprodução](reproducao.md) estão disponíveis. O ensaio real usou Ollama com Gemma 3. O adaptador do Gemini foi testado com respostas simuladas.
 
 ---
 
