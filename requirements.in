@@ -4,3 +4,10 @@ uvicorn
 scikit-learn>=1.6,<1.9
 joblib
 numpy
+pypdf>=6
+langchain-text-splitters>=1,<2
+faiss-cpu>=1.10
+onnxruntime>=1.20
+tokenizers>=0.21
+httpx>=0.28,<1
+python-dotenv

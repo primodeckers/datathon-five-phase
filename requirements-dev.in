@@ -5,3 +5,4 @@ pytest
 pytest-socket
 ruff
 threadpoolctl
+reportlab>=4
