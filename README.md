@@ -2,15 +2,13 @@
 
 [**Roteiro**](docs/roteiro.md)　·　[Arquitetura](docs/especificacao.md)　·　[Dados](docs/dados.md)　·　[Testes](docs/testes.md)　·　[Resultados](reports/validacao.md)
 
-“Como reiniciar o roteador?” e “Quero cancelar meu plano de internet” chegam pelo mesmo canal. A primeira pergunta pede uma orientação técnica. A segunda precisa ir para a equipe que cuida do contrato.
-
-A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e devolve a categoria, a confiança e a versão do modelo. Na [próxima etapa](docs/roteiro.md), os chamados técnicos poderão receber uma resposta com a página do manual que sustenta a orientação.
-
 ## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como a triagem funciona
 
 ![O treino registra o modelo no MLflow e salva uma cópia local. A API carrega essa cópia para classificar os chamados.](docs/visual/triagem.svg)
 
-[▶ Ver a triagem em movimento](https://raw.githubusercontent.com/primodeckers/datathon-five-phase/main/docs/visual/triagem.svg#animar)
+“Como reiniciar o roteador?” e “Quero cancelar meu plano de internet” chegam pelo mesmo canal. A primeira pergunta pede uma orientação técnica. A segunda precisa ir para a equipe que cuida do contrato.
+
+A API separa esses pedidos em nove categorias. Hoje, a triagem roda localmente e devolve a categoria, a confiança e a versão do modelo. Na [próxima etapa](docs/roteiro.md), os chamados técnicos poderão receber uma resposta com a página do manual que sustenta a orientação.
 
 O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no MLflow. A API lê o arquivo uma vez, na inicialização. Assim, cada pedido pode ser classificado mesmo com o servidor de experimentos desligado.
 
