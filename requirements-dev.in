@@ -1,0 +1,7 @@
+-c requirements.txt
+mlflow>=3,<4
+httpx
+pytest
+pytest-socket
+ruff
+threadpoolctl
