@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> A triagem acertou **103 de 126 chamados** no teste reservado. O chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. Consulte os [resultados e limites](../reports/validacao.md).
+> A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
 > **Próxima tarefa · 3.01** — revisar a cobertura de T04 nos dois POSTs antes de registrar duração e decisão por requisição. O esquema de entrada já é compartilhado.
@@ -69,7 +69,7 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Objetivo** — resolver apenas o que o manual sustenta. Priorizar esta etapa porque concentra 30% da avaliação.
 
-- [x] **2.01** `docs(rag): prepara o manual de suporte` — versionar a fonte do manual e o processo para gerar um PDF com páginas estáveis.
+- [x] **2.01** `docs(rag): prepara o manual de suporte` — fixar a edição e o hash do PDF oficial em português e automatizar o download da TP-Link.
 - [x] **2.02** `test(rag): anota perguntas e fontes` — separar exemplos de desenvolvimento e bateria final com páginas e comportamentos esperados.
 - [x] **2.03** `feat(rag): extrai páginas do PDF` — validar arquivo, texto e metadados de origem.
 - [x] **2.04** `feat(rag): divide o manual em trechos` — aplicar a divisão por página com IDs estáveis. Verificar T06.
@@ -84,7 +84,7 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [x] **2.13** `test(rag): avalia o fluxo completo` — executar os 25 casos finais e separar erros de classificação, recuperação e geração.
 - [x] **2.14** `docs: registra evidências do chat` — salvar contagens, fontes conferidas e limitações do ensaio real.
 
-**Fechamento 2** — T05–T10 passaram. O [manual](manual/brisa-r1.pdf), a [bateria final](../tests/cases/final.csv) e a [reprodução](reproducao.md) estão disponíveis. O ensaio real usou Ollama com Gemma 3. O adaptador do Gemini foi testado com respostas simuladas.
+**Fechamento 2** — T05–T10 passaram. O [guia do Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf), a [bateria final](../tests/cases/final.csv) e a [reprodução](reproducao.md) estão disponíveis. O ensaio real usou Ollama com Gemma 3. O adaptador do Gemini foi testado com respostas simuladas.
 
 ---
 
