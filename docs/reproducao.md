@@ -8,7 +8,7 @@ Para repetir a triagem e o chat em um clone limpo, siga o [passo a passo do READ
 
 - Git e Python 3.12.10. Docker e a escolha da imagem base entram na etapa 4.
 - `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow e testes. Evidently entra na etapa 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
-- Para o chat local, mantenha o Ollama em execução. A instalação inicial busca bibliotecas, dados públicos e pesos pela internet. Depois disso, a consulta ao Brisa R1 com o Gemma roda localmente.
+- Para o chat local, mantenha o Ollama em execução. A instalação inicial busca bibliotecas, dados públicos e pesos pela internet. Depois disso, a consulta ao guia do Archer AX12 com o Gemma roda localmente.
 - Separar `data/`, `artifacts/` e `mlruns/` locais de `reports/` público. Excluir material privado no `.gitignore` e no `.dockerignore`. Manter apenas arquivos explicitamente revisados nos relatórios.
 
 ## <img src="visual/testes.svg" width="23" alt=""> Conferência da triagem
@@ -38,17 +38,18 @@ Confira se cada ponto luminoso segue a seta correspondente e se a legenda repres
 
 ## <img src="visual/guia.svg" width="23" alt=""> Manual, índice e chat
 
-O [PDF do Brisa R1](manual/brisa-r1.pdf) já está no repositório. Para conferir a geração e reconstruir o índice, execute na raiz, com as dependências de desenvolvimento instaladas.
+O comando abaixo baixa o [Guia do Usuário do Archer AX12 V1 em português](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf) diretamente da TP-Link. O PDF fica em `artifacts/archer-ax12-v1-pt.pdf` no diretório padrão, fora do Git. A [fonte do download](../app/source.py) fixa a edição 1910013387 e valida o SHA-256 antes da indexação e na abertura da API.
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
-& $python -m scripts.build_manual
-git diff --exit-code -- docs/manual/brisa-r1.pdf
 & $python -m scripts.build_index
+Get-FileHash artifacts/archer-ax12-v1-pt.pdf -Algorithm SHA256
 Get-Content artifacts/index.json
 ```
 
-O primeiro preparo baixa o [E5 quantizado](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78) e o tokenizador para `artifacts/e5/`. O [encoder](../app/embeddings.py) confere os dois hashes. O manifesto vincula `manual.npy` ao PDF, aos trechos e à revisão do E5. Ao mudar o manual, gere o índice de novo e reinicie a API. Se um peso estiver corrompido, remova apenas o arquivo afetado e repita a indexação.
+O hash esperado é `20c93199620aef5ab613d8aa9e666418e0476ac5d81785b887d256f522214540`. A indexação produz 164 trechos em 82 páginas úteis. Se já havia um índice de outra edição, rode o comando e reinicie a API. Se a cópia local falhar na verificação, mova o PDF afetado para fora de `artifacts/` e repita. Se a origem mudar, revise a edição e as anotações antes de atualizar o hash.
+
+O primeiro preparo também baixa o [E5 quantizado](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78) e o tokenizador para `artifacts/e5/`. O [encoder](../app/embeddings.py) confere os dois hashes. O manifesto vincula `manual.npy` ao PDF, aos trechos e à revisão do E5. Ao mudar o manual, gere o índice de novo e reinicie a API. Se um peso estiver corrompido, remova apenas o arquivo afetado e repita a indexação.
 
 ### Escolha do provedor
 

@@ -35,6 +35,8 @@ O modelo inicial confundiu uma pergunta sobre reinício com elogio. Acrescentamo
 
 ## <img src="visual/guia.svg" width="23" alt=""> Fonte das respostas
 
-O [manual do Brisa R1](manual/brisa-r1.pdf) descreve um roteador fictício. A [fonte em Python](../scripts/build_manual.py) organiza oito assuntos em páginas fixas. A indexação usa apenas o texto extraído desse arquivo. O classificador e o manual têm funções separadas. Um decide se a pergunta é técnica, o outro delimita as orientações possíveis.
+A única fonte de orientação é o [Guia do Usuário do TP-Link Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf), edição em português de 2023, REV1.0.0, documento 1910013387. O [suporte da TP-Link](https://www.tp-link.com/br/support/download/archer-ax12/v1/) identifica a versão de hardware. Confira o modelo e a versão na etiqueta antes de aplicar qualquer procedimento.
+
+As referências contam a partir da capa. A página 12 do PDF, por exemplo, traz o número 9 no rodapé. Das 113 páginas, o [extrator](../app/manual.py) examina os capítulos e a seção de perguntas frequentes entre as páginas 7 e 104. Exclui aberturas e páginas sem conteúdo de suporte. Os números originais permanecem nos trechos. Imagens e telas sem texto extraível ficam fora da busca.
 
 Separamos [15 exemplos de desenvolvimento](../tests/cases/dev.csv) e [25 casos finais](../tests/cases/final.csv). Os casos têm perguntas autorais, decisão esperada, página e um fato verificável quando há resposta. Não entram no treino. As perguntas usam vocabulário próximo ao dos exemplos de domínio, o que limita a interpretação dos [resultados](../reports/validacao.md).
