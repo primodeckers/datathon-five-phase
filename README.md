@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/visual/tags/status.svg" alt="STATUS · EM CONSTRUÇÃO • API · REST">
+  <img src="docs/visual/tags/status.svg" alt="STATUS · IMPLEMENTADO • API · REST">
   <img src="docs/visual/tags/idioma.svg" alt="IDIOMA · PORTUGUÊS • DADOS · SINTÉTICOS">
 </p>
 
