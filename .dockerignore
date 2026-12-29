@@ -1,0 +1,6 @@
+# Somente o código de inferência e as dependências de execução.
+**
+!requirements.txt
+!app/
+app/**
+!app/*.py
