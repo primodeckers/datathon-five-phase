@@ -104,21 +104,28 @@ A voz de Rafael, do ElevenLabs, conduz dez cenas. As 40 falas estão em ordem de
 
 ## <img src="visual/resultado.svg" width="23" alt=""> 09 · O alerta mostra onde investigar
 
-**Resultado　04:10–04:41**
+**Resultado　04:10–04:40**
 
 | Início | Narração | Movimento e demonstração |
 | --- | --- | --- |
 | 04:10 | No Evidently, comparamos os dois lotes com as mesmas 306 mensagens de referência. No controle, nenhum indicador disparou. | Mostrar o controle sem alerta, ao lado das quatro medidas. |
 | 04:19 | Na simulação, veja como as mensagens encurtaram. A proporção de dígitos subiu e a distribuição das categorias mudou. | Abrir o relatório real do Evidently. Passar pelo quadro de distribuições. |
 | 04:26 | O relatório marcou mudança nas quatro colunas. Eu começaria conferindo se a integração colocou o protocolo no lugar da descrição. | Expandir `fracao_digitos` e comparar as séries. Voltar ao campo `texto`. |
-| 04:34 | Esse alerta mostra que os dados mudaram. Para medir os erros em produção, precisamos conferir os rótulos reais. | Manter as quatro barras e distinguir mudança nos dados de perda de acurácia. |
+| 04:33 | Esse alerta mostra que os dados mudaram. Para medir os erros em produção, precisamos conferir os rótulos reais. | Manter as quatro barras e distinguir mudança nos dados de perda de acurácia. |
 
 ## <img src="visual/arquitetura.svg" width="23" alt=""> 10 · O que conferir antes de retreinar?
 
-**Resultado　04:41–05:00**
+**Resultado　04:40–05:00**
 
 | Início | Narração | Movimento e demonstração |
 | --- | --- | --- |
-| 04:41 | Em 25 casos, o fluxo com Ollama acertou todos. Com Gemini, acertou 24 na repetição. Uma chamada expirou. | Preencher as duas barras. Marcar o tempo de espera excedido em R03. |
-| 04:50 | Testamos em Docker. Na AWS, a proposta é distribuir a carga entre réplicas da mesma versão. | Desenhar o balanceador e as duas réplicas da proposta AWS. |
-| 04:57 | Antes de retreinar, confira o que chegou no campo de texto. | Voltar ao lote inicial e deixar a pergunta sobre o conteúdo do campo `texto`. |
+| 04:40 | Em 25 casos, o fluxo com Ollama acertou todos. Com Gemini, acertou 24 na repetição. Uma chamada expirou. | Preencher as duas barras. Marcar o tempo de espera excedido em R03. |
+| 04:48 | Testamos em Docker. Na AWS, a proposta é distribuir a carga entre réplicas da mesma versão. | Desenhar o balanceador e as duas réplicas da proposta AWS. |
+| 04:55 | Antes de retreinar, confira o que chegou no campo de texto. | Os pontos se agrupam nas letras do título. A legenda acompanha a última frase. |
+
+### Encerramento · 04:50–05:00
+
+- **04:50–04:53** — As réplicas da proposta AWS ficam em primeiro plano. Os 307 pontos da abertura passam por trás delas e entram em órbita.
+- **04:53–04:56** — O diagrama se dissolve. Os pontos desenham as letras de **Copiloto de suporte** enquanto o balão de conversa aparece.
+- **04:56–04:58** — A assinatura mostra o nome do Datathon e o [repositório](https://github.com/primodeckers/datathon-five-phase). Rafael conclui a frase sobre o campo de texto.
+- **04:58–05:00** — A legenda desaparece. A tela permanece em silêncio e escurece no último segundo.

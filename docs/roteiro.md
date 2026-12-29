@@ -136,8 +136,8 @@ O [roteiro cena a cena](star.md) associa as 40 falas de Rafael às animações e
 | 2:34–3:07 | Ação | O chat cita a página 12 e o cabo Ethernet se encaixa na porta WAN. |
 | 3:07–3:34 | Ação | O filtro mascara o e-mail. O Swagger exibe o bloqueio e a rejeição do texto vazio. |
 | 3:34–4:10 | Resultado | 215 descrições viram códigos e os pesos das palavras caem a zero. |
-| 4:10–4:41 | Resultado | O relatório do Evidently mostra os quatro alertas e abre o gráfico da fração de dígitos. |
-| 4:41–5:00 | Resultado | A comparação de Ollama e Gemini e a proposta AWS antecedem a volta aos 307 pontos. |
+| 4:10–4:40 | Resultado | O relatório do Evidently mostra os quatro alertas e abre o gráfico da fração de dígitos. |
+| 4:40–5:00 | Resultado | Depois da comparação dos provedores, os 307 pontos saem do diagrama da AWS e formam o título. Os últimos dois segundos ficam em silêncio. |
 
 > [!IMPORTANT]
 > A montagem narrada está em revisão local. O MP4 final ainda precisa ser exportado, conferido e entregue pelo canal definido pela turma.

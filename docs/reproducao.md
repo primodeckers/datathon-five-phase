@@ -197,7 +197,7 @@ Na raiz do projeto, gere um HTML local com Python 3.12. O player abre sem rede e
 Invoke-Item .\tmp\previa-star.html
 ```
 
-Clique em **Reproduzir**. A barra permite escolher um instante, as setas mudam de cena e o menu vai direto ao capítulo. O [roteiro de direção](star.md) detalha a narração e os movimentos. A montagem só com os arquivos do Git exibe os desenhos e as 40 legendas. A voz e as gravações ficam fora do repositório.
+Clique em **Reproduzir**. Para assistir apenas ao encerramento, clique em **Final · 4:50**. A barra permite escolher um instante, as setas mudam de cena e o menu vai direto ao capítulo. O [roteiro de direção](star.md) detalha a narração e os movimentos. A montagem só com os arquivos do Git exibe os desenhos e as 40 legendas. A voz e as gravações ficam fora do repositório.
 
 ### Narração e alinhamento
 
