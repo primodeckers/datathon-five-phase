@@ -80,9 +80,11 @@ def assemble(folder, output):
     pcm_args = ["-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-"]
     for scene, (track, length, starts, data) in zip(scenes, clips, strict=True):
         elapsed += length / ratio + 0.55
-        end = round(elapsed)
+        # Reservar os 20 segundos finais para o balanço e a assinatura.
+        end = 280 if scene is scenes[-2] else round(elapsed)
         duration = end - cursor
-        tempo = length / (duration - 0.55)
+        silence = 2 if scene is scenes[-1] else 0
+        tempo = length / (duration - silence - 0.55)
         if not 0.88 <= tempo <= 1.2:
             raise ValueError(f"Ritmo excessivo em {track.name}")
         raw = ffmpeg(
@@ -100,7 +102,7 @@ def assemble(folder, output):
                 "-",
             ]
         )
-        if len(raw) > (duration - 0.24) * RATE * 2:
+        if len(raw) > (duration - silence - 0.24) * RATE * 2:
             raise ValueError(f"Áudio sem margem em {track.name}")
         lead = 0.18
         clip = (bytes(round(lead * RATE) * 2) + raw).ljust(duration * RATE * 2, b"\0")

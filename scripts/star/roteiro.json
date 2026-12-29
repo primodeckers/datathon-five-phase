@@ -143,9 +143,9 @@
     "title": "O alerta mostra onde investigar",
     "cues": [
       0,
-      8.88,
-      16.455,
-      24.105
+      8.594,
+      15.921,
+      23.319
     ],
     "lines": [
       "No Evidently, comparamos os dois lotes com as mesmas 306 mensagens de referência. No controle, nenhum indicador disparou.",
@@ -155,13 +155,13 @@
     ]
   },
   {
-    "start": 281,
+    "start": 280,
     "phase": "Resultado",
     "title": "O que conferir antes de retreinar?",
     "cues": [
       0,
-      8.948,
-      15.504
+      8.472,
+      14.674
     ],
     "lines": [
       "Em 25 casos, o fluxo com Ollama acertou todos. Com Gemini, acertou 24 na repetição. Uma chamada expirou.",
