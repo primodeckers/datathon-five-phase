@@ -57,7 +57,7 @@ Os testes de integração também distinguem três consultas curtas fora da bate
 
 - **T04** — compare os dois POSTs em [test_api.py](../tests/test_api.py). O tamanho é verificado antes da limpeza. Uma entrada composta apenas por espaços ou caracteres invisíveis de formatação é inválida. As rejeições não chamam o modelo, o índice nem o provedor.
 - **T09** — em [test_chat.py](../tests/test_chat.py), confira que o identificador do cabeçalho coincide com o evento emitido. O teste permite apenas seis campos e verifica que um parâmetro da URL, um endereço fictício e um erro simulado do provedor não aparecem no evento.
-- **T11** — [test_drift.py](../tests/test_drift.py) executa a comparação duas vezes, com o mesmo artefato e a mesma semente. O JSON deve coincidir, inclusive os valores de p. O HTML pode mudar de identificador interno entre execuções. O [teste de publicação](../tests/test_published_drift.py) examina os dados incorporados aos gráficos e procura textos e IDs das conversas.
+- **T11** — [test_drift.py](../tests/test_drift.py) executa a comparação duas vezes, com o mesmo artefato e a mesma semente. Os dois JSONs locais devem coincidir, inclusive os valores de p. Para comparar com o arquivo publicado, o teste ignora o ID do novo treino e tolera variações relativas de até `1e-10` nos valores de p. O HTML pode mudar de identificador interno entre execuções. O [teste de publicação](../tests/test_published_drift.py) examina os dados incorporados aos gráficos e procura textos e IDs das conversas.
 
 O alerta vermelho da simulação é o comportamento esperado. Se o controle disparar ou a simulação passar sem alerta, investigue a divisão, a transformação e os testes antes de publicar os arquivos. Consulte o [procedimento de reprodução](reproducao.md).
 

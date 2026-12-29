@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -15,6 +16,12 @@ def test_drift_replays_decisions_and_scores(tmp_path):
     first = run(42, tmp_path / "first.html")
     second = run(42, tmp_path / "second.html")
     assert first == second == json.loads((tmp_path / "second.json").read_bytes())
+    published = json.loads(Path("reports/drift.json").read_bytes())
+    published["modelo_versao"] = first["modelo_versao"]
+    for group in ("controle", "simulacao"):
+        for score in published[group]["colunas"].values():
+            score["p"] = pytest.approx(score["p"], rel=1e-10, abs=0)
+    assert first == published
     assert first["referencia"]["total"] == 306
     assert first["controle"]["total"] == first["simulacao"]["total"] == 307
     assert first["substituicoes"] == 215

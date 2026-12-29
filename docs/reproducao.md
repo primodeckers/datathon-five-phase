@@ -93,10 +93,10 @@ Com o conjunto de treino e o classificador já preparados, o script roda localme
 $python = ".\.venv\Scripts\python.exe"
 & $python -m scripts.drift --seed 42 --output tmp/drift.html
 & $python -m pytest -q -m integration tests/test_drift.py tests/test_published_drift.py
-Start-Process -FilePath (Resolve-Path tmp/drift.html).Path
+Invoke-Item .\tmp\drift.html
 ```
 
-Compare `tmp/drift.json` com o [resumo publicado](../reports/drift.json). Confira as decisões, os tamanhos dos lotes e os valores de p. Um novo treino terá outro `modelo_versao`. Na aba **Metrics**, expanda uma linha para comparar as distribuições. Em **Tests**, a falha dos testes de estabilidade confirma a mudança simulada. O [relatório de validação](../reports/validacao.md) explica os números.
+Compare `tmp/drift.json` com o [resumo publicado](../reports/drift.json). Confira as decisões, os tamanhos dos lotes e os valores de p. O teste exige contagens e decisões idênticas. Entre instalações, aceita uma diferença relativa de até `1e-10` nos valores de p e ignora o identificador `modelo_versao`, que muda a cada treino. Na aba **Metrics**, expanda uma linha para comparar as distribuições. Em **Tests**, a falha dos testes de estabilidade confirma a mudança simulada. O [relatório de validação](../reports/validacao.md) explica os números.
 
 Para atualizar os artefatos públicos, rode `python -m scripts.drift --seed 42 --output reports/drift.html` e depois `python -m scripts.gerar_diagramas`. O diagrama usa as contagens de `reports/drift.json`. Abra o HTML sem rede e repita os testes de publicação e das figuras antes do commit.
 
