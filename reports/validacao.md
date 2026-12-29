@@ -1,6 +1,6 @@
 [Copiloto de suporte](../README.md)　/　Validação
 
-# <img src="../docs/visual/resultado.svg" width="30" alt=""> Resultados da triagem, do chat e do monitoramento
+# <img src="../docs/visual/resultado.svg" width="30" alt=""> Resultados da triagem, do chat, do drift e do Docker
 
 [Base de dados](../docs/dados.md)　·　[Plano de testes](../docs/testes.md)　·　[Reprodução](../docs/reproducao.md)
 
@@ -159,3 +159,20 @@ Em um clone isolado de `426066d`, repetimos a instalação, o preparo dos dados,
 No Windows, em `b59cdeb`, passaram **192 testes sem acesso externo, 6 de integração e 1 ensaio com o Gemma 3 local**. A bateria repetiu as 25 decisões esperadas com as dez páginas corretas. O Ruff aprovou código e formatação, e o `uv pip check` confirmou a compatibilidade dos 160 pacotes. A importação do Evidently emitiu avisos de depreciação nas dependências. A atualização dessas bibliotecas deve repetir T11.
 
 Nas chamadas HTTP a `/triagem` e `/chat`, conferimos o identificador de resposta e o evento registrado pelo servidor. Os testes cobrem também as recusas com status 422 e verificam se o texto e os parâmetros da URL ficam fora dos eventos.
+
+## <img src="../docs/visual/terminal.svg" width="23" alt=""> T12 · API em Docker e reprodução completa
+
+Em um [clone isolado](../docs/reproducao.md) de `5b2d164`, **205 testes passaram**. Usamos Windows, Python 3.12.10, Docker Desktop 4.97.0 com Engine 29.9.2 para Linux x86-64 e Ollama com `gemma3:12b` no host. A instalação com `uv` verificou 160 pacotes. O Ruff aprovou o código e a formatação.
+
+| Bateria | Aprovados | O que foi conferido |
+| --- | ---: | --- |
+| Sem acesso externo | 196 | Contratos da API, filtros, dados, monitoramento, documentação e figuras |
+| Integração | 6 | Treino, registro no MLflow, integridade do manual, índice e relatório do Evidently |
+| Gemma 3 local | 1 | 25 casos sintéticos, 10 respostas com fonte correta e 5 casos de cada uma das outras três decisões |
+| [Docker](../tests/test_docker.py) | 2 | Imagem reconstruída, UID 10001, montagem e sistema de arquivos somente para leitura, Swagger e chamadas HTTP |
+
+O clone montou outro ambiente, preparou os dados e gerou modelo e índice do zero. O Ollama já tinha os pesos do Gemma. A execução `42553f690e4c4ede8cbd0db18bdd5fe5` no novo banco SQLite repetiu os 103 acertos em 126 chamados de teste, F1 macro de 0,8074 e recall técnico de 12 em 15. Os vetores das 82 páginas úteis do manual repetiram o SHA-256 de `manual.npy` registrado acima. O Evidently manteve o controle sem sinal e apontou mudança nos quatro atributos da simulação.
+
+No [Swagger local](http://127.0.0.1:18000/docs) da imagem, o cancelamento retornou `tecnico=false`. A resposta sobre a porta WAN citou o cabo Ethernet e a página 12 do PDF. O chat bloqueou a tentativa de ignorar o manual e a triagem rejeitou o texto vazio com 422. A consulta ocorreu no computador de teste. A [arquitetura AWS](../README.md#nuvem) permanece uma proposta.
+
+O contexto exportado pelo Docker continha `requirements.txt` e 14 módulos Python de `app/`. A imagem não inclui banco do MLflow, manual, pesos ou credenciais. No modo de leitura, o ONNX Runtime avisou que manteve um identificador de telemetria em memória. Esse aviso e os de depreciação das dependências não impediram a inferência.

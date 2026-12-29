@@ -102,7 +102,7 @@ Para atualizar os artefatos públicos, rode `python -m scripts.drift --seed 42 -
 
 ## <img src="visual/roteiro.svg" width="23" alt=""> Conferência do contêiner
 
-Siga a seção [API em Docker](../README.md#-api-em-docker) na raiz do clone. O [Dockerfile](../Dockerfile) fixa a imagem Python 3.12.10 slim Bookworm pelo digest, instala `libgomp1` e as versões de [execução](../requirements.txt) e inicia o Uvicorn com UID 10001. A imagem usa um processo por contêiner. O [contexto](../.dockerignore) permite apenas os módulos Python de `app/` e o arquivo de dependências. Nenhum download de dados é necessário ao subir a API.
+Siga a seção [API em Docker](../README.md#docker) na raiz do clone. O [Dockerfile](../Dockerfile) fixa a imagem Python 3.12.10 slim Bookworm pelo digest, instala `libgomp1` e as versões de [execução](../requirements.txt) e inicia o Uvicorn com UID 10001. A imagem usa um processo por contêiner. O [contexto](../.dockerignore) permite apenas os módulos Python de `app/` e o arquivo de dependências. Nenhum download de dados é necessário ao subir a API.
 
 ```powershell
 docker inspect datathon-api --format '{{.State.Health.Status}}'
@@ -131,4 +131,32 @@ A execução usa duas variáveis explícitas para o gerador. Evite passar o `.en
 | Drift | Mesmas colunas, lotes, tamanho, semente, transformação, versão do Evidently, teste estatístico e limiares. Verificar colunas sinalizadas e decisão global, desconsiderando datas e IDs do HTML. |
 | Entrega | Commit testado, versão do Docker e resultado de cada comando. Publicar as contagens e a localização das evidências revisadas. |
 
-Uma segunda execução deve partir de outra pasta, sem reutilizar o ambiente virtual, banco do MLflow, modelo ou índice anteriores. Se falhar, registrar o comando e corrigir a causa antes de marcar a etapa como concluída.
+### Clone isolado · T01 a T12
+
+Para repetir a [validação técnica](../reports/validacao.md), faça outro clone em uma pasta nova. A sequência abaixo usa o SQLite local do MLflow nessa pasta. Para abrir a interface do MLflow em vez de trabalhar só com o banco, siga os passos 01 e 02 do README. O teste do Docker precisa do Docker Desktop e do Ollama no host. O projeto não requer os arquivos das aulas.
+
+```powershell
+git clone https://github.com/primodeckers/datathon-five-phase.git validacao-datathon
+Set-Location validacao-datathon
+uv venv --python 3.12.10
+uv pip install -r requirements-dev.txt
+uv pip check
+$python = ".\.venv\Scripts\python.exe"
+$env:MLFLOW_TRACKING_URI = "sqlite:///mlflow.db"
+$env:MLFLOW_ENABLE_TELEMETRY = "false"
+Copy-Item .env.example .env
+ollama pull gemma3:12b
+& $python -m ruff check .
+& $python -m ruff format --check .
+& $python -m pytest -q --allow-hosts=127.0.0.1,::1,localhost --allow-unix-socket
+& $python -m scripts.prepare_data --seed 42
+& $python -m scripts.train --seed 42
+& $python -m scripts.build_index
+& $python -m scripts.drift --seed 42 --output tmp/drift.html
+& $python -m pytest -q -m integration
+& $python -m pytest -q -s -m live
+& $python -m pytest -q -m docker tests/test_docker.py
+git status -sb
+```
+
+Execute cada comando após o anterior terminar com sucesso. A seleção padrão do pytest exclui as três baterias que exigem artefatos ou serviços. Ao terminar, feche o terminal de validação para descartar a configuração de tracking dessa sessão.

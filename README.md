@@ -46,6 +46,7 @@
   <a href="https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf">Manual</a> •
   <a href="docs/dados.md">Dados</a> •
   <a href="reports/drift.html">Drift</a> •
+  <a href="#docker">Docker</a> •
   <a href="#nuvem">AWS</a> •
   <a href="#privacidade">LGPD</a> •
   <a href="docs/testes.md">Testes</a> •
@@ -169,6 +170,8 @@ Invoke-Item .\tmp\drift.html
 
 Na aba **Metrics**, expanda `categoria_prevista` e compare as barras de suporte técnico. Veja os [testes e os limiares](docs/especificacao.md) usados na comparação.
 
+<a id="docker"></a>
+
 ## <img src="docs/visual/terminal.svg" width="23" alt=""> API em Docker
 
 No Windows, abra o Docker Desktop com contêineres Linux. Conclua o treino e a indexação do passo 02 e deixe o Ollama em execução. A imagem usa o modelo, o guia e o índice da pasta `artifacts/` em modo somente leitura. Você pode manter a API do passo 02 na porta 8000.
@@ -234,7 +237,7 @@ Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazo
 | --- | --- |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
 | Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
-| Métricas por classe, respostas com fonte e alertas de drift | [Resultados da triagem, do chat e do monitoramento](reports/validacao.md) |
+| Métricas por classe, respostas com fonte e alertas de drift | [Resultados da triagem, do chat, do drift e do Docker](reports/validacao.md) |
 | Cenários, métricas, metas internas e evidências | [Plano de testes](docs/testes.md) |
 | Ambiente, comandos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
