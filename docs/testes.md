@@ -68,6 +68,10 @@ O [teste do contêiner](../tests/test_docker.py) exige Docker Desktop, os artefa
 - Conferir UID 10001, sistema de arquivos e montagem somente para leitura, saúde do processo, Swagger e prontidão. Comparar a versão do classificador com o arquivo do treino e verificar o encaminhamento de um cancelamento na triagem.
 - Em `/chat`, rejeitar a entrada vazia, bloquear a instrução indevida e confirmar que a pergunta sobre a porta WAN retorna Ethernet com a página 12 do guia.
 
+## <img src="visual/fluxo.svg" width="23" alt=""> Ensaio das animações
+
+[Os testes da prévia](../tests/test_star.py) conferem a ordem STAR, os tempos das falas, as contagens do relatório e a montagem do player com e sem áudio. Na [prévia local](reproducao.md#previa), passe por todas as cenas e confira as legendas. Pause durante uma transição, arraste a barra, volte uma cena e retome a reprodução. Com locução, o relógio deve acompanhar o ponto escolhido no áudio.
+
 ## <img src="visual/terminal.svg" width="23" alt=""> Quando executar
 
 - **Por commit** — executar os testes da funcionalidade alterada, incluindo o caso de falha. Em uma correção, reproduzir a falha antes de mudar o comportamento.

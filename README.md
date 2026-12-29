@@ -242,4 +242,4 @@ Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazo
 | Ambiente, comandos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
 
-O [roteiro de entrega](docs/roteiro.md) reúne a conferência final e a sequência da demonstração de cinco minutos.
+O [roteiro de entrega](docs/roteiro.md) inclui uma [prévia animada de cinco minutos](docs/reproducao.md#previa). As dez cenas acompanham o aumento de 45 para 223 classificações técnicas na simulação. A gravação da demonstração final continua pendente.

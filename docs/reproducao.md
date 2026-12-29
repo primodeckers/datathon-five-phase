@@ -160,3 +160,25 @@ git status -sb
 ```
 
 Execute cada comando após o anterior terminar com sucesso. A seleção padrão do pytest exclui as três baterias que exigem artefatos ou serviços. Ao terminar, feche o terminal de validação para descartar a configuração de tracking dessa sessão.
+
+<a id="previa"></a>
+
+## <img src="visual/fluxo.svg" width="23" alt=""> Prévia animada do roteiro STAR
+
+Na raiz do projeto, gere um HTML local com Python 3.12. O player abre sem rede e sem serviços da API. Por padrão a prévia usa as legendas e o relógio do navegador.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.gerar_previa
+Invoke-Item .\tmp\previa-star.html
+```
+
+Clique em **Reproduzir**. A barra permite escolher um instante. As setas laterais mudam de cena e o menu vai direto ao capítulo. Para conferir o encaixe do cabo na porta WAN, procure 3:04. Para rever a troca das descrições por códigos, vá para 3:37.
+
+O [roteiro narrado](../scripts/star/roteiro.json) usa segundos desde o começo da apresentação em `start`. Cada valor em `cues` indica o início da fala em relação à cena. Para trocar a narração, ajuste os tempos à gravação e forneça um MP3 de cinco minutos. O [gerador](../scripts/gerar_previa.py) incorpora o áudio ao HTML. O player lê a posição do próprio áudio ao pausar, avançar e voltar.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.gerar_previa --audio tmp/locucao.mp3 --output tmp/previa-narrada.html
+.\.venv\Scripts\python.exe -m pytest -q tests/test_star.py tests/test_docs.py
+```
+
+O MP3 é opcional e fica fora do repositório. A prévia serve para ensaiar a [narrativa](roteiro.md). A exportação do vídeo fica para depois da revisão.
