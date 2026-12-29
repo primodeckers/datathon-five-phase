@@ -4,7 +4,7 @@
 
 # <img src="visual/fluxo.svg" width="30" alt=""> Roteiro STAR · Cinco minutos
 
-[Início](../README.md)　·　[Montagem da prévia](reproducao.md#previa)　·　[Conferência dos resultados](../reports/validacao.md)
+[Início](../README.md)　·　[▶ Assistir no YouTube](https://youtu.be/7IyqNbvRXXk)　·　[Montagem da prévia](reproducao.md#previa)　·　[Conferência dos resultados](../reports/validacao.md)
 
 **Por que o suporte ganhou 178 classificações técnicas sem receber mais chamados?** A simulação começa e termina no mesmo lote. Na volta, já sabemos qual campo conferir.
 

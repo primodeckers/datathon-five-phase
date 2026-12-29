@@ -41,6 +41,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/7IyqNbvRXXk"><strong>▶ Vídeo STAR · 5 min</strong></a> •
   <a href="docs/roteiro.md">Roteiro</a> •
   <a href="docs/especificacao.md">Arquitetura</a> •
   <a href="https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf">Manual</a> •
@@ -239,7 +240,7 @@ Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazo
 
 | Para consultar | Documento |
 | --- | --- |
-| Cobertura dos requisitos, limites do RAG e evidências pendentes | [Conferência do Datathon](reports/validacao.md#auditoria) |
+| Cobertura dos requisitos, limites do RAG e resultados dos testes | [Conferência do Datathon](reports/validacao.md#auditoria) |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
 | Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
 | Métricas por classe, respostas com fonte e alertas de drift | [Resultados da triagem, do chat, do drift e do Docker](reports/validacao.md) |
@@ -247,4 +248,6 @@ Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazo
 | Ambiente, comandos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
 
-O [roteiro STAR de cinco minutos](docs/star.md) acompanha o salto de 45 para 223 classificações técnicas. Veja o que acontece em cada fala e [como montar a prévia](docs/reproducao.md#previa). A versão narrada inclui gravações locais do Swagger, MLflow e Evidently. O MP4 de cinco minutos foi exportado em Full HD e conferido localmente. O vídeo permanece fora do Git.
+**[Assistir à demonstração no YouTube](https://youtu.be/7IyqNbvRXXk)** · 5 minutos em Full HD
+
+O mesmo lote passou de 45 para 223 previsões de suporte técnico. Acompanhe o [treino no MLflow](https://youtu.be/7IyqNbvRXXk?t=108), a [triagem no Swagger](https://youtu.be/7IyqNbvRXXk?t=136), a [consulta ao manual](https://youtu.be/7IyqNbvRXXk?t=154) e a [investigação no Evidently](https://youtu.be/7IyqNbvRXXk?t=250). Consulte o [roteiro cena a cena](docs/star.md) ou [monte a prévia local](docs/reproducao.md#previa).
