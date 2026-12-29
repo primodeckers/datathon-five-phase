@@ -83,7 +83,7 @@ O [teste do contêiner](../tests/test_docker.py) exige Docker Desktop, os artefa
 
 ## <img src="visual/fluxo.svg" width="23" alt=""> Ensaio das animações
 
-[Os testes da prévia](../tests/test_star.py) conferem a ordem STAR, os tempos das falas, as contagens do relatório e a montagem do player com e sem áudio. Na [prévia local](reproducao.md#previa), passe por todas as cenas e confira as legendas. Pause durante uma transição, arraste a barra, volte uma cena e retome a reprodução. Com locução, o relógio deve acompanhar o ponto escolhido no áudio.
+[Os testes da prévia](../tests/test_star.py) conferem a ordem STAR, os tempos das falas, as contagens do relatório, a correspondência das 40 legendas com o [roteiro](star.md) e a montagem com os seis clipes locais. Um caso com a sigla API confere a correspondência entre a forma escrita e a falada. Na [prévia local](reproducao.md#previa), passe por todas as cenas e confira as legendas. Pause durante uma transição, arraste a barra, volte uma cena e retome a reprodução. Com locução, o relógio deve acompanhar o ponto escolhido no áudio. Revise o clique em executar, a página 12 na resposta do chat, a troca de validação para teste no MLflow e o gráfico de dígitos no Evidently. A reprodução termina em 05:00.
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Quando executar
 

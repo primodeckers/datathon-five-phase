@@ -197,13 +197,38 @@ Na raiz do projeto, gere um HTML local com Python 3.12. O player abre sem rede e
 Invoke-Item .\tmp\previa-star.html
 ```
 
-Clique em **Reproduzir**. A barra permite escolher um instante. As setas laterais mudam de cena e o menu vai direto ao capítulo. Para conferir o encaixe do cabo na porta WAN, procure 3:04. Para rever a troca das descrições por códigos, vá para 3:37.
+Clique em **Reproduzir**. A barra permite escolher um instante, as setas mudam de cena e o menu vai direto ao capítulo. O [roteiro de direção](star.md) detalha a narração e os movimentos. A montagem só com os arquivos do Git exibe os desenhos e as 40 legendas. A voz e as gravações ficam fora do repositório.
 
-O [roteiro narrado](../scripts/star/roteiro.json) usa segundos desde o começo da apresentação em `start`. Cada valor em `cues` indica o início da fala em relação à cena. Para trocar a narração, ajuste os tempos à gravação e forneça um MP3 de cinco minutos. O [gerador](../scripts/gerar_previa.py) incorpora o áudio ao HTML. O player lê a posição do próprio áudio ao pausar, avançar e voltar.
+### Narração e alinhamento
+
+A montagem local usa dez arquivos originais `cena-01.mp3` a `cena-10.mp3` com a voz Rafael do ElevenLabs. Cada MP3 acompanha um JSON de mesmo nome com `document` (lista de legendas), `lines` (falas com a pronúncia das siglas) e `alignment` (caracteres e seus tempos de início). As falas de cada cena são unidas por um espaço. Mantenha os pares em `tmp/star/rafael/`.
+
+Com FFmpeg no PATH, o [sincronizador](../scripts/sincronizar_star.py) ajusta o ritmo de cada cena, normaliza o volume e grava a faixa de 300 segundos junto dos tempos de fala e palavra. Ele trabalha nos arquivos já gerados e não consome créditos.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.gerar_previa --audio tmp/locucao.mp3 --output tmp/previa-narrada.html
-.\.venv\Scripts\python.exe -m pytest -q tests/test_star.py tests/test_docs.py
+$python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.sincronizar_star tmp/star/rafael
 ```
 
-O MP3 é opcional e fica fora do repositório. A prévia serve para ensaiar a [narrativa](roteiro.md). A exportação do vídeo fica para depois da revisão.
+### Gravações da execução local
+
+A [captura](../scripts/star/gravar.cjs) usa Chrome, Node.js, Playwright Core e FFmpeg. Mantenha o [contêiner](../README.md#docker) em `127.0.0.1:18000` com Ollama e o MLflow em `127.0.0.1:5000`. O ID retornado por `/ready` deve existir no experimento 1 do servidor local. Se a instalação usar outro experimento, ajuste a rota no gravador. O Evidently abre o HTML publicado. Para repetir apenas uma tomada, acrescente o nome dela ao comando Node.
+
+```powershell
+npm install --prefix tmp/star/browser playwright-core@1.66.1
+$env:NODE_PATH = "$PWD\tmp\star\browser\node_modules"
+node tmp/star/browser/node_modules/playwright-core/cli.js install ffmpeg
+node scripts/star/gravar.cjs
+```
+
+Confira `mlflow`, `triagem`, `chat`, `bloqueio`, `vazio` e `drift` na pasta `tmp/star/telas/` antes de incorporar as gravações. O navegador usa um perfil temporário. Revise a legibilidade e procure nomes de contas e caminhos privados. Os clipes têm velocidade ajustada à fala e não servem para medir latência.
+
+### Prévia completa
+
+```powershell
+& $python -m scripts.gerar_previa --audio tmp/star/sincronizado/locucao.mp3 --roteiro tmp/star/sincronizado/roteiro.json --telas tmp/star/telas --output tmp/STAR-5min.html
+& $python -m pytest -q tests/test_star.py tests/test_docs.py
+Invoke-Item .\tmp\STAR-5min.html
+```
+
+O HTML inclui voz, marcações de palavras e gravações. Abra no Chrome ou Edge mesmo sem internet. Verifique a transição de `POST /chat` para o cabo perto de 03:02 e o relatório de drift a partir de 04:19. A exportação do MP4 final fica para depois da revisão.

@@ -124,25 +124,23 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Como o suporte ganhou 178 classificações técnicas sem receber mais chamados?** Essa pergunta abre a prévia. O espectador acompanha dois pedidos e descobre a causa quando vê as descrições virarem números de protocolo.
 
-O [texto das 40 falas](../scripts/star/roteiro.json) define a duração e o início de cada intervenção. O [player](../scripts/star/palco.html) aproxima o mapa da cena ativa. As [animações](../scripts/star/cenas.js) desenham cada quadro a partir do tempo decorrido. Veja [como executar a prévia](reproducao.md#previa).
+O [roteiro cena a cena](star.md) associa as 40 falas de Rafael às animações e às seis gravações de tela. O [player](../scripts/star/palco.html) acompanha o relógio da voz. A [prévia local](reproducao.md#previa) permite pausar ou voltar a uma passagem sem perder a posição.
 
 | Tempo | STAR | Ação em cena |
 | --- | --- | --- |
-| 0:00–0:31 | Situação | Surgem 307 pontos. A contagem de previsões técnicas passa de 45 para 223 sem aumentar o lote. |
-| 0:31–0:58 | Tarefa | Dois pedidos atravessam o classificador. O cancelamento segue para contratos e a dúvida de instalação precisa de uma fonte. |
-| 0:58–1:28 | Ação | Dos 944 exemplos, somem duplicatas e conflitos. Os pontos se reagrupam por divisão. Trinta exemplos entram só no treino. |
-| 1:28–2:06 | Ação | A referência acerta os 15 técnicos e erra os outros 110 pedidos de validação. Duas barras comparam o F1 macro. Depois entra o lote de teste. |
-| 2:06–2:32 | Ação | O pedido de cancelamento atravessa a API em Docker. A resposta destaca a versão do classificador e o fim do caminho sem geração. |
-| 2:32–3:07 | Ação | A busca parte de 164 trechos, destaca a página 12 do guia do Archer AX12 e liga o modem à porta WAN com um cabo Ethernet. |
-| 3:07–3:37 | Ação | Um filtro mascara o e-mail e bloqueia uma instrução. A API rejeita texto vazio, mas aceita um protocolo de quatro dígitos. |
-| 3:37–4:09 | Resultado | 215 descrições viram códigos. Os pesos do vetor caem a zero. Todos os códigos recebem a mesma categoria. |
-| 4:09–4:40 | Resultado | Quatro indicadores mudam de direção ou magnitude. Volta a pergunta inicial. Qual campo a integração enviou no lugar da descrição? |
-| 4:40–5:00 | Resultado | A bateria de 25 casos se separa por decisão. A proposta de réplicas na AWS antecede a volta aos 307 pontos. |
+| 0:00–0:35 | Situação | O contador sobe de 45 para 223 sobre o mesmo lote de 307 mensagens. |
+| 0:35–0:59 | Tarefa | O cancelamento e a dúvida de instalação seguem caminhos diferentes. |
+| 0:59–1:32 | Ação | A grade de 944 conversas se reorganiza em treino, validação e teste. |
+| 1:32–2:10 | Ação | O painel do MLflow exibe as métricas de validação e de teste. |
+| 2:10–2:34 | Ação | O Swagger envia o cancelamento para a API em Docker e exibe a versão do treino. |
+| 2:34–3:07 | Ação | O chat cita a página 12 e o cabo Ethernet se encaixa na porta WAN. |
+| 3:07–3:34 | Ação | O filtro mascara o e-mail. O Swagger exibe o bloqueio e a rejeição do texto vazio. |
+| 3:34–4:10 | Resultado | 215 descrições viram códigos e os pesos das palavras caem a zero. |
+| 4:10–4:41 | Resultado | O relatório do Evidently mostra os quatro alertas e abre o gráfico da fração de dígitos. |
+| 4:41–5:00 | Resultado | A comparação de Ollama e Gemini e a proposta AWS antecedem a volta aos 307 pontos. |
 
 > [!IMPORTANT]
-> A prévia é uma proposta de narrativa. Para a entrega, integrar à animação a execução real do [Swagger](http://127.0.0.1:18000/docs), os registros do [MLflow](http://127.0.0.1:5000) e o [relatório de drift](../reports/drift.html). A ideia é abrir cada interface em movimento dentro do mapa, com destaque na resposta, na métrica ou no gráfico correspondente. Os desenhos da prévia são ilustrativos.
-
-Ensaiar com dados fictícios e ocultar contas, caminhos pessoais, chaves e notificações. Conferir no MP4 final o tempo, a sincronia, a leitura das telas e o acesso ao link de entrega em uma janela sem login.
+> A montagem narrada está em revisão local. O MP4 final ainda precisa ser exportado, conferido e entregue pelo canal definido pela turma.
 
 ---
 
