@@ -6,7 +6,7 @@ Para repetir a triagem, o chat e a simulação de drift em um clone limpo, siga 
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Ambiente local
 
-- Git e Python 3.12.10. Docker e a escolha da imagem base entram na etapa 4.
+- Git e Python 3.12.10. Para o T12, use Docker Desktop com contêineres Linux em x86-64 e Ollama com `gemma3:12b` no Windows.
 - `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow, testes e Evidently 0.7.23. Mantemos pandas 2.3.3 porque o Evidently importa uma função removida no pandas 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
 - Para o chat local, mantenha o Ollama em execução. A instalação inicial busca bibliotecas, dados públicos e pesos pela internet. Depois disso, a consulta ao guia do Archer AX12 com o Gemma roda localmente.
 - Separar `data/`, `artifacts/` e `mlruns/` locais de `reports/` público. Excluir material privado no `.gitignore` e no `.dockerignore`. Manter apenas arquivos explicitamente revisados nos relatórios.
@@ -57,7 +57,7 @@ Copie `.env.example` para `.env` na primeira execução. Variáveis já definida
 
 | Opção | Configuração |
 | --- | --- |
-| [Ollama local](https://docs.ollama.com/api/chat) | `LLM_PROVIDER=ollama` e `LLM_MODEL=gemma3:12b`. Execute `ollama pull gemma3:12b` e confira com `ollama list`. A API acessa `127.0.0.1:11434`. |
+| [Ollama local](https://docs.ollama.com/api/chat) | `LLM_PROVIDER=ollama` e `LLM_MODEL=gemma3:12b`. Execute `ollama pull gemma3:12b` e confira com `ollama list`. A API nativa acessa `127.0.0.1:11434`. A imagem usa `host.docker.internal:11434`. |
 | [Gemini](https://ai.google.dev/api/generate-content) | `LLM_PROVIDER=gemini`, `LLM_MODEL` com o identificador do modelo habilitado e `GEMINI_API_KEY` apenas no ambiente local. Selecione um modelo compatível com JSON. |
 
 > [!IMPORTANT]
@@ -100,21 +100,25 @@ Compare `tmp/drift.json` com o [resumo publicado](../reports/drift.json). Confir
 
 Para atualizar os artefatos públicos, rode `python -m scripts.drift --seed 42 --output reports/drift.html` e depois `python -m scripts.gerar_diagramas`. O diagrama usa as contagens de `reports/drift.json`. Abra o HTML sem rede e repita os testes de publicação e das figuras antes do commit.
 
-## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para o contêiner
+## <img src="visual/roteiro.svg" width="23" alt=""> Conferência do contêiner
 
-<details>
-<summary>Etapa 4 · Contêiner de inferência</summary>
-
-**Parar a API local e repetir a verificação no contêiner.** Usar os artefatos gerados pelo treino e pela indexação. A aplicação deve ler o diretório configurado por `ARTIFACT_DIR`. Preparar também os pesos dos embeddings para que o contêiner não precise de downloads na inicialização.
+Siga a seção [API em Docker](../README.md#-api-em-docker) na raiz do clone. O [Dockerfile](../Dockerfile) fixa a imagem Python 3.12.10 slim Bookworm pelo digest, instala `libgomp1` e as versões de [execução](../requirements.txt) e inicia o Uvicorn com UID 10001. A imagem usa um processo por contêiner. O [contexto](../.dockerignore) permite apenas os módulos Python de `app/` e o arquivo de dependências. Nenhum download de dados é necessário ao subir a API.
 
 ```powershell
-docker build -t datathon-api:local .
-docker run --rm -p 127.0.0.1:8000:8000 --env-file .env -e ARTIFACT_DIR=/app/artifacts --mount "type=bind,source=$($PWD.Path)\artifacts,target=/app/artifacts,readonly" datathon-api:local
+docker inspect datathon-api --format '{{.State.Health.Status}}'
+docker logs --tail 10 datathon-api
+Invoke-RestMethod http://127.0.0.1:18000/ready
+.\.venv\Scripts\python.exe -m pytest -q -m docker tests/test_docker.py
 ```
 
-O `.env` local do contêiner deve conter somente a configuração necessária para inferência. Expor o servidor em `0.0.0.0:8000` dentro da imagem. Conferir se o README explica como gerar e montar os artefatos antes do `docker run`.
+| Sintoma | Conferência |
+| --- | --- |
+| `healthy` com `/ready` em 503 | O Docker consulta `/health`, que verifica o processo. Veja os três indicadores de `/ready`. Use `ARTIFACT_DIR` com o caminho interno da montagem, por padrão `/app/artifacts`. |
+| `classificador` ou `indice` falso | Refaça o treino ou a indexação no host e recrie o contêiner. Use só arquivos de origem confiável. O carregamento de um `joblib` de terceiros pode executar código. |
+| `/ready` em 200 e resposta técnica em 503 ou 504 | A prontidão confere a configuração. Verifique o serviço Ollama, `ollama list` e a conexão via `host.docker.internal`, selecionada por `OLLAMA_VIA_DOCKER=1` na imagem. |
+| Porta 18000 ocupada | Mude apenas a porta do host no comando `-p` e nos endereços de consulta. O T12 escolhe uma porta livre no endereço local. |
 
-</details>
+A execução usa duas variáveis explícitas para o gerador. Evite passar o `.env` inteiro à imagem. O teste T12 reconstrói a imagem, inicia seu próprio contêiner e o remove ao terminar. A pasta local de artefatos permanece intacta.
 
 ## <img src="visual/resultado.svg" width="23" alt=""> O que precisa se repetir
 

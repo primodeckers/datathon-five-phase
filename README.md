@@ -28,12 +28,13 @@
 
 <p align="center">
   <img src="docs/visual/tags/monitoramento.svg" alt="Drift · Evidently AI + pandas • Testes · KS + qui-quadrado">
+  <img src="docs/visual/tags/docker.svg" alt="Docker">
   <img src="docs/visual/tags/eventos.svg" alt="API · Logs estruturados + UUID">
 </p>
 
 <p align="center">
   <img src="docs/visual/tags/governanca.svg" alt="Governança prevista · LGPD">
-  <img src="docs/visual/tags/infra.svg" alt="Infra prevista · Docker + AWS ECS Fargate + S3">
+  <img src="docs/visual/tags/infra.svg" alt="AWS prevista · ALB + ECS Fargate + ECR + S3 + CloudWatch">
 </p>
 
 <p align="center">
@@ -162,6 +163,25 @@ Invoke-Item .\tmp\drift.html
 ```
 
 Na aba **Metrics**, expanda `categoria_prevista` e compare as barras de suporte técnico. Veja os [testes e os limiares](docs/especificacao.md) usados na comparação.
+
+## <img src="docs/visual/terminal.svg" width="23" alt=""> API em Docker
+
+No Windows, abra o Docker Desktop com contêineres Linux. Conclua o treino e a indexação do passo 02 e deixe o Ollama em execução. A imagem usa o modelo, o guia e o índice da pasta `artifacts/` em modo somente leitura. Você pode manter a API do passo 02 na porta 8000.
+
+```powershell
+docker build -t datathon-api:local .
+docker run --rm -d --name datathon-api --read-only --cap-drop ALL --security-opt no-new-privileges `
+  -p 127.0.0.1:18000:8000 -e LLM_PROVIDER=ollama -e LLM_MODEL=gemma3:12b `
+  --mount "type=bind,source=$($PWD.Path)\artifacts,target=/app/artifacts,readonly" datathon-api:local
+```
+
+Aguarde a inicialização. Abra [a prontidão da API](http://127.0.0.1:18000/ready) e confira `ready`. Repita os passos 03 e 04 no [Swagger do contêiner](http://127.0.0.1:18000/docs). A resposta sobre o cabo Ethernet deve citar a página 12. Para encerrar, execute `docker stop datathon-api`.
+
+O [teste T12](tests/test_docker.py) constrói a imagem e abre um contêiner temporário em outra porta. Consulte o [guia de reprodução](docs/reproducao.md) para investigar falhas de conexão ou de carregamento dos artefatos.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q -m docker tests/test_docker.py
+```
 
 ## <img src="docs/visual/guia.svg" width="23" alt=""> Guia de leitura
 

@@ -2,7 +2,7 @@
 
 # <img src="visual/testes.svg" width="30" alt=""> Plano de testes
 
-T01 a T11 cobrem triagem, chat, eventos de atendimento e monitoramento. T12 fica para o contêiner. As metas numéricas são critérios internos do projeto. Veja as [evidências da execução](../reports/validacao.md).
+T01 a T12 cobrem triagem, chat, eventos de atendimento, monitoramento e a API em Docker. As metas numéricas são critérios internos do projeto. Veja as [evidências da execução](../reports/validacao.md).
 
 ## <img src="visual/roteiro.svg" width="23" alt=""> O que verificar
 
@@ -60,6 +60,13 @@ Os testes de integração também distinguem três consultas curtas fora da bate
 - **T11** — [test_drift.py](../tests/test_drift.py) executa a comparação duas vezes, com o mesmo artefato e a mesma semente. Os dois JSONs locais devem coincidir, inclusive os valores de p. Para comparar com o arquivo publicado, o teste ignora o ID do novo treino e tolera variações relativas de até `1e-10` nos valores de p. O HTML pode mudar de identificador interno entre execuções. O [teste de publicação](../tests/test_published_drift.py) examina os dados incorporados aos gráficos e procura textos e IDs das conversas.
 
 O alerta vermelho da simulação é o comportamento esperado. Se o controle disparar ou a simulação passar sem alerta, investigue a divisão, a transformação e os testes antes de publicar os arquivos. Consulte o [procedimento de reprodução](reproducao.md).
+
+## <img src="visual/terminal.svg" width="23" alt=""> T12 · Docker com o provedor local
+
+O [teste do contêiner](../tests/test_docker.py) exige Docker Desktop, os artefatos do clone e Gemma 3 no Ollama do host. Rode `python -m pytest -q -m docker tests/test_docker.py`. A suíte sem rede e o GitHub Actions deixam esse ensaio de fora.
+
+- Conferir UID 10001, sistema de arquivos e montagem somente para leitura, saúde do processo, Swagger e prontidão. Comparar a versão do classificador com o arquivo do treino e verificar o encaminhamento de um cancelamento na triagem.
+- Em `/chat`, rejeitar a entrada vazia, bloquear a instrução indevida e confirmar que a pergunta sobre a porta WAN retorna Ethernet com a página 12 do guia.
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Quando executar
 
