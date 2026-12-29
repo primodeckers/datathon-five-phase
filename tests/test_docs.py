@@ -34,8 +34,10 @@ def test_diagrams_are_embedded_without_playback_links():
     for doc, diagram in [
         (readme, "pipeline"),
         (readme, "consulta"),
+        (readme, "drift"),
         (spec, "pipeline"),
         (spec, "consulta"),
+        (spec, "drift"),
     ]:
         assert re.search(rf'<img src="(?:docs/)?visual/{diagram}\.svg" width="100%"', doc)
         assert "#animar" not in doc

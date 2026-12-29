@@ -27,7 +27,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/visual/tags/monitoramento.svg" alt="Drift · Evidently AI + observabilidade • Dados · LGPD">
+  <img src="docs/visual/tags/monitoramento.svg" alt="Drift · Evidently AI + pandas • Testes · KS + qui-quadrado">
+  <img src="docs/visual/tags/eventos.svg" alt="API · Logs estruturados + UUID">
+</p>
+
+<p align="center">
+  <img src="docs/visual/tags/governanca.svg" alt="Governança prevista · LGPD">
   <img src="docs/visual/tags/infra.svg" alt="Infra prevista · Docker + AWS ECS Fargate + S3">
 </p>
 
@@ -36,6 +41,7 @@
   <a href="docs/especificacao.md">Arquitetura</a> •
   <a href="https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf">Manual</a> •
   <a href="docs/dados.md">Dados</a> •
+  <a href="reports/drift.html">Drift</a> •
   <a href="docs/testes.md">Testes</a> •
   <a href="reports/validacao.md">Resultados</a> •
   <a href="docs/reproducao.md">Reprodução</a>
@@ -66,6 +72,18 @@ Na repetição da [bateria de 25 casos sintéticos](reports/validacao.md), o Gem
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
 No teste reservado, a regressão logística com TF-IDF acertou **103 de 126** chamados (81,75%). O F1 macro foi **0,8074** e o recall de suporte técnico foi **80%** (12 de 15). A base é sintética. Consulte as [decisões de dados](docs/dados.md) antes de extrapolar os resultados.
+
+## <img src="docs/visual/resultado.svg" width="23" alt=""> O que acontece quando o chamado vira um código
+
+<p align="center">
+  <img src="docs/visual/drift.svg" width="100%" alt="Dos 613 chamados de treino, 306 formam a referência e 307 o controle. O Evidently sinaliza os quatro atributos após a troca de 215 mensagens por códigos.">
+</p>
+
+Imagine que uma integração passe a enviar o número do protocolo no lugar da descrição do problema. Um código como `4831` passa pela validação da API, mas não diz o que o cliente precisa.
+
+No controle, **nenhum dos quatro sinais** mudou de forma significativa em relação à referência. Depois da troca de 215 mensagens por códigos de quatro dígitos, **os quatro dispararam**. A triagem classificou 223 de 307 entradas como suporte técnico, ante 45 no controle. A primeira investigação seria conferir qual campo a integração envia como `texto`.
+
+[Baixe o relatório do Evidently](https://github.com/primodeckers/datathon-five-phase/raw/main/reports/drift.html) e abra o HTML no navegador, mesmo sem internet. Consulte também o [resumo em JSON](reports/drift.json) e a [análise dos resultados](reports/validacao.md).
 
 ## <img src="docs/visual/terminal.svg" width="23" alt=""> Execução no Windows
 
@@ -100,7 +118,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ollama pull gemma3:12b
 & $py -m scripts.build_index
 & $py -m pytest -q -m integration
-& $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+& $py -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 ### 03 · Compare dois chamados no Swagger
@@ -113,6 +131,8 @@ No [Swagger](http://127.0.0.1:8000/docs), abra `POST /triagem`, clique em **Try 
 | `{"texto":"Quero cancelar meu plano de internet."}` | `cancelamento` | `false` |
 
 A entrada aceita apenas `texto`, com até 1.000 caracteres e conteúdo não vazio. Dados inválidos retornam 422. A confiança é a probabilidade estimada pelo classificador. Para consultar o manual, a classe vencedora deve ser técnica e a confiança deve alcançar 0,20.
+
+No Swagger, procure `X-Request-ID` em **Response headers**. O mesmo identificador aparece no campo `id` do evento JSON no terminal da API. Assim você pode conferir decisão, duração, status HTTP e versão do modelo sem gravar a mensagem do cliente.
 
 ### 04 · Teste o chat
 
@@ -132,15 +152,26 @@ Para usar só a triagem, bastam `requirements.txt` e o `triagem.joblib` de um tr
 > [!TIP]
 > Para comparar os modelos no MLflow, selecione `majoritaria` e `tfidf-logistica`. Use `validation_f1_macro` para dar o mesmo peso a cada uma das nove categorias.
 
+### 05 · Reproduza o alerta de drift
+
+Após o treino, execute na raiz do projeto em um terminal livre. A simulação usa apenas os dados de treino e o modelo local. O comando salva o HTML e o JSON em `tmp/` para preservar o relatório publicado.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.drift --seed 42 --output tmp/drift.html
+Invoke-Item .\tmp\drift.html
+```
+
+Na aba **Metrics**, expanda `categoria_prevista` e compare as barras de suporte técnico. Veja os [testes e os limiares](docs/especificacao.md) usados na comparação.
+
 ## <img src="docs/visual/guia.svg" width="23" alt=""> Guia de leitura
 
 | Para consultar | Documento |
 | --- | --- |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
 | Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
-| Distribuição, métricas por classe e reprodução do treino | [Resultados da triagem e do chat](reports/validacao.md) |
+| Métricas por classe, respostas com fonte e alertas de drift | [Resultados da triagem, do chat e do monitoramento](reports/validacao.md) |
 | Cenários, métricas, metas internas e evidências | [Plano de testes](docs/testes.md) |
-| Ambiente, comandos previstos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
+| Ambiente, comandos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
 
-O [roteiro de entrega](docs/roteiro.md) também cobre a simulação de drift, o empacotamento com Docker, a proposta de nuvem, a proteção de dados e o vídeo de cinco minutos.
+O [roteiro de entrega](docs/roteiro.md) detalha os próximos passos para o empacotamento com Docker, a proposta de nuvem, a proteção de dados e o vídeo de cinco minutos.
