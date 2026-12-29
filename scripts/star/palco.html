@@ -149,6 +149,7 @@
     <script>
       const story = __ROTEIRO__;
       const source = __AUDIO__;
+      const recordings = __TELAS__;
       const $ = (selector) => document.querySelector(selector);
       const ctx = $("canvas").getContext("2d");
       ctx.scale(1.5, 1.5);
@@ -324,6 +325,66 @@
         );
         ctx.restore();
       }
+      // Cada entrada segue as falas da cena. As frações situam as transições dentro da fala.
+      const cuts = [
+        [3, 2.02, 3.49, "mlflow", "MLflow", "tfidf-logistica", "Validação", "F1    0,8477", "Teste", "F1    0,8074"],
+        [4, 0.97, 2.97, "triagem", "Swagger", "POST /triagem", "Entrada", "Pedido de saída", "Categoria", "cancelamento"],
+        [5, 2.63, 4.01, "chat", "Swagger", "POST /chat", "Consulta", "Archer AX12", "Página 12", "Cabo Ethernet"],
+        [6, 0.94, 1.57, "bloqueio", "Swagger", "POST /chat", "Instrução", "Ignorar o guia", "Bloqueado", "0 chamadas"],
+        [6, 1.57, 2.15, "vazio", "Swagger", "POST /triagem", "Texto vazio", "Sem conteúdo", "Erro 422", "Entrada inválida"],
+        [8, 1.01, 2.6, "drift", "Evidently", "Simulação", "4 de 4", "Sinais de drift", "Dígitos", "Fração maior"],
+      ];
+      const clips = Object.fromEntries(Object.entries(recordings).map(([id, data]) => {
+        const v = document.createElement("video");
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "auto";
+        v.src = data;
+        v.onseeked = v.onloadeddata = () => { if (!playing) render(); };
+        return [id, v];
+      }));
+      function clipFrame(i, t) {
+        const s = story[i], cues = [...s.cues, s.end - s.start];
+        const at = k => mix(cues[Math.floor(k)], cues[Math.ceil(k)], k % 1);
+        const cut = cuts.find(([idx, a, b]) => i === idx && t >= at(a) && t < at(b));
+        const v = clips[cut?.[3]];
+        for (const other of Object.values(clips))
+          if (other !== v && !other.paused) other.pause();
+        if (!v || v.readyState < 2 || !Number.isFinite(v.duration)) return;
+        const [, a, b, id, title, sub, first, detail, second, result] = cut;
+        const total = at(b) - at(a), dt = t - at(a);
+        const p = clamp(dt / total);
+        const speed = v.duration / total;
+        const target = Math.min(v.duration - 0.05, p * v.duration);
+        if (Math.abs(v.currentTime - target) > (playing ? 0.14 : 0.025)) v.currentTime = target;
+        if (playing && !v.ended && p < 0.995) {
+          if (Math.abs(v.playbackRate - speed) > 0.001) v.playbackRate = speed;
+          if (v.paused) v.play().catch(() => {});
+        } else if (!v.paused) v.pause();
+        const a1 = ease(Math.min(dt, total - dt) / 0.32);
+        const active = p > (id === "drift" ? 0.49 : 0.53);
+        const col = active ? (["bloqueio", "vazio"].includes(id) ? red : green) : gold;
+        group(a1, () => {
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 150, 1280, 428);
+          box(52, 165, 837, 404, "#fff", blue, 16);
+          ctx.save();
+          ctx.clip();
+          ctx.drawImage(v, 54, 167, 833, 400);
+          ctx.restore();
+          box(910, 165, 318, 404, ink, "#38567e", 18);
+          dot(942, 206, 5 + Math.sin(4 * t), green, 9);
+          label("EXECUÇÃO LOCAL", 960, 212, 16, green, 700);
+          label(title, 938, 272, 35, white, 720);
+          label(sub, 938, 311, 23, blue, 600);
+          path("M940 345H1198", "#324969", 2);
+          label(active ? second : first, 938, 414, 30, col, 700, "left", 256);
+          label(active ? result : detail, 938, 455, 24, white, 500, "left", 256);
+          box(940, 519, 254, 5, "#344c69");
+          box(940, 519, 254 * p, 5, col);
+          dot(940 + 254 * p, 521, 5, col, 10);
+        }, 0, 10 * (1 - a1));
+      }
       function frame(sec) {
         const i = story.findLastIndex((s) => sec >= s.start),
           s = story[i],
@@ -350,6 +411,7 @@
           exit = i === story.length - 1 ? 1 : ease((s.end - sec) / 0.35);
         if (i > 0 && t < 2.7) map(i, t);
         group(enter * exit, () => scenes[i](u, t), 35 * (1 - enter) - 30 * (1 - exit));
+        clipFrame(i,t);
         box(0, 584, 1280, 136, "#09162df5", null, 0);
         for (let a = 0; a < s.lines.length; a++) {
           const w = 1168 / s.lines.length;

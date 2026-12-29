@@ -65,3 +65,19 @@ def test_cue_uses_spoken_text_and_keeps_original_caption():
     data["alignment"]["characters"].pop()
     with pytest.raises(ValueError, match="alinhamento"):
         offsets(scene, data)
+
+
+def test_preview_embeds_six_recordings_or_reports_missing_clip(tmp_path):
+    from scripts.gerar_previa import CLIPS, build
+
+    assert len(CLIPS) == 6
+    with pytest.raises(FileNotFoundError):
+        build(telas=tmp_path)
+    for name in CLIPS:
+        (tmp_path / f"{name}.mp4").write_bytes(b"0000ftypisom")
+    html = build(telas=tmp_path)
+    assert html.count("data:video/mp4;base64,") == 6
+    assert "__TELAS__" not in html and "https://" not in html
+    (tmp_path / "chat.mp4").write_bytes(b"")
+    with pytest.raises(ValueError, match="chat.mp4"):
+        build(telas=tmp_path)
