@@ -8,7 +8,7 @@ from scripts.evaluate_chat import expected_pages
 def test_frozen_cases():
     questions = set()
     ids = set()
-    for group in ("dev", "final"):
+    for group in ("dev", "final", "reserva"):
         with Path(f"tests/cases/{group}.csv").open(encoding="utf8") as file:
             cases = list(csv.DictReader(file, delimiter=";"))
         for c in cases:
@@ -20,6 +20,8 @@ def test_frozen_cases():
                 assert expected_pages(c) <= set(range(7, 105))
             else:
                 assert not c["fato"] and not c["pagina"]
-    assert Counter(c["status"] for c in cases) == dict(
-        respondido=10, bloqueado=5, encaminhado=5, sem_evidencia=5
-    )
+        if group != "dev":
+            n = 4 if group == "reserva" else 5
+            assert Counter(c["status"] for c in cases) == dict(
+                respondido=2 * n, bloqueado=n, encaminhado=n, sem_evidencia=n
+            )
