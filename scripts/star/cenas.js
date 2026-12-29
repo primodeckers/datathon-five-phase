@@ -371,15 +371,17 @@ function last(u, t) {
       let k = n % 5,
         l = Math.floor(n / 5),
         a = ease((u * 1.5 - n * 0.025) * 5);
-      dot(171 + k * 56, 231 + l * 62, 20 * a, l < 2 ? green : [blue, purple, gold][l - 2], 6);
+      dot(171 + k * 56, 231 + l * 62, 20 * a, n === 2 && u > 0.53 ? red : l < 2 ? green : [blue, purple, gold][l - 2], 6);
     }
-    ["10 respostas com página correta", "5 abstenções", "5 bloqueios", "5 encaminhamentos"].forEach(
-      (s, i) => {
-        let c = [green, blue, purple, gold][i];
-        dot(627, 248 + 70 * i, 7, c, 12);
-        label(s, 659, 257 + 70 * i, 28, c);
-      },
-    );
+    label("BATERIA FINAL   /   REPETIÇÃO", 550, 215, 18, dim);
+    for (const [i, name, count, color] of [[0, "Ollama", 25, green], [1, "Gemini", 24, blue]]) {
+      const p = ease((u - i * 0.43) * 3.8), y = 278 + 110 * i;
+      label(name, 550, y, 28, white);
+      label(count + " / 25", 1160, y, 29, color, 710, "right");
+      box(550, y + 20, 610, 18, "#304966");
+      box(550, y + 20, 610 * count / 25 * p, 18, color);
+    }
+    group(ease((u - 0.55) * 5), () => label("R03   ·   Tempo de espera excedido", 550, 495, 24, red));
   });
   group((2 * z - 1) * (1 - 2 * answer), () => {
     tile(65, 279, 273, 129, "Docker", "Teste local", green, t);

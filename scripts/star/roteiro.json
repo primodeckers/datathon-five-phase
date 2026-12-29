@@ -2,7 +2,7 @@
   {
     "start": 0,
     "phase": "Situação",
-    "title": "O que aconteceu com o suporte?",
+    "title": "Como 45 chamados viraram 223?",
     "cues": [
       0,
       8.888,
@@ -10,10 +10,10 @@
       22.695
     ],
     "lines": [
-      "Neste ensaio, cada ponto representa um chamado. Temos 307 mensagens. Vamos acompanhar as que a triagem marcou como suporte técnico.",
-      "No lote de controle, só 45 receberam essa classificação. Veja o que acontece quando repetimos a triagem com uma alteração nos dados.",
-      "Agora são 223. O tamanho do lote continua o mesmo. O modelo também.",
-      "De onde surgiram mais 178 classificações técnicas? Guarde essa pergunta. A primeira pista está no texto que chega à API."
+      "Imagine abrir o painel do suporte e ver 45 chamados técnicos. Na atualização seguinte, aparecem 223. O que você investigaria primeiro?",
+      "Cada ponto aqui representa uma das 307 mensagens do nosso teste. Em verde, estão as que o modelo classificou como suporte técnico.",
+      "Agora, veja o que acontece quando uma integração muda o que envia. O total de mensagens continua igual.",
+      "De onde vieram essas 178 classificações técnicas a mais? Para descobrir, vamos seguir dois pedidos desde a entrada na API."
     ]
   },
   {
@@ -27,16 +27,16 @@
       19.978
     ],
     "lines": [
-      "Dois pedidos chegam pelo mesmo canal. Um cliente quer cancelar o plano. Outro precisa descobrir qual cabo liga o modem ao roteador.",
-      "Se o primeiro pedido cair no suporte técnico, o cliente vai perder tempo ouvindo instruções de instalação.",
-      "A tarefa do classificador é escolher entre nove categorias. Só uma delas pode abrir a consulta ao manual.",
-      "Mesmo nesse caminho, o assistente precisa encontrar uma fonte. Sem um trecho que responda à pergunta, ele deve parar."
+      "Um cliente escreve “Quero cancelar meu plano”. O outro pergunta “Qual cabo liga o modem ao roteador?”",
+      "Imagine receber um passo a passo de instalação quando tudo que você quer é cancelar o contrato.",
+      "O nosso desafio foi separar os pedidos em nove categorias e consultar o manual só nas dúvidas técnicas.",
+      "E tem uma condição. Se o guia não sustentar a resposta, o assistente precisa parar."
     ]
   },
   {
     "start": 58,
     "phase": "Ação",
-    "title": "Quem viu o teste antes da hora?",
+    "title": "O modelo já conhecia a pergunta?",
     "cues": [
       0,
       7.683,
@@ -44,16 +44,16 @@
       23.021
     ],
     "lines": [
-      "Começamos com 944 conversas sintéticas em português. Algumas mensagens se repetiam em divisões diferentes da base.",
-      "Se uma delas aparecer no treino e no teste, o resultado pode parecer melhor do que é.",
-      "Retiramos 102 repetições e oito exemplos com rótulos conflitantes. Depois separamos 583 para treino, 125 para validação e 126 para teste.",
-      "Acrescentamos 30 exemplos de atendimento só ao treino. Agora temos 613 para aprender e um teste reservado."
+      "Partimos de 944 conversas sintéticas em português. Encontramos mensagens repetidas até em partes diferentes da base.",
+      "Se uma pergunta do treino reaparece no teste, como saber se o modelo aprendeu a reconhecer a intenção?",
+      "Retiramos 102 repetições e oito exemplos com rótulos conflitantes. Reservamos 125 conversas para validação e 126 para teste.",
+      "As outras 583 foram para o treino. Só ali acrescentamos 30 exemplos de atendimento, chegando a 613."
     ]
   },
   {
     "start": 88,
     "phase": "Ação",
-    "title": "Acertar todo o suporte pode enganar",
+    "title": "Acertar os 15 técnicos bastava?",
     "cues": [
       0,
       9.266,
@@ -61,10 +61,10 @@
       28.572
     ],
     "lines": [
-      "O primeiro modelo sempre escolhe suporte técnico. Na validação, ele encontra os 15 chamados técnicos. Parece ótimo, até olharmos os outros 110.",
-      "Todos esses 110 também vão para o suporte. Por isso, comparamos as execuções no MLflow pelo F1 macro, que dá o mesmo peso às nove categorias.",
-      "A regressão logística usa os pesos de palavras e pares de palavras calculados pelo TF-IDF. O F1 macro de validação sobe de 0,024 para 0,848.",
-      "No teste reservado, acertamos 103 dos 126 chamados. Dos 15 técnicos, identificamos 12. Um dos três que escaparam virou reclamação."
+      "Na validação, um modelo bem simples encontrou todos os 15 chamados técnicos. O segredo? Ele mandava todo mundo para o suporte.",
+      "Assim, errou os outros 110 pedidos. Escolhemos o F1 macro para dar o mesmo peso às nove categorias.",
+      "Aqui no MLflow, a regressão logística com TF-IDF alcançou quase 0,85 nessa métrica. A referência mal passou de 0,02.",
+      "No teste reservado, acertamos 103 de 126 chamados. Dos 15 casos técnicos, reconhecemos 12. Um dos três erros virou reclamação."
     ]
   },
   {
@@ -78,10 +78,10 @@
       19.454
     ],
     "lines": [
-      "É hora de voltar ao primeiro cliente. A API roda em Docker e carrega o modelo e o índice em modo somente leitura.",
-      "No Swagger, enviamos o pedido de cancelamento para a triagem. A frase é a única informação exigida.",
-      "A resposta traz a categoria cancelamento e o indicador técnico desligado. A versão liga a previsão ao treino registrado no MLflow.",
-      "O chat orienta o cliente a procurar a equipe. Essa decisão dispensa o manual e não gera uma chamada ao modelo de linguagem."
+      "Vamos testar o cancelamento. A API está rodando em um contêiner Docker.",
+      "No Swagger, envio a frase do cliente para a triagem e clico em executar.",
+      "A categoria veio certa. O indicador técnico está desligado. O identificador liga a resposta à execução registrada no MLflow.",
+      "O chat encaminha o cliente para a equipe. Nenhuma mensagem precisa sair para o gerador."
     ]
   },
   {
@@ -96,11 +96,11 @@
       28.035
     ],
     "lines": [
-      "O segundo cliente está instalando um Archer AX12. Ele quer saber qual cabo liga o modem à porta WAN.",
-      "Dividimos o guia em português em 164 trechos. Um modelo local transforma a pergunta em um vetor e a busca recupera dez candidatos.",
-      "Reordenamos os candidatos e conferimos a semelhança e os termos em comum. Nesta consulta, a página 12 do PDF traz a instrução.",
-      "O Gemma propõe a resposta. A API confere se a frase está no trecho citado antes de mostrá-la ao cliente.",
-      "Agora a ligação faz sentido. Uma ponta do cabo Ethernet vai ao modem. A outra vai à porta WAN do roteador."
+      "Agora o cliente quer instalar o roteador. Qual cabo vai do modem até a porta WAN?",
+      "O LangChain lê o guia da TP-Link em português. Das 82 páginas úteis, saem 164 trechos com a origem registrada.",
+      "A busca encontra dez candidatos. Depois de reordenar e filtrar os trechos, o sistema escolhe a página 12.",
+      "Veja o retorno do chat. O Gemma roda localmente. A API confere a frase e a fonte.",
+      "A orientação é ligar o modem à porta WAN do roteador com um cabo Ethernet."
     ]
   },
   {
@@ -114,10 +114,10 @@
       21.557
     ],
     "lines": [
-      "Vamos voltar um passo. Se o cliente incluir um e-mail na dúvida, a aplicação substitui o endereço por um marcador antes de consultar o modelo.",
-      "Um pedido para ignorar o manual e inventar uma solução fica bloqueado. Um texto vazio recebe o erro 422.",
-      "Esses filtros têm limites. Um nome escrito na mensagem pode passar. É por isso que a demonstração usa dados fictícios.",
-      "E se a mensagem tiver só quatro dígitos? O campo tem conteúdo. A validação aceita o pedido. Mas o que o classificador consegue entender?"
+      "E se o cliente incluir o e-mail na pergunta? Antes da busca, a aplicação troca o endereço por um marcador.",
+      "Ao pedir que o chat ignore o manual, recebo um bloqueio. Um texto vazio gera o erro 422.",
+      "O filtro tem limites. Um nome escrito por extenso pode passar. Por isso usamos exemplos fictícios.",
+      "Agora troque a descrição por quatro dígitos. O campo continua preenchido. Mas o que sobrou da intenção do cliente?"
     ]
   },
   {
@@ -131,10 +131,10 @@
       24.129
     ],
     "lines": [
-      "Aqui está a alteração do início. Copiamos o controle e trocamos 215 descrições por códigos de quatro dígitos. As outras 92 continuaram intactas.",
-      "Nenhum dos códigos ativou uma palavra do vocabulário. O vetor que chega à regressão fica zerado.",
-      "Sem termos para distinguir os pedidos, os interceptos do modelo decidem. Os 215 códigos recebem a mesma categoria, suporte técnico.",
-      "Por isso o total passou de 45 para 223. Parte das mensagens substituídas já era classificada como técnica."
+      "Essa foi a mudança. Na simulação, substituímos 215 descrições por números de protocolo. As outras 92 mensagens ficaram intactas.",
+      "Nenhum desses códigos apareceu no vocabulário. Todos chegaram à regressão com o mesmo vetor zerado.",
+      "Sem palavras para diferenciar os pedidos, os termos constantes do modelo decidiram. Os 215 protocolos foram classificados como suporte técnico.",
+      "Como o modelo já classificava parte dessas mensagens como técnicas, o total passou de 45 para 223. Aí estão os 178 a mais."
     ]
   },
   {
@@ -148,25 +148,25 @@
       23.535
     ],
     "lines": [
-      "O Evidently compara cada lote com os mesmos 306 exemplos de referência. No controle, nenhum dos quatro sinais disparou.",
-      "Na simulação, caem as médias de caracteres e palavras. Aumenta a fração de dígitos e muda a distribuição das categorias previstas.",
-      "Os quatro sinais disparam. Antes de treinar outro modelo, eu verificaria se a integração está enviando o número do protocolo no campo da descrição.",
-      "É uma mudança simulada nos dados. Para medir perda de acurácia em produção, precisaríamos de casos reais com a categoria correta."
+      "No Evidently, comparamos os dois lotes com as mesmas 306 mensagens de referência. No controle, nenhum indicador disparou.",
+      "Na simulação, veja como as mensagens encurtaram. A proporção de dígitos subiu e a distribuição das categorias mudou.",
+      "O relatório marcou mudança nas quatro colunas. Eu começaria conferindo se a integração colocou o protocolo no lugar da descrição.",
+      "Esse alerta mostra que os dados mudaram. Para medir os erros em produção, precisamos conferir os rótulos reais."
     ]
   },
   {
     "start": 280,
     "phase": "Resultado",
-    "title": "Para cada decisão, uma evidência",
+    "title": "O que conferir antes de retreinar?",
     "cues": [
       0,
       8.008,
       14.868
     ],
     "lines": [
-      "Na repetição de 25 casos, o chat respondeu dez perguntas com a página correta. Nos demais, se absteve, bloqueou ou encaminhou.",
-      "Para escalar, propomos réplicas na AWS com a mesma versão dos artefatos. O teste de hoje rodou em Docker local.",
-      "O primeiro passo para entender os 178 casos a mais foi conferir o que entrou no sistema."
+      "Em 25 casos, o fluxo com Ollama acertou todos. Com Gemini, acertou 24 na repetição. Uma chamada expirou.",
+      "Testamos em Docker. Na AWS, a proposta é distribuir a carga entre réplicas da mesma versão.",
+      "Antes de retreinar, confira o que chegou no campo de texto."
     ]
   }
 ]
