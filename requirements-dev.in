@@ -6,3 +6,6 @@ pytest-socket
 ruff
 threadpoolctl
 reportlab>=4
+evidently>=0.7.23,<0.8
+# Evidently 0.7.23 importa infer_dtype_from_object, removida no pandas 3.
+pandas>=2.3,<3
