@@ -50,3 +50,14 @@ def test_config_requires_explicit_provider(monkeypatch):
     assert configured().name == "gemini"
     monkeypatch.setenv("LLM_MODEL", "bad?key")
     assert configured() is None
+
+
+def test_ollama_reaches_desktop_host(monkeypatch):
+    monkeypatch.setenv("OLLAMA_VIA_DOCKER", "1")
+
+    def handler(req):
+        assert str(req.url) == "http://host.docker.internal:11434/api/chat"
+        assert "x-goog-api-key" not in req.headers
+        return httpx.Response(200, json={"message": {"content": "{}"}})
+
+    assert Provider("ollama", "m", transport=httpx.MockTransport(handler))({}) == "{}"

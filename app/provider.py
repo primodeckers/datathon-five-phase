@@ -39,7 +39,8 @@ class Provider:
         data = json.dumps(payload, ensure_ascii=False)
         headers = {}
         if self.name == "ollama":
-            url = "http://127.0.0.1:11434/api/chat"
+            host = "host.docker.internal" if os.getenv("OLLAMA_VIA_DOCKER") == "1" else "127.0.0.1"
+            url = f"http://{host}:11434/api/chat"
             body = {
                 "model": self.model,
                 "stream": False,
