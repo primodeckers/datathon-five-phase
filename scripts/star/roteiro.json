@@ -5,9 +5,9 @@
     "title": "Como 45 chamados viraram 223?",
     "cues": [
       0,
-      8.888,
-      16.875,
-      22.695
+      10.803,
+      19.833,
+      26.359
     ],
     "lines": [
       "Imagine abrir o painel do suporte e ver 45 chamados técnicos. Na atualização seguinte, aparecem 223. O que você investigaria primeiro?",
@@ -17,14 +17,14 @@
     ]
   },
   {
-    "start": 31,
+    "start": 35,
     "phase": "Tarefa",
     "title": "Quem deve receber cada pedido?",
     "cues": [
       0,
-      8.161,
-      13.915,
-      19.978
+      6.761,
+      12.132,
+      18.486
     ],
     "lines": [
       "Um cliente escreve “Quero cancelar meu plano”. O outro pergunta “Qual cabo liga o modem ao roteador?”",
@@ -34,14 +34,14 @@
     ]
   },
   {
-    "start": 58,
+    "start": 59,
     "phase": "Ação",
     "title": "O modelo já conhecia a pergunta?",
     "cues": [
       0,
-      7.683,
-      12.237,
-      23.021
+      8.719,
+      14.734,
+      24.907
     ],
     "lines": [
       "Partimos de 944 conversas sintéticas em português. Encontramos mensagens repetidas até em partes diferentes da base.",
@@ -51,14 +51,14 @@
     ]
   },
   {
-    "start": 88,
+    "start": 92,
     "phase": "Ação",
     "title": "Acertar os 15 técnicos bastava?",
     "cues": [
       0,
-      9.266,
-      17.836,
-      28.572
+      8.629,
+      16.013,
+      27.582
     ],
     "lines": [
       "Na validação, um modelo bem simples encontrou todos os 15 chamados técnicos. O segredo? Ele mandava todo mundo para o suporte.",
@@ -68,14 +68,14 @@
     ]
   },
   {
-    "start": 126,
+    "start": 130,
     "phase": "Ação",
     "title": "O pedido de cancelamento para aqui",
     "cues": [
       0,
-      6.222,
-      12.06,
-      19.454
+      5.568,
+      10.349,
+      18.697
     ],
     "lines": [
       "Vamos testar o cancelamento. A API está rodando em um contêiner Docker.",
@@ -85,15 +85,15 @@
     ]
   },
   {
-    "start": 152,
+    "start": 154,
     "phase": "Ação",
     "title": "Que cabo entra na porta WAN?",
     "cues": [
       0,
-      6.099,
-      14.324,
-      22.002,
-      28.035
+      5.588,
+      14.752,
+      21.964,
+      28.236
     ],
     "lines": [
       "Agora o cliente quer instalar o roteador. Qual cabo vai do modem até a porta WAN?",
@@ -109,9 +109,9 @@
     "title": "O que pode chegar ao gerador?",
     "cues": [
       0,
-      7.448,
-      14.37,
-      21.557
+      6.699,
+      13.48,
+      19.961
     ],
     "lines": [
       "E se o cliente incluir o e-mail na pergunta? Antes da busca, a aplicação troca o endereço por um marcador.",
@@ -121,14 +121,14 @@
     ]
   },
   {
-    "start": 217,
+    "start": 214,
     "phase": "Resultado",
     "title": "Quando a descrição vira protocolo",
     "cues": [
       0,
-      9.966,
-      15.563,
-      24.129
+      10.167,
+      16.342,
+      26.024
     ],
     "lines": [
       "Essa foi a mudança. Na simulação, substituímos 215 descrições por números de protocolo. As outras 92 mensagens ficaram intactas.",
@@ -138,14 +138,14 @@
     ]
   },
   {
-    "start": 249,
+    "start": 250,
     "phase": "Resultado",
     "title": "O alerta mostra onde investigar",
     "cues": [
       0,
-      7.632,
-      15.5,
-      23.535
+      8.88,
+      16.455,
+      24.105
     ],
     "lines": [
       "No Evidently, comparamos os dois lotes com as mesmas 306 mensagens de referência. No controle, nenhum indicador disparou.",
@@ -155,13 +155,13 @@
     ]
   },
   {
-    "start": 280,
+    "start": 281,
     "phase": "Resultado",
     "title": "O que conferir antes de retreinar?",
     "cues": [
       0,
-      8.008,
-      14.868
+      8.948,
+      15.504
     ],
     "lines": [
       "Em 25 casos, o fluxo com Ollama acertou todos. Com Gemini, acertou 24 na repetição. Uma chamada expirou.",

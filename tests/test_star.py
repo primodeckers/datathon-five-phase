@@ -1,6 +1,10 @@
 import json
 from pathlib import Path
 
+import pytest
+
+from scripts.sincronizar_star import offsets
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -44,3 +48,20 @@ def test_preview_contains_only_local_drawings_and_optional_sound(tmp_path):
     sound = tmp_path / "teste.mp3"
     sound.write_bytes(b"ID3")
     assert "data:audio/mpeg;base64,SUQz" in build(sound)
+
+
+def test_cue_uses_spoken_text_and_keeps_original_caption():
+    scene = {"title": "Teste de áudio", "lines": ["API", "Teste"]}
+    data = {
+        "document": ["API", "Teste"],
+        "lines": ["a pê i", "Teste"],
+        "alignment": {
+            "characters": list("a pê i Teste"),
+            "character_start_times_seconds": [k / 10 for k in range(12)],
+        },
+    }
+    assert offsets(scene, data) == [0, 0.7]
+    assert scene["lines"][0] == "API"
+    data["alignment"]["characters"].pop()
+    with pytest.raises(ValueError, match="alinhamento"):
+        offsets(scene, data)
