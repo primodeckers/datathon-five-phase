@@ -37,6 +37,14 @@ def test_story_uses_reported_drift_counts():
     assert f"{report['substituicoes']} descrições" in script
 
 
+def test_directors_script_matches_the_forty_lines():
+    scenes = json.loads((ROOT / "scripts/star/roteiro.json").read_bytes())
+    guide = (ROOT / "docs/star.md").read_text(encoding="utf8")
+    rows = [line.split(" | ")[1] for line in guide.splitlines() if line.startswith("| 0")]
+    assert len(rows) == 40
+    assert rows == [line for scene in scenes for line in scene["lines"]]
+
+
 def test_preview_contains_only_local_drawings_and_optional_sound(tmp_path):
     from scripts.gerar_previa import build
 
