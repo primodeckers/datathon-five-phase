@@ -1,0 +1,114 @@
+{
+  "alfa": 0.05,
+  "codigos_sem_termos": 215,
+  "controle": {
+    "alerta": false,
+    "categorias": {
+      "cancelamento": 32,
+      "compra": 38,
+      "duvida_produto": 38,
+      "duvida_servico": 35,
+      "elogio": 33,
+      "outros": 29,
+      "reclamacao": 37,
+      "saudacao": 20,
+      "suporte_tecnico": 45
+    },
+    "colunas": {
+      "caracteres": {
+        "alerta": false,
+        "metodo": "ks",
+        "p": 0.20214944789616834
+      },
+      "categoria_prevista": {
+        "alerta": false,
+        "metodo": "chisquare",
+        "p": 0.9999991423627846
+      },
+      "fracao_digitos": {
+        "alerta": false,
+        "metodo": "ks",
+        "p": 0.999988854849201
+      },
+      "palavras": {
+        "alerta": false,
+        "metodo": "ks",
+        "p": 0.27207572208775116
+      }
+    },
+    "medias": {
+      "caracteres": 87.93159609,
+      "fracao_digitos": 0.0005183,
+      "palavras": 17.46254072
+    },
+    "sinais": 0,
+    "total": 307
+  },
+  "evidently": "0.7.23",
+  "limiar_global": 0.5,
+  "modelo_versao": "d4fff6d159bf46d2a75d777325627bb3",
+  "referencia": {
+    "categorias": {
+      "cancelamento": 32,
+      "compra": 37,
+      "duvida_produto": 38,
+      "duvida_servico": 35,
+      "elogio": 34,
+      "outros": 30,
+      "reclamacao": 36,
+      "saudacao": 20,
+      "suporte_tecnico": 44
+    },
+    "medias": {
+      "caracteres": 86.90849673,
+      "fracao_digitos": 0.00087726,
+      "palavras": 17.19934641
+    },
+    "total": 306
+  },
+  "semente": 42,
+  "simulacao": {
+    "alerta": true,
+    "categorias": {
+      "cancelamento": 15,
+      "compra": 14,
+      "duvida_produto": 13,
+      "duvida_servico": 12,
+      "elogio": 6,
+      "outros": 6,
+      "reclamacao": 12,
+      "saudacao": 6,
+      "suporte_tecnico": 223
+    },
+    "colunas": {
+      "caracteres": {
+        "alerta": true,
+        "metodo": "ks",
+        "p": 5.4242734872393715e-73
+      },
+      "categoria_prevista": {
+        "alerta": true,
+        "metodo": "chisquare",
+        "p": 7.668273357551977e-178
+      },
+      "fracao_digitos": {
+        "alerta": true,
+        "metodo": "ks",
+        "p": 5.4242734872393715e-73
+      },
+      "palavras": {
+        "alerta": true,
+        "metodo": "ks",
+        "p": 5.4242734872393715e-73
+      }
+    },
+    "medias": {
+      "caracteres": 28.61889251,
+      "fracao_digitos": 0.70051294,
+      "palavras": 5.87947883
+    },
+    "sinais": 4,
+    "total": 307
+  },
+  "substituicoes": 215
+}
