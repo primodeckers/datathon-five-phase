@@ -1,5 +1,6 @@
 """Gera as figuras do README e da especificação. Execute python -m scripts.gerar_diagramas."""
 
+import json
 from html import escape
 from pathlib import Path
 
@@ -248,8 +249,80 @@ def amostra():
     )
 
 
+def drift():
+    dados = json.loads((PASTA.parents[1] / "reports/drift.json").read_bytes())
+    ref = dados["referencia"]["total"]
+    controle = dados["controle"]
+    sim = dados["simulacao"]
+    n = controle["total"]
+    trocas = dados["substituicoes"]
+
+    def resultado(lote):
+        return (
+            "Drift detectado" if lote["alerta"] else "Sem alerta",
+            f"{lote['sinais']} de 4 sinais com drift",
+            f"{lote['categorias']['suporte_tecnico']} previsões de suporte",
+            "grafico",
+        )
+
+    grupos = [
+        [
+            ("Treino", f"{ref + n} chamados", "Divisão por categoria", "base"),
+            ("Lotes separados", f"Referência · {ref}", f"Controle · {n}", "filtro"),
+            ("Evidently AI", "Referência × controle", "Quatro distribuições", "busca"),
+            resultado(controle),
+        ],
+        [
+            ("Cópia do controle", f"{n} chamados", f"Semente {dados['semente']}", "arquivo"),
+            (
+                "Códigos curtos",
+                f"{trocas} textos substituídos",
+                f"{n - trocas} textos preservados",
+                "chamado",
+            ),
+            ("Evidently AI", "Referência × simulação", "Mesmos testes e limites", "busca"),
+            resultado(sim),
+        ],
+    ]
+    partes = [
+        legenda(1000, VERDE, "implementado"),
+        faixa(94, "01   /   CONTROLE"),
+        faixa(312, "02   /   SIMULAÇÃO"),
+    ]
+    for y, grupo in zip([144, 362], grupos, strict=True):
+        for i, dados_bloco in enumerate(grupo):
+            x = 40 + 294 * i
+            partes.append(bloco(x, y, *dados_bloco, largura=238))
+            if i:
+                partes.append(ligar(f"M{x - 55} {y + 59}h53", i * 0.45))
+    partes.extend(
+        [
+            ligar("M453 263V300H212V360", 1.2, 4.4),
+            texto(470, 305, "O controle original permanece intacto.", 14, OURO, 700),
+            texto(
+                40,
+                530,
+                "O alerta global exige drift em pelo menos dois dos quatro sinais. "
+                "A classificação roda localmente, sem consultar o chat.",
+                15,
+            ),
+        ]
+    )
+    return figura(
+        "Como o monitor detecta mudanças nos chamados",
+        "O mesmo modelo classifica os três lotes. A referência é comum aos dois cenários.",
+        556,
+        partes,
+    )
+
+
 def gerar():
-    return {"pipeline.svg": triagem(), "consulta.svg": consulta(), "amostra.svg": amostra()}
+    return {
+        "pipeline.svg": triagem(),
+        "consulta.svg": consulta(),
+        "amostra.svg": amostra(),
+        "drift.svg": drift(),
+    }
 
 
 if __name__ == "__main__":

@@ -81,7 +81,7 @@ def test_self_contained_vectors(image):
     assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
 
 
-@pytest.mark.parametrize("name", ["pipeline", "consulta"])
+@pytest.mark.parametrize("name", ["pipeline", "consulta", "drift"])
 def test_diagram_motion(name):
     root = ET.parse(PASTA / f"{name}.svg").getroot()
     css = root.findtext("{*}style")
