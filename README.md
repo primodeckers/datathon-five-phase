@@ -78,6 +78,8 @@ O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no M
 
 Com Gemma 3 via Ollama, o chat acertou **25/25** casos conhecidos e as **duas reformulações sobre Reset**. Na primeira rodada com **20 perguntas inéditas**, acertou **17**. Depois do ajuste na leitura da tabela de botões, acertou **18** na repetição. O [relatório](reports/validacao.md#auditoria) detalha os dois casos restantes. Quando a triagem encaminha o chamado, a API orienta o cliente a procurar a equipe, sem abrir tíquete.
 
+Com o **Gemini 3.1 Flash-Lite pela API externa**, a bateria final teve **22/25** acertos na primeira rodada e **24/25** na repetição. O chat passou a aceitar a instrução completa de troca de nome e senha do Wi-Fi na página 35. Na repetição, a pergunta sobre a luz laranja excedeu o tempo de espera. Veja os [resultados por bateria](reports/validacao.md#gemini) e o [CSV por caso](reports/gemini.csv).
+
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
 No teste reservado, a regressão logística com TF-IDF acertou **103 de 126** chamados (81,75%). O F1 macro foi **0,8074** e o recall de suporte técnico foi **80%** (12 de 15). A base é sintética. Consulte as [decisões de dados](docs/dados.md) antes de extrapolar os resultados.
@@ -96,7 +98,7 @@ No controle, **nenhum dos quatro sinais** mudou de forma significativa em relaç
 
 ## <img src="docs/visual/terminal.svg" width="23" alt=""> Execução no Windows
 
-Use Git, Python 3.12.10 e dois terminais na raiz do clone. As dependências, o guia oficial e os dados públicos requerem internet no primeiro uso. O download é verificado por SHA-256. Para repetir o chat local, instale o [Ollama](https://ollama.com/download) e reserve espaço para o modelo de 8,2 GB. O Ollama é o padrão. Para [avaliar o Gemini](docs/reproducao.md#ensaio-gemini) sem alterar o servidor, use a chave no `.env` local. Os testes publicados do Gemini usam transporte simulado.
+Use Git, Python 3.12.10 e dois terminais na raiz do clone. As dependências, o guia oficial e os dados públicos requerem internet no primeiro uso. O download é verificado por SHA-256. Para repetir o chat local, instale o [Ollama](https://ollama.com/download) e reserve espaço para o modelo de 8,2 GB. O Ollama é o padrão. Para [avaliar o Gemini](docs/reproducao.md#ensaio-gemini) sem alterar o servidor, use a chave no `.env` local. Os comandos de avaliação escolhem o provedor apenas para aquela execução.
 
 ### 01 · Instale as dependências e inicie o MLflow
 

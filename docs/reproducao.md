@@ -83,7 +83,7 @@ Cada comando é independente. Na avaliação com o classificador e o índice pub
 
 Confira na segunda linha o provedor, o modelo e a versão do prompt. Guarde as contagens, os IDs dos erros e as páginas citadas. Sem chave, o comando para antes da primeira chamada. Uma falha de serviço aparece na linha do caso e o processo termina com erro. Uma resposta incorreta aparece na avaliação por caso, mesmo quando o processo termina com sucesso. Para usar o Gemini no servidor, altere também as duas variáveis da tabela e reinicie a API. Mantenha o arquivo com a chave fora do Git e da imagem Docker.
 
-Para investigar um 504, registre o ID e confira se o erro se repete. O limite do cliente Gemini é de 45 segundos por operação HTTP. Se aparecer `sem_evidencia` com uma chamada, confira se a saída contém um único ID e frases literais completas. Com zero chamadas, verifique primeiro a recuperação dos trechos. Veja os exemplos de R02, R05 e R07 na [avaliação real](../reports/validacao.md#auditoria).
+Para investigar um 504, registre o ID e confira se o erro se repete. O limite do cliente Gemini é de 45 segundos por operação HTTP. Se aparecer `sem_evidencia` com uma chamada, confira se a saída contém um único ID e frases literais completas. Com zero chamadas, verifique primeiro a recuperação dos trechos. Veja os exemplos de R02, R05 e R07 na [avaliação real](../reports/validacao.md#gemini).
 
 ### Avaliação com o modelo escolhido
 
