@@ -51,3 +51,9 @@ def test_missing_key_never_falls_back(monkeypatch, tmp_path, capsys):
         main(["final", "--provider", "gemini", "--model", "modelo"])
     run.assert_not_called()
     assert "GEMINI_API_KEY" in capsys.readouterr().err
+
+
+@pytest.mark.live
+def test_reset_paraphrases_have_a_single_valid_source():
+    results = evaluate("reset")
+    assert results["hit@3"] == results["respondido"] == results["chamadas"] == 2

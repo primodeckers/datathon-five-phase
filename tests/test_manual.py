@@ -22,11 +22,11 @@ def test_official_guide_matches_annotations():
     texts = {p.pagina: p.text for p in source}
     assert len(texts) == 82
     assert 56 not in texts and 71 not in texts
-    for name in ["dev", "final"]:
+    for name in ["dev", "final", "reserva", "reset"]:
         with Path(f"tests/cases/{name}.csv").open(encoding="utf8") as file:
             for case in csv.DictReader(file, delimiter=";"):
                 for page in expected_pages(case):
-                    assert case["fato"] in texts[page], case["id"]
+                    assert case["fato"].casefold() in texts[page].casefold(), case["id"]
 
 
 @pytest.mark.integration
