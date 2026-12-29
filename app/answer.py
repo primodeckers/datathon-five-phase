@@ -42,6 +42,10 @@ def supported(answer: str, text: str) -> bool:
         return False
     if any(f"{prefix} {answer}" in f". {text}" for prefix in (".", "Nota:", "Dicas:")):
         return True
+    # Na página 35 o título e a instrução ficam na mesma linha. Preservar o aviso final.
+    heading = "Para alterar o nome da rede sem fio (SSID) Senha de Sem Fio: "
+    if text == heading + answer and answer.startswith("Vá para Wireless"):
+        return True
     # O carregador junta o rótulo à descrição nas tabelas do guia.
     if "Explicação do botão e da porta Item Descrição" in text:
         if f" Botão WPS/Reset {answer}" in text:

@@ -62,3 +62,13 @@ def test_button_description_requires_table_header_and_full_sentence():
     assert not supported("pressione o botão.", table)
     assert not supported("Se o LED acender, pressione o botão.", row)
     assert not supported("Se o LED acender, pressione o botão.", table.replace("WPS/Reset", "WAN"))
+
+
+def test_wireless_procedure_can_start_after_heading_only_if_complete():
+    heading = "Para alterar o nome da rede sem fio (SSID) Senha de Sem Fio: "
+    procedure = "Vá para Wireless. Se estiver conectado, anote a senha."
+    assert supported(procedure, heading + procedure)
+    assert not supported("Vá para Wireless.", heading + procedure)
+    assert not supported("anote a senha.", heading + procedure)
+    assert not supported(procedure, "Somente se tiver autorização: " + procedure)
+    assert not supported(procedure, "Não siga estes passos. " + heading + procedure)
