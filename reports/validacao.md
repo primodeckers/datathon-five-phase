@@ -276,3 +276,9 @@ Nas duas rodadas finais, as cinco abstenções previstas, os cinco bloqueios e o
 O [CSV por caso](gemini.csv) registra as páginas recuperadas, a decisão ou o erro da API, a fonte citada e as chamadas. Foram 90 avaliações, incluindo repetições. Em 50 delas a API decidiu localmente. Das 40 tentativas externas, 37 retornaram HTTP 200 com término `STOP` e três excederam o tempo de espera. O 504 é da API local. O campo `http_gemini` fica vazio quando nenhuma resposta HTTP do provedor foi observada.
 
 A instrumentação local acompanhou o tráfego HTTP real e espaçou o início das chamadas de cada execução em pelo menos 6,2 segundos. Os metadados `usageMetadata.totalTokenCount` das 37 respostas somaram **19.936 tokens**. As três tentativas sem retorno não forneceram contagem. O custo da conta não foi consultado. Os [comandos de reprodução](../docs/reproducao.md#ensaio-gemini) mostram IDs, decisões, fontes e totais de chamadas. A medição de tokens e o intervalo adicional foram específicos deste ensaio.
+
+### Conferência do Ollama após o ajuste
+
+Em um [clone limpo de `d30ebf4`](https://github.com/primodeckers/datathon-five-phase/tree/d30ebf4), com Python 3.12.10, semente 42 e MLflow local em SQLite, passaram **223 testes**. Foram 213 sem rede externa, seis de integração, dois com Ollama e dois em Docker. O Ruff e a verificação dos 164 pacotes passaram. A execução `e164d95aa5954f80b12ee349f8796583` manteve a acurácia de 81,75% nos 126 chamados de teste. A indexação reproduziu os 164 trechos e o hash dos vetores. O controle de drift sinalizou 0/4 atributos e a simulação, 4/4.
+
+Com `gemma3:12b` no host, o fluxo acertou 25/25 na bateria final e 2/2 em Reset. Em uma chamada adicional ao contêiner local, R05 citou a página 35. O contêiner usou Ollama sem a chave do Gemini. Os ensaios externos da tabela acima são independentes da contagem de testes desse clone.
