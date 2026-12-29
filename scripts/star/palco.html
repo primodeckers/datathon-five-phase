@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>O mistério dos 178 chamados · Copiloto de suporte</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #070e1c;
+        color: #eef4ff;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100dvh;
+        font:
+          15px "Segoe UI",
+          sans-serif;
+      }
+      main {
+        width: min(100%, calc((100dvh - 94px) * 16 / 9), 1600px);
+        min-width: min(100%, 560px);
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        cursor: pointer;
+        border-radius: 14px 14px 0 0;
+      }
+      footer {
+        background: #12213c;
+        border-radius: 0 0 14px 14px;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      select,
+      button {
+        font: inherit;
+        border-radius: 8px;
+        background: #1c3153;
+        color: inherit;
+        padding: 8px 12px;
+        border: 1px solid #375072;
+        cursor: pointer;
+      }
+      button:hover,
+      button:focus-visible,
+      select:hover {
+        background: #284471;
+      }
+      #play {
+        background: #f7c556;
+        color: #0a152d;
+        font-weight: 700;
+        min-width: 102px;
+      }
+      #time {
+        font:
+          14px Consolas,
+          monospace;
+        margin-right: auto;
+        padding: 0 8px;
+      }
+      input {
+        width: 100%;
+        display: block;
+        margin: 0;
+        accent-color: #ffc653;
+        cursor: pointer;
+      }
+      select {
+        max-width: 310px;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 790px) {
+        nav {
+          font-size: 12px;
+          gap: 4px;
+          padding: 6px;
+        }
+        select {
+          max-width: 180px;
+        }
+        button {
+          padding: 7px;
+        }
+        #time {
+          font-size: 12px;
+        }
+      }
+      main:fullscreen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #050b14;
+      }
+      main:fullscreen canvas {
+        width: min(100vw, 177.77vh);
+        border-radius: 0;
+      }
+      main:fullscreen footer {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      main:fullscreen footer:hover,
+      main:fullscreen footer:focus-within {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas
+        width="1920"
+        height="1080"
+        aria-label="Aula animada sobre a triagem de chamados"
+      ></canvas>
+      <footer>
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="300"
+          step=".01"
+          value="0"
+          aria-label="Posição da aula"
+        />
+        <nav>
+          <button id="prev" aria-label="Cena anterior">◀</button
+          ><button id="play">Reproduzir</button
+          ><button id="next" aria-label="Próxima cena">▶</button> <output id="time"></output
+          ><select id="jump" aria-label="Ir para cena"></select>
+          <button id="mute">Som</button><button id="full">Tela cheia</button>
+        </nav>
+      </footer>
+    </main>
+    <script>
+      const story = __ROTEIRO__;
+      const source = __AUDIO__;
+      const $ = (selector) => document.querySelector(selector);
+      const ctx = $("canvas").getContext("2d");
+      ctx.scale(1.5, 1.5);
+      const white = "#f2f6ff",
+        dim = "#a9bfde",
+        gold = "#ffcd5d",
+        green = "#60e5bd",
+        blue = "#78b3ff",
+        purple = "#c4a4ff",
+        red = "#ff8b81",
+        ink = "#0b1933",
+        panel = "#172f55";
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+      const ease = (v) => clamp(v) ** 2 * (3 - 2 * clamp(v));
+      const mix = (a, b, t) => a + (b - a) * t;
+      function label(s, x, y, size = 24, color = white, weight = 600, align = "left", max = 1140) {
+        ctx.font = weight + " " + size + 'px "Segoe UI",Arial,sans-serif';
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.fillText(s, x, y, max);
+      }
+      function box(x, y, w, h, bg = panel, line = null, r = 14) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        if (line) {
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = line;
+          ctx.stroke();
+        }
+      }
+      function dot(x, y, r, col, glow = 0) {
+        ctx.save();
+        ctx.shadowColor = col;
+        ctx.shadowBlur = glow;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.restore();
+      }
+      function path(d, col, w = 3, dash = 0) {
+        ctx.save();
+        ctx.lineWidth = w;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = col;
+        if (dash) {
+          ctx.setLineDash([9, 10]);
+          ctx.lineDashOffset = -dash;
+        }
+        ctx.stroke(new Path2D(d));
+        ctx.restore();
+      }
+      function group(alpha, fn, x = 0, y = 0, scale = 1) {
+        if (alpha <= 0) return;
+        ctx.save();
+        ctx.globalAlpha *= clamp(alpha);
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        fn();
+        ctx.restore();
+      }
+      function flow(x, y, X, Y, t, col = gold) {
+        const d = (X - x) * 0.53;
+        path(
+          "M" +
+            x +
+            " " +
+            y +
+            " C" +
+            (x + d) +
+            " " +
+            y +
+            " " +
+            (X - d) +
+            " " +
+            Y +
+            " " +
+            X +
+            " " +
+            Y,
+          col,
+          2.6,
+          t * 48 + 1,
+        );
+        for (let k = 0; k < 2; k++) {
+          let a = (t * 0.34 + k * 0.5) % 1,
+            b = 1 - a;
+          dot(
+            x * b ** 3 + 3 * (x + d) * b * b * a + 3 * (X - d) * b * a * a + X * a ** 3,
+            mix(y, Y, ease(a)),
+            5,
+            col,
+            14,
+          );
+        }
+        path("M" + (X - 9) + " " + (Y - 7) + " l9 7 -9 7", col);
+      }
+      function tile(x, y, w, h, text, sub, col, t) {
+        box(x, y, w, h, ink, col);
+        dot(x + 19, y + 20, 4 + Math.sin(t * 3), col, 10);
+        label(text, x + w / 2, y + h / 2, 28, white, 700, "center", w - 42);
+        label(sub, x + w / 2, y + h / 2 + 30, 19, col, 600, "center", w - 26);
+      }
+      function counter(n, x, y, col, cap) {
+        label(n, x, y, 83, col, 750);
+        label(cap, x, y + 39, 21, dim, 500);
+      }
+      function caption(text) {
+        ctx.font = '500 27px "Segoe UI",Arial,sans-serif';
+        let line = "",
+          lines = [];
+        for (let word of text.split(" ")) {
+          if (ctx.measureText(line + word).width > 1120) {
+            lines.push(line.trim());
+            line = "";
+          }
+          line += word + " ";
+        }
+        lines.push(line.trim());
+        lines.forEach((s, i) =>
+          label(s, 640, 655 + (i - (lines.length - 1) / 2) * 35, 27, white, 500, "center"),
+        );
+      }
+      const bg = ctx.createRadialGradient(700, 330, 25, 650, 370, 800);
+      bg.addColorStop(0, "#173460");
+      bg.addColorStop(1, "#081428");
+      const phases = ["Situação", "Tarefa", "Ação", "Resultado"];
+      // A câmera se aproxima do capítulo que está começando.
+      function map(i, t) {
+        const names = [
+          "Alerta",
+          "Triagem",
+          "Dados",
+          "MLflow",
+          "API",
+          "Manual",
+          "Filtros",
+          "Códigos",
+          "Drift",
+          "Balanço",
+        ];
+        const pos = (k) => [164 + 238 * (k < 5 ? k : 9 - k), k < 5 ? 272 : 460];
+        const [x, y] = pos(i),
+          p = ease((t - 1.35) / 1.32),
+          scale = 1 + 3 * p;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 150, 1280, 426);
+        ctx.clip();
+        group(
+          1 - ease((t - 1.9) / 0.75),
+          () => {
+            for (let k = 0; k < names.length; k++) {
+              const [a, b] = pos(k),
+                col = k === i ? gold : k < i ? green : "#507097";
+              if (k === 4) path("M1116 322v84", col, 2, t * 32 + 1);
+              else if (k !== 9) {
+                const d = k < 4 ? 1 : -1;
+                path("M" + (a + 94 * d) + " " + b + "h" + 50 * d, col, 2, 1 + t * 46);
+                dot(a + (95 + ((t * 45) % 47)) * d, b, 3, col, 8);
+              }
+              box(a - 94, b - 50, 188, 100, k === i ? "#553f26" : ink, col, 16);
+              label(String(k + 1).padStart(2, "0"), a, b - 9, 17, col, 700, "center");
+              label(names[k], a, b + 23, 23, k === i ? gold : white, 700, "center");
+            }
+          },
+          mix(0, 640 - x * scale, p),
+          mix(0, 362 - y * scale, p),
+          scale,
+        );
+        ctx.restore();
+      }
+      function frame(sec) {
+        const i = story.findLastIndex((s) => sec >= s.start),
+          s = story[i],
+          t = sec - s.start;
+        const j = s.cues.findLastIndex((v) => v <= t);
+        const u = j + clamp((t - s.cues[j]) / ((s.cues[j + 1] ?? s.end - s.start) - s.cues[j]));
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1280, 720);
+        for (let x = 10; x < 1280; x += 24)
+          for (let y = 168; y < 579; y += 24) {
+            ctx.fillStyle = "#90c9ff15";
+            ctx.fillRect(x, y, 2, 2);
+          }
+        label("COPILOTO   /   SUPORTE", 56, 54, 17, green, 700);
+        phases.forEach((p, k) => {
+          let a = phases.indexOf(s.phase),
+            x = 360 + k * 159;
+          dot(x, 48, 5, k === a ? gold : k < a ? green : "#42648f", k === a ? 14 : 0);
+          label(p, x + 15, 54, 18, k === a ? gold : dim, k === a ? 700 : 500);
+        });
+        label(String(i + 1).padStart(2, "0") + "   /   10", 1222, 54, 18, dim, 600, "right");
+        label(s.title, 54, 126, 46, white, 720);
+        const enter = i === 0 ? 1 : ease((t - 1.92) / 0.72),
+          exit = i === story.length - 1 ? 1 : ease((s.end - sec) / 0.35);
+        if (i > 0 && t < 2.7) map(i, t);
+        group(enter * exit, () => scenes[i](u, t), 35 * (1 - enter) - 30 * (1 - exit));
+        box(0, 584, 1280, 136, "#09162df5", null, 0);
+        for (let a = 0; a < s.lines.length; a++) {
+          const w = 1168 / s.lines.length;
+          box(56 + w * a, 583, w - 7, 4, "#284369");
+          if (u > a) box(56 + w * a, 583, (w - 7) * clamp(u - a), 4, a === j ? gold : green);
+        }
+        caption(s.lines[j]);
+        return i;
+      }
+
+      /*CENAS*/
+      const audio = source ? new Audio(source) : null;
+      let sec = 0,
+        playing = false,
+        current = 0,
+        mark = 0;
+      const clock = (v) =>
+        [Math.floor(v / 60), Math.floor(v % 60)].map((n) => String(n).padStart(2, "0")).join(":");
+      story.forEach((s, k) => $("#jump").add(new Option(k + 1 + " · " + s.title, k)));
+      function render() {
+        current = frame(sec);
+        $("#time").value = clock(sec) + " / 05:00";
+        $("#seek").value = sec;
+        $("#jump").value = current;
+        $("#play").textContent = playing ? "Pausar" : sec >= 300 ? "Rever" : "Reproduzir";
+      }
+      function seek(v) {
+        sec = Math.max(0, Math.min(300, v));
+        mark = performance.now() - sec * 1000;
+        if (audio) audio.currentTime = sec;
+        render();
+      }
+      function tick(now) {
+        if (!playing) return;
+        sec = Math.min(300, Math.max(0, audio ? audio.currentTime : (now - mark) / 1000));
+        if (sec >= 300 || audio?.ended) {
+          sec = 300;
+          playing = false;
+          audio?.pause();
+        }
+        render();
+        if (playing) raf = requestAnimationFrame(tick);
+      }
+      let raf;
+      async function toggle() {
+        cancelAnimationFrame(raf);
+        if (playing) {
+          playing = false;
+          audio?.pause();
+          render();
+          return;
+        }
+        if (sec >= 300) seek(0);
+        if (audio) {
+          await audio.play();
+          if (audio.paused) return;
+        }
+        mark = performance.now() - sec * 1000;
+        playing = true;
+        tick(performance.now());
+      }
+      $("#seek").oninput = (e) => seek(+e.target.value);
+      $("#jump").onchange = (e) => seek(story[+e.target.value].start);
+      $("#play").onclick = $("canvas").onclick = toggle;
+      $("#prev").onclick = () => seek(story[Math.max(0, current - 1)].start);
+      $("#next").onclick = () => seek(story[Math.min(story.length - 1, current + 1)].start);
+      $("#mute").hidden = !audio;
+      if (audio) {
+        $("#mute").textContent = "Silenciar";
+        $("#mute").onclick = () => {
+          audio.muted = !audio.muted;
+          $("#mute").textContent = audio.muted ? "Ativar voz" : "Silenciar";
+        };
+      }
+      $("#full").onclick = () =>
+        document.fullscreenElement ? document.exitFullscreen() : $("main").requestFullscreen();
+      document.onkeydown = (e) => {
+        if (e.target.matches("select,input") || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "ArrowLeft") $("#prev").click();
+        else if (e.key === "ArrowRight") $("#next").click();
+        else if (e.code === "Space" && !e.target.matches("button")) {
+          e.preventDefault();
+          toggle();
+        }
+      };
+      render();
+    </script>
+  </body>
+</html>

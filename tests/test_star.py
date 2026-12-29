@@ -31,3 +31,16 @@ def test_story_uses_reported_drift_counts():
     assert f"de {control} para {changed}" in script
     assert f"{changed - control} classificações" in script
     assert f"{report['substituicoes']} descrições" in script
+
+
+def test_preview_contains_only_local_drawings_and_optional_sound(tmp_path):
+    from scripts.gerar_previa import build
+
+    html = build()
+    assert "<canvas" in html and "function frame(" in html
+    assert "__ROTEIRO__" not in html and "__AUDIO__" not in html
+    assert not any(tag in html for tag in ("<img", "<video", "https://", "data:image"))
+    assert "data:audio" not in html
+    sound = tmp_path / "teste.mp3"
+    sound.write_bytes(b"ID3")
+    assert "data:audio/mpeg;base64,SUQz" in build(sound)
