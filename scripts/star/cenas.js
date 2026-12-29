@@ -1,6 +1,7 @@
 // O mesmo lote abre a história e reaparece quando a descrição vira um código.
 function mystery(u, t) {
-  let amount = 45 + Math.round(178 * ease((u - 1.65) * 2.25));
+  const intro = ease((t - 4.4) / 2.4) * (1 - ease((t - 9.5) / 1.35));
+  let amount = 45 + Math.round(178 * Math.max(intro, ease((u - 2) * 2.25)));
   for (let n = 0; n < 307; n++) {
     const a = (n * 89) % 307,
       col = a % 23,

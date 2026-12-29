@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.sincronizar_star import offsets
+from scripts.sincronizar_star import offsets, word_times
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,6 +61,7 @@ def test_cue_uses_spoken_text_and_keeps_original_caption():
         },
     }
     assert offsets(scene, data) == [0, 0.7]
+    assert word_times(data, 0.1, 1) == [[0.1], [0.8]]
     assert scene["lines"][0] == "API"
     data["alignment"]["characters"].pop()
     with pytest.raises(ValueError, match="alinhamento"):
