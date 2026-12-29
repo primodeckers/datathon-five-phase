@@ -1,10 +1,9 @@
 import hashlib
 import re
 from dataclasses import dataclass
-from io import BytesIO
 from pathlib import Path
 
-from pypdf import PdfReader
+from langchain_community.document_loaders import PyPDFLoader
 from pypdf.errors import PdfReadError
 
 from app.source import verify_pdf
@@ -53,11 +52,13 @@ def pages(path: Path, *, official: bool = True) -> list[Page]:
     version = hashlib.sha256(raw).hexdigest()
     result = []
     try:
-        reader = PdfReader(BytesIO(raw), strict=True)
-        for n, page in enumerate(reader.pages, 1):
+        loader = PyPDFLoader(str(path), mode="page", extract_images=False)
+        for document in loader.lazy_load():
+            # Metadados do LangChain começam em zero. A fonte usa a página física.
+            n = document.metadata["page"] + 1
             if official and not 7 <= n <= 104:
                 continue
-            text = page.extract_text()
+            text = document.page_content
             if official:
                 text = support_text(n, text)
                 if not text:
@@ -69,6 +70,8 @@ def pages(path: Path, *, official: bool = True) -> list[Page]:
             result.append(Page(version, n, text))
     except PdfReadError:
         raise ValueError("PDF inválido") from None
+    if path.read_bytes() != raw:
+        raise ValueError("PDF alterado durante a leitura")
     if not result:
         raise ValueError("Manual vazio")
     return result
