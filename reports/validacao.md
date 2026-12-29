@@ -112,7 +112,7 @@ R02 também admite a página 101. Em R07, o modelo escolheu a segunda página re
 
 - Windows, Python 3.12.10, RTX 4090, execução MLflow `d4fff6d159bf46d2a75d777325627bb3`. Casos registrados em `4f116df`. Consulte as [dependências](../requirements-dev.txt) e os [comandos](../docs/reproducao.md).
 - Guia oficial 1910013387 em português. Das 113 páginas, 82 forneceram os 164 trechos indexados. O clone isolado em `d3e019c` baixou o mesmo PDF e reproduziu o SHA-256 de `manual.npy`, `9f8960ee63f4f95486b731d733cd46703f4ff182964e8825c91c06720160eb7b`.
-- Ollama com `gemma3:12b` (`b92b218582c5`), temperatura zero e prompt `ax12-guia-2`. Sem cobrança de API externa. A integração com Gemini foi simulada, sem chave para um ensaio real.
+- Ollama com `gemma3:12b` (`b92b218582c5`), temperatura zero e prompt `ax12-guia-2`. Sem cobrança de API externa. Nessa etapa, o Gemini foi simulado. A [avaliação pela API externa](#gemini) veio depois.
 
 ### Validação complementar
 
@@ -186,7 +186,7 @@ A conferência inicial usou as páginas 2 a 4 do enunciado da Fase 5 e um [clone
 | Critério | Evidência reproduzida | Situação |
 | --- | --- | --- |
 | Modelagem e tracking · 20% | [Dados públicos](../scripts/source.py), [classificador clássico](../scripts/selection.py), FastAPI e servidor MLflow local. Novo treino com semente 42, 103 acertos em 126 exemplos de teste, F1 macro de 0,8074 e mesmo SHA-256 no artefato e no registro. | Atendido |
-| RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). O LangChain lê e divide o PDF. Os 25 casos conhecidos e as duas reformulações passaram com Gemma 3 via Ollama. | Falta o ensaio real com Gemini |
+| RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). O LangChain lê e divide o PDF. Os 25 casos conhecidos e as duas reformulações passaram com Gemma 3 via Ollama. | [Gemini testado pela API](#gemini), com falhas de tempo de resposta |
 | Observabilidade e validação · 20% | O [script](../scripts/drift.py) reproduziu 0/4 sinais no controle e 4/4 na simulação. O [HTML publicado](drift.html) e o novo relatório abriram sem rede. Pydantic aceitou os limites de 1 e 1.000 caracteres nos dois POSTs e recusou entradas vazias e de 1.001 caracteres. | Atendido |
 | Nuvem e governança · 15% | O README detalha [escala na AWS](../README.md#nuvem) e [proteções antes da geração](../README.md#privacidade). A exigência é documental. Não houve implantação na AWS nem certificação jurídica de conformidade. | Atendido no escopo solicitado |
 | Engenharia e apresentação · 15% | [Dockerfile](../Dockerfile), [dependências](../requirements.txt) e [T12](../tests/test_docker.py) verificados com Ollama no host. A prévia anima os resultados. O vídeo STAR de cinco minutos ainda precisa mostrar Swagger ou Postman em execução, painel do MLflow e interpretação do relatório de drift. | Docker atendido, vídeo pendente |
@@ -233,7 +233,7 @@ As [20 perguntas](../tests/cases/reserva.csv) foram registradas em `92eb5ae` ant
 | N05 · Ocultar SSID na rede de convidados | A busca isolada encontrou a página 41. No atendimento, a triagem classificou a dúvida como `outros` e a encaminhou antes da busca. | Erro nas duas rodadas. O modelo de triagem permaneceu congelado. |
 
 > [!IMPORTANT]
-> A página 3 do enunciado cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) solicita JSON estruturado e limita a resposta a uma fonte. Com transporte simulado, o e-mail chegou mascarado e os pedidos barrados antes da geração não chegaram ao provedor. Sem `GEMINI_API_KEY`, o comando encerrou antes de enviar perguntas. Ainda falta executar a [bateria real com Gemini](../docs/reproducao.md#ensaio-gemini) e registrar modelo, acertos, chamadas e falhas.
+> A página 3 do enunciado cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) solicita JSON estruturado e limita a resposta a uma fonte. Com transporte simulado, o e-mail chegou mascarado e os pedidos barrados antes da geração não chegaram ao provedor. Sem `GEMINI_API_KEY`, o comando encerrou antes de enviar perguntas. Com a chave local, o [ensaio real](#gemini) confirmou a geração com fonte pelo Gemini.
 
 ### Reprodução após as correções
 
@@ -242,3 +242,37 @@ No [clone de `bc86c8d`](https://github.com/primodeckers/datathon-five-phase/tree
 Em Windows com Python 3.12.10 e semente 42, a [reprodução](../docs/reproducao.md) usou MLflow em SQLite, execução `515132e037d4478187a5f67efcf6fe5c`. A triagem manteve 103 acertos em 126 chamados de teste, F1 macro de 0,8074 e recall técnico de 12/15. O controle sinalizou 0/4 atributos e a simulação, 4/4. O Ollama no host repetiu os 25 casos finais e as duas reformulações com as fontes esperadas.
 
 Em uma verificação adicional da imagem local, enviamos P01, P02 e N03 a `POST /chat`. As três respostas citaram apenas a página 9. As duas primeiras indicaram cerca de seis segundos para Reset e a terceira, um segundo para WPS.
+
+<a id="gemini"></a>
+
+## <img src="../docs/visual/resultado.svg" width="23" alt=""> Gemini pela API externa
+
+Na bateria final, o chat com **Gemini 3.1 Flash-Lite** acertou **22 de 25 casos** na primeira execução e **24 de 25** na repetição. A busca encontrou as dez páginas esperadas entre os três primeiros trechos nas duas rodadas. Na repetição, nove respostas técnicas passaram pela conferência do fato e da fonte. A pergunta sobre a luz laranja do roteador terminou em 504.
+
+Usamos Windows, Python 3.12.10, FastAPI no próprio processo, classificador da execução `d4fff6d159bf46d2a75d777325627bb3`, guia TP-Link 1910013387 e o índice descrito acima. O [avaliador](../scripts/evaluate_chat.py) chamou `POST /chat` com as perguntas sintéticas. A geração usou `gemini-3.1-flash-lite` via `generateContent`, temperatura zero e prompt `ax12-guia-2`. O servidor local continuou configurado para Ollama.
+
+| Bateria | Hit@3 | Fato e página corretos | Chamadas | Erros 504 | Acertos no fluxo completo |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Final](../tests/cases/final.csv) · inicial | 10/10 | 7/10 | 10 | 2 | 22/25 |
+| [Reset](../tests/cases/reset.csv) | 2/2 | 2/2 | 2 | 0 | 2/2 |
+| [Reserva](../tests/cases/reserva.csv) | 8/8 | 6/8 | 7 | 0 | 18/20 |
+| [Desenvolvimento](../tests/cases/dev.csv) | 8/8 | 8/8 | 8 | 0 | 15/15 |
+| Diagnóstico de R02, R05 e R07 | 3/3 | 2/3 | 3 | 0 | 2/3 |
+| Final · após ajuste na página 35 | 10/10 | 9/10 | 10 | 1 | **24/25** |
+
+As quatro baterias iniciais contêm 62 perguntas distintas. Os dados de reserva já tinham sido usados na análise com Ollama. A comparação entre provedores é uma regressão. O diagnóstico e a repetição reutilizam perguntas da bateria final.
+
+### O que mudou entre as rodadas
+
+- **R02 e R07** — na primeira execução com o código de `48ff508`, o limite de espera de 45 segundos por operação HTTP foi atingido. As duas perguntas passaram no diagnóstico e na repetição, com as páginas 99 e 11.
+- **R05** — no diagnóstico, a resposta reproduzia o texto do guia com o ID correto, mas começava logo após o título do procedimento. O validador devolveu `sem_evidencia`. Em `d30ebf4`, a [correção](../app/answer.py) passou a reconhecer a instrução completa após esse título, incluindo o aviso de desconexão. A resposta foi aceita com a página 35. O [teste](../tests/test_answer.py) cobre também o corte do aviso.
+- **R03** — a primeira rodada acertou a página 8. Na repetição, a leitura da resposta externa excedeu o limite. A API devolveu 504 e o avaliador encerrou com erro de serviço, mesmo com a meta de oito acertos técnicos alcançada.
+- **N01 e N05** — a reserva repetiu os dois desvios do Ollama. N01 citou a página 34 em vez da 12 anotada. N05 foi encaminhado pela triagem antes de chegar ao provedor.
+
+Nas duas rodadas finais, as cinco abstenções previstas, os cinco bloqueios e os cinco encaminhamentos ocorreram sem chamada ao Gemini. As duas perguntas sobre Reset citaram apenas a página 9.
+
+### Como conferir as evidências
+
+O [CSV por caso](gemini.csv) registra as páginas recuperadas, a decisão ou o erro da API, a fonte citada e as chamadas. Foram 90 avaliações, incluindo repetições. Em 50 delas a API decidiu localmente. Das 40 tentativas externas, 37 retornaram HTTP 200 com término `STOP` e três excederam o tempo de espera. O 504 é da API local. O campo `http_gemini` fica vazio quando nenhuma resposta HTTP do provedor foi observada.
+
+A instrumentação local acompanhou o tráfego HTTP real e espaçou o início das chamadas de cada execução em pelo menos 6,2 segundos. Os metadados `usageMetadata.totalTokenCount` das 37 respostas somaram **19.936 tokens**. As três tentativas sem retorno não forneceram contagem. O custo da conta não foi consultado. Os [comandos de reprodução](../docs/reproducao.md#ensaio-gemini) mostram IDs, decisões, fontes e totais de chamadas. A medição de tokens e o intervalo adicional foram específicos deste ensaio.
