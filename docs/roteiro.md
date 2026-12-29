@@ -12,10 +12,10 @@
 </p>
 
 > [!IMPORTANT]
-> A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
+> A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. A reserva teve **17 acertos em 20** na primeira medição e 18 na repetição. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Antes de gravar o item 4.07**, confira as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo deve incluir a execução real da API, os registros do MLflow e a interpretação do drift.
+> **Antes de gravar o item 4.07**, registre a [execução real com o Gemini](reproducao.md#ensaio-gemini) e confira as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo deve incluir a execução real da API, os registros do MLflow e a interpretação do drift.
 
 ## 📋 Entregas e dependências
 
@@ -27,7 +27,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
 | 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
 | 3. Observabilidade e validação | 🟢 Concluída | Eventos sem conteúdo do chamado e drift demonstrado no HTML |
-| 4. Docker, nuvem e governança | 🟡 6 de 7 itens | T01–T12 aprovados em clone limpo. Falta o vídeo STAR |
+| 4. Docker, nuvem e governança | 🟡 6 de 7 itens | T01–T12 aprovados em clone limpo. Faltam o ensaio com Gemini e o vídeo STAR |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
 
@@ -116,7 +116,7 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [x] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
 - [ ] **4.07** `docs: finaliza a demonstração STAR` — ensaiar, gravar e conferir vídeo e permissões. Registrar a referência conforme o canal de entrega da turma.
 
-**Fechamento técnico** — os [205 testes](../reports/validacao.md) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega final depende do vídeo, da conferência do canal de envio e do registro do SHA submetido.
+**Fechamento técnico** — os [222 testes](../reports/validacao.md#auditoria) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega final depende do ensaio real com Gemini, do vídeo, da conferência do canal de envio e do registro do SHA submetido.
 
 ---
 
@@ -152,8 +152,12 @@ Ensaiar com dados fictícios e ocultar contas, caminhos pessoais, chaves e notif
 - [x] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
 - [x] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
 - [x] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
-- [ ] Conferir a aderência do carregador do PDF ao enunciado e registrar a geração real com um dos provedores citados.
-- [ ] Revisar as duas reformulações sobre o botão Reset que ficaram sem resposta na [conferência adicional](../reports/validacao.md#auditoria).
+- [x] Manter o Ollama como padrão e testar o [contrato do Gemini](../tests/test_provider.py), inclusive a proteção da entrada no [chat](../tests/test_chat.py).
+- [ ] Registrar o modelo, as chamadas, os resultados e as páginas do [ensaio real com Gemini](reproducao.md#ensaio-gemini). Falta configurar a chave local.
+- [x] Ler o guia com o PyPDFLoader do LangChain, conferir as páginas e reproduzir o índice.
+- [x] Repetir as [duas perguntas sobre Reset](../tests/cases/reset.csv) e conferir a distinção entre WPS e restauração de fábrica.
+- [x] Registrar a [reserva de 20 perguntas](../tests/cases/reserva.csv), o primeiro resultado e os erros antes de repetir a avaliação.
+- [x] Reproduzir os testes, o treino, a indexação, o drift e o Docker em [clone limpo](../reports/validacao.md#auditoria).
 - [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
 - [x] A reprodução funciona sem a pasta privada de aulas. O histórico e os arquivos técnicos foram revisados.
 - [ ] Confirmar prazo, canal de envio, acesso ao vídeo e SHA da entrega final.

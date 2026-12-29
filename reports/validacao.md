@@ -234,3 +234,11 @@ As [20 perguntas](../tests/cases/reserva.csv) foram registradas em `92eb5ae` ant
 
 > [!IMPORTANT]
 > A página 3 do enunciado cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) solicita JSON estruturado e limita a resposta a uma fonte. Com transporte simulado, o e-mail chegou mascarado e os pedidos barrados antes da geração não chegaram ao provedor. Sem `GEMINI_API_KEY`, o comando encerrou antes de enviar perguntas. Ainda falta executar a [bateria real com Gemini](../docs/reproducao.md#ensaio-gemini) e registrar modelo, acertos, chamadas e falhas.
+
+### Reprodução após as correções
+
+No [clone de `bc86c8d`](https://github.com/primodeckers/datathon-five-phase/tree/bc86c8d), passaram **222 testes**. Foram 212 sem rede externa, seis de integração, dois ensaios com o Ollama e dois testes da API em Docker. O Ruff aprovou a formatação e o código. O `uv pip check` verificou 164 pacotes. As 20 perguntas da reserva têm avaliação própria e não entram como 20 aprovações nessa contagem.
+
+Em Windows com Python 3.12.10 e semente 42, a [reprodução](../docs/reproducao.md) usou MLflow em SQLite, execução `515132e037d4478187a5f67efcf6fe5c`. A triagem manteve 103 acertos em 126 chamados de teste, F1 macro de 0,8074 e recall técnico de 12/15. O controle sinalizou 0/4 atributos e a simulação, 4/4. O Ollama no host repetiu os 25 casos finais e as duas reformulações com as fontes esperadas.
+
+Em uma verificação adicional da imagem local, enviamos P01, P02 e N03 a `POST /chat`. As três respostas citaram apenas a página 9. As duas primeiras indicaram cerca de seis segundos para Reset e a terceira, um segundo para WPS.
