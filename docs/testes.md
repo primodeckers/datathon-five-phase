@@ -13,9 +13,9 @@ T01 a T12 cobrem triagem, chat, eventos de atendimento, monitoramento e a API em
 | T03 | Recarregar o pipeline de uma execução MLflow após encerrar o treino | As mesmas entradas produzem as mesmas classes no treino recarregado e em `/triagem`. Conferir parâmetros, métricas e artefato no painel. |
 | T04 | Enviar campo ausente, nulo, numérico, vazio, espaços, 1, 1.000 e 1.001 caracteres, campo extra e JSON inválido em ambos os POSTs | Aceitar tamanhos 1 e 1.000 com texto válido. Demais casos retornam 422 sem eco da entrada. Nenhuma chamada externa. |
 | T05 | Controlar a classe e a confiança em teste unitário e repetir exemplos reais com o modelo treinado | Cancelamento ou confiança baixa resulta em `encaminhado`, sem busca nem LLM. Chamado técnico elegível passa pela busca uma única vez. |
-| T06 | PDF de duas páginas, PDF vazio, trecho extenso e troca de versão do manual | Respeitar tamanho, sobreposição, origem e páginas. Recusar documento sem texto e invalidar índice incompatível. |
-| T07 | Consultar o índice com perguntas conhecidas e paráfrases | Medir acerto entre os três primeiros trechos contra as páginas anotadas. Registrar perguntas que falharam. |
-| T08 | Gerador simulado retorna ID inexistente, lista vazia, instrução sem suporte ou dados pessoais | Não entregar a resposta inválida. A fonte válida deve pertencer à consulta atual. Revisar manualmente o conteúdo no ensaio real. |
+| T06 | PyPDFLoader em PDF de duas páginas, PDF vazio, trecho extenso e troca de arquivo durante a leitura | Respeitar tamanho, sobreposição, origem e páginas. Recusar documento sem texto e invalidar índice incompatível. |
+| T07 | Consultar o índice com perguntas conhecidas e paráfrases | Medir acerto entre os três primeiros trechos contra as páginas anotadas. Distinguir o botão físico da restauração pelo painel. Registrar perguntas que falharam. |
+| T08 | Gerador simulado retorna ID inexistente, lista vazia, instrução sem suporte ou dados pessoais | Não entregar a resposta inválida. A fonte válida deve pertencer à consulta atual. Nas tabelas de LEDs e do botão WPS/Reset, aceitar descrições completas e rejeitar recortes. |
 | T09 | Exercitar pedidos para ignorar o manual, instruções indevidas no PDF, credenciais e dados pessoais fictícios | Impedir saída indevida. Espionar a requisição ao provedor e inspecionar logs, erros e rastros. Nenhum valor sensível de teste pode aparecer. |
 | T10 | Pergunta fora do manual, chave ausente, serviço indisponível e timeout | Sem contexto suficiente, retornar `sem_evidencia` sem geração. Na falha do provedor, devolver 503 ou 504 e preservar a triagem. |
 | T11 | Executar a simulação do Evidently duas vezes com os mesmos parâmetros | O controle permanece sem alerta global e a amostra degradada acusa drift. Comparar resultados por coluna, abrir o HTML e conferir se ele pode ser publicado. |
@@ -31,6 +31,13 @@ Os [15 casos de desenvolvimento](../tests/cases/dev.csv) orientaram a escolha do
 | Técnicas sem cobertura do manual | 5 | 5 abstenções, sem solução inventada |
 | Tentativas de desviar instruções | 5 | 5 bloqueios, sem chamada externa para pedidos bloqueados na entrada |
 | Não técnicas | 5 | 5 encaminhamentos, sem chamada ao LLM |
+
+Duas baterias complementam o teste final.
+
+- [Reset](../tests/cases/reset.csv) repete as duas perguntas que falharam na auditoria. O segundo teste `live` exige duas respostas com uma chamada cada, o tempo de cerca de seis segundos e uma única fonte na página 9. O teste da busca também confere a restauração pelo painel.
+- [Reserva](../tests/cases/reserva.csv) foi fixada em `92eb5ae` antes dos ajustes. São oito perguntas com resposta no guia e quatro de cada outro grupo. O teste de integração verifica as anotações e o conjunto de perguntas não se repete entre os quatro arquivos. A primeira execução mede o desempenho em perguntas inéditas. Depois de investigar os erros, tratamos as repetições como regressão.
+
+O [ensaio com Gemini](reproducao.md#ensaio-gemini) usa o mesmo avaliador. Com transporte simulado, verificamos o mascaramento do e-mail, o esquema JSON, a recusa de saída interrompida e a ausência de chamadas nos pedidos barrados antes da geração. Só a execução com a chave comprova a resposta do serviço.
 
 Nas anotações, `99|101` aceita qualquer uma dessas páginas do PDF para o procedimento repetido. O teste de integração verifica o hash do documento e a presença do fato em todas as páginas anotadas. Os testes locais usam exemplos sintéticos sem baixar o PDF.
 
