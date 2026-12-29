@@ -111,7 +111,7 @@ Quando o [MLflow local](http://127.0.0.1:5000) abrir no navegador, execute os co
 $py = ".\.venv\Scripts\python.exe"
 $env:MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
 $env:MLFLOW_ENABLE_TELEMETRY = "false"
-& $py -m pytest -q --allow-hosts=127.0.0.1,::1,localhost --allow-unix-socket -m "not integration and not live"
+& $py -m pytest -q --allow-hosts=127.0.0.1,::1,localhost --allow-unix-socket -m "not integration and not live and not docker"
 & $py -m scripts.prepare_data --seed 42
 & $py -m scripts.train --seed 42
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
