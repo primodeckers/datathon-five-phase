@@ -15,7 +15,7 @@
 > A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Próxima tarefa · 4.01** — criar `.dockerignore` e conferir o contexto de construção. Credenciais, materiais do curso, dados brutos, registros do MLflow e artefatos locais devem ficar fora da imagem.
+> **Próxima tarefa · 4.07** — definir a apresentação, ensaiar e gravar o vídeo STAR. O roteiro está pronto. O MP4 e a conferência de acesso ficam pendentes até a gravação.
 
 ## 📋 Entregas e dependências
 
@@ -27,7 +27,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
 | 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
 | 3. Observabilidade e validação | 🟢 Concluída | Eventos sem conteúdo do chamado e drift demonstrado no HTML |
-| 4. Docker, nuvem e governança | ⚪ 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
+| 4. Docker, nuvem e governança | 🟡 6 de 7 itens | T01–T12 aprovados em clone limpo. Falta o vídeo STAR |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
 
@@ -108,15 +108,15 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Objetivo** — permitir que outra pessoa execute o projeto e confira cada item da avaliação.
 
-- [ ] **4.01** `build: restringe o contexto Docker` — criar `.dockerignore` e conferir arquivos que entram na construção.
-- [ ] **4.02** `build: empacota a FastAPI` — criar `Dockerfile` com dependências fixadas, usuário sem privilégios e diretório de artefatos configurável.
-- [ ] **4.03** `test(docker): verifica a API empacotada` — iniciar o contêiner do zero, montar artefatos somente para leitura e validar as rotas. Verificar T12.
-- [ ] **4.04** `docs: desenha a arquitetura de nuvem` — explicar no README o tráfego, as réplicas, o carregamento dos artefatos, a escala, os segredos e a reversão.
-- [ ] **4.05** `docs: descreve privacidade por design` — mostrar no README quais dados entram, o que sai para o LLM, retenção, acesso e riscos residuais. Vincular a T09.
-- [ ] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
+- [x] **4.01** `build: restringe o contexto Docker` — criar `.dockerignore` e conferir arquivos que entram na construção.
+- [x] **4.02** `build: empacota a FastAPI` — criar `Dockerfile` com dependências fixadas, usuário sem privilégios e diretório de artefatos configurável.
+- [x] **4.03** `test(docker): verifica a API empacotada` — iniciar o contêiner do zero, montar artefatos somente para leitura e validar as rotas. Verificar T12.
+- [x] **4.04** `docs: desenha a arquitetura de nuvem` — explicar no README o tráfego, as réplicas, o carregamento dos artefatos, a escala, os segredos e a reversão.
+- [x] **4.05** `docs: descreve privacidade por design` — mostrar no README quais dados entram, o que sai para o LLM, retenção, acesso e riscos residuais. Vincular a T09.
+- [x] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
 - [ ] **4.07** `docs: finaliza a demonstração STAR` — ensaiar, gravar e conferir vídeo e permissões. Registrar a referência conforme o canal de entrega da turma.
 
-**Fechamento 4** — verificar a lista abaixo, atualizar o roteiro, enviar os commits e testar os links do GitHub sem depender de caminhos locais. Registrar o SHA publicado para a submissão.
+**Fechamento técnico** — os [205 testes](../reports/validacao.md) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega final depende do vídeo, da conferência do canal de envio e do registro do SHA submetido.
 
 ---
 
@@ -143,7 +143,8 @@ Antes de gravar, confira as fontes e o áudio com os dados fictícios. Oculte co
 
 - [x] Código de preparação, treino, API, RAG e drift presente no repositório público.
 - [x] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
-- [ ] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
-- [ ] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
+- [x] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
+- [x] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
 - [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
-- [ ] A entrega não depende da pasta privada de aulas. O histórico público e os arquivos de entrega foram revisados.
+- [x] A reprodução funciona sem a pasta privada de aulas. O histórico e os arquivos técnicos foram revisados.
+- [ ] Confirmar prazo, canal de envio, acesso ao vídeo e SHA da entrega final.
