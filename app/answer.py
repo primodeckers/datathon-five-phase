@@ -42,7 +42,10 @@ def supported(answer: str, text: str) -> bool:
         return False
     if any(f"{prefix} {answer}" in f". {text}" for prefix in (".", "Nota:", "Dicas:")):
         return True
-    # Na tabela de LEDs o pypdf junta a célula de status à de descrição.
+    # O carregador junta o rótulo à descrição nas tabelas do guia.
+    if "Explicação do botão e da porta Item Descrição" in text:
+        if f" Botão WPS/Reset {answer}" in text:
+            return True
     return "LED Status Indicação" in text and any(
         f" {label} {answer}" in text
         for label in ("Laranja ligado", "Verde ligado", "On [Ligado]", "Off [Desligado]")

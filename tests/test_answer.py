@@ -53,3 +53,12 @@ def test_guide_note_is_a_sentence_boundary():
     assert supported("Guarde uma cópia. Não desligue.", text)
     assert not supported("desligue.", text)
     assert not supported("uma cópia.", text)
+
+
+def test_button_description_requires_table_header_and_full_sentence():
+    row = "Botão WPS/Reset Se o LED acender, pressione o botão."
+    table = f"Explicação do botão e da porta Item Descrição {row}"
+    assert supported("Se o LED acender, pressione o botão.", table)
+    assert not supported("pressione o botão.", table)
+    assert not supported("Se o LED acender, pressione o botão.", row)
+    assert not supported("Se o LED acender, pressione o botão.", table.replace("WPS/Reset", "WAN"))
