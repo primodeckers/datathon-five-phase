@@ -282,3 +282,11 @@ A instrumentação local acompanhou o tráfego HTTP real e espaçou o início da
 Em um [clone limpo de `d30ebf4`](https://github.com/primodeckers/datathon-five-phase/tree/d30ebf4), com Python 3.12.10, semente 42 e MLflow local em SQLite, passaram **223 testes**. Foram 213 sem rede externa, seis de integração, dois com Ollama e dois em Docker. O Ruff e a verificação dos 164 pacotes passaram. A execução `e164d95aa5954f80b12ee349f8796583` manteve a acurácia de 81,75% nos 126 chamados de teste. A indexação reproduziu os 164 trechos e o hash dos vetores. O controle de drift sinalizou 0/4 atributos e a simulação, 4/4.
 
 Com `gemma3:12b` no host, o fluxo acertou 25/25 na bateria final e 2/2 em Reset. Em uma chamada adicional ao contêiner local, R05 citou a página 35. O contêiner usou Ollama sem a chave do Gemini. Os ensaios externos da tabela acima são independentes da contagem de testes desse clone.
+
+## <img src="../docs/visual/fluxo.svg" width="23" alt=""> Vídeo STAR · Conferência do MP4
+
+A [exportação](../docs/reproducao.md#previa) da montagem aprovada gerou um MP4 de 90.380.823 bytes. O FFprobe registrou 300 segundos de vídeo H.264, com 9.000 quadros em 1920 × 1080 a 30 quadros por segundo, e 300 segundos de áudio AAC. As duas faixas começam em zero. O FFmpeg decodificou o arquivo completo sem erros.
+
+Na inspeção de 20 quadros distribuídos pelas dez cenas, conferimos o painel do MLflow, as respostas no Swagger, os gráficos do Evidently, o encaixe do cabo e a formação do título no encerramento. Comparamos os primeiros cinco segundos de áudio de cada cena com a faixa aprovada. Os dez trechos mantiveram a sincronia. Os últimos dois segundos permaneceram em silêncio.
+
+O SHA-256 do arquivo conferido é `4240883b7fef3827817964a9c08d8dc4e8d02db2e766cfe0f055463e146c6f6a`. O identificador se aplica a esse arquivo. Uma nova codificação pode produzir outro hash.

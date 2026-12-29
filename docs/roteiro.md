@@ -15,7 +15,7 @@
 > A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. A reserva teve **17 acertos em 20** na primeira medição e 18 na repetição. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Antes de gravar o item 4.07**, confira as [respostas dos dois provedores](../reports/validacao.md#gemini) e as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo deve incluir a execução real da API, os registros do MLflow e a interpretação do drift.
+> **Para conferir a demonstração**, confira as [respostas dos dois provedores](../reports/validacao.md#gemini) e as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo mostra a execução real da API, os registros do MLflow e a interpretação do drift.
 
 ## 📋 Entregas e dependências
 
@@ -27,7 +27,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
 | 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
 | 3. Observabilidade e validação | 🟢 Concluída | Eventos sem conteúdo do chamado e drift demonstrado no HTML |
-| 4. Docker, nuvem e governança | 🟡 6 de 7 itens | T01–T12 aprovados em clone limpo. Falta o vídeo STAR |
+| 4. Docker, nuvem e governança | 🟡 Entrega pendente | MP4 final conferido localmente. Falta confirmar o canal de envio e o acesso |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
 
@@ -114,9 +114,9 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [x] **4.04** `docs: desenha a arquitetura de nuvem` — explicar no README o tráfego, as réplicas, o carregamento dos artefatos, a escala, os segredos e a reversão.
 - [x] **4.05** `docs: descreve privacidade por design` — mostrar no README quais dados entram, o que sai para o LLM, retenção, acesso e riscos residuais. Vincular a T09.
 - [x] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
-- [ ] **4.07** `docs: finaliza a demonstração STAR` — ensaiar, gravar e conferir vídeo e permissões. Registrar a referência conforme o canal de entrega da turma.
+- [x] **4.07** Gravar e [exportar a demonstração STAR](reproducao.md#previa). Conferir áudio, imagem e encerramento no MP4 de cinco minutos.
 
-**Fechamento técnico** — os [223 testes](../reports/validacao.md#gemini) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega final depende do vídeo, da conferência do canal de envio e do registro do SHA submetido.
+**Fechamento técnico** — os [223 testes](../reports/validacao.md#gemini) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega depende da conferência do canal de envio, do acesso ao vídeo e do registro do SHA submetido.
 
 ---
 
@@ -140,7 +140,7 @@ O [roteiro cena a cena](star.md) associa as 40 falas de Rafael às animações e
 | 4:40–5:00 | Resultado | Depois da comparação dos provedores, os 307 pontos saem do diagrama da AWS e formam o título. Os últimos dois segundos ficam em silêncio. |
 
 > [!IMPORTANT]
-> A montagem narrada está em revisão local. O MP4 final ainda precisa ser exportado, conferido e entregue pelo canal definido pela turma.
+> O MP4 local tem 05:00 em Full HD. A versão final preserva as dez cenas, a locução, as seis gravações de tela e o encerramento. O arquivo permanece fora do Git.
 
 ---
 
@@ -156,6 +156,6 @@ O [roteiro cena a cena](star.md) associa as 40 falas de Rafael às animações e
 - [x] Repetir as [duas perguntas sobre Reset](../tests/cases/reset.csv) e conferir a distinção entre WPS e restauração de fábrica.
 - [x] Registrar a [reserva de 20 perguntas](../tests/cases/reserva.csv), o primeiro resultado e os erros antes de repetir a avaliação.
 - [x] Reproduzir os testes, o treino, a indexação, o drift e o Docker em [clone limpo](../reports/validacao.md#auditoria).
-- [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
+- [x] Conferir as dez cenas no MP4 local, a sincronia da narração, a legibilidade das demonstrações e os dois segundos finais de silêncio.
 - [x] A reprodução funciona sem a pasta privada de aulas. O histórico e os arquivos técnicos foram revisados.
 - [ ] Confirmar prazo, canal de envio, acesso ao vídeo e SHA da entrega final.

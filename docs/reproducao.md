@@ -231,4 +231,18 @@ Confira `mlflow`, `triagem`, `chat`, `bloqueio`, `vazio` e `drift` na pasta `tmp
 Invoke-Item .\tmp\STAR-5min.html
 ```
 
-O HTML inclui voz, marcações de palavras e gravações. Abra no Chrome ou Edge mesmo sem internet. Verifique a transição de `POST /chat` para o cabo perto de 03:02 e o relatório de drift a partir de 04:19. A exportação do MP4 final fica para depois da revisão.
+O HTML inclui voz, marcações de palavras e gravações. Abra no Chrome ou Edge mesmo sem internet. Verifique a transição de `POST /chat` para o cabo perto de 03:02 e o relatório de drift a partir de 04:19. O botão **Final · 4:50** abre os últimos dez segundos.
+
+### Exportação em Full HD
+
+O [exportador](../scripts/star/exportar.cjs) lê o HTML completo, renderiza apenas a área da animação e usa o áudio incorporado. A prévia precisa conter as seis gravações e os cinco minutos de voz. No mesmo ambiente de gravação, use o Chrome com codificação H.264, Node.js, Playwright Core, FFmpeg e FFprobe. O processo funciona sem rede.
+
+```powershell
+$env:NODE_PATH = "$PWD\tmp\star\browser\node_modules"
+node scripts/star/exportar.cjs
+$video = ".\tmp\Copiloto-de-suporte-STAR-Full-HD.mp4"
+ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,nb_frames -of json $video
+ffmpeg -v error -xerror -i $video -f null -
+```
+
+O arquivo tem 9.000 quadros de 1920 × 1080 a 30 quadros por segundo. A voz usa AAC a 44,1 kHz. As legendas e os destaques fazem parte da imagem. Para repetir a exportação, preserve a versão anterior se precisar compará-la. A montagem verificada substitui o MP4 local de mesmo nome.
