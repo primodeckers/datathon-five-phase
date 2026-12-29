@@ -12,6 +12,9 @@ TEXTO = "#CDDCF7"
 
 # Cada ícone ocupa uma grade de 24 unidades. A animação fica separada das legendas.
 ICONES = {
+    "pacote": "M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5",
+    "rede": "M9 2h6v5H9zM12 7v5M5 17v-5h14v5M2 17h6v5H2zM16 17h6v5h-6z",
+    "servidor": "M2 3h20v7H2zM2 14h20v7H2zM6 6h1M6 17h1M15 6h4M15 17h4",
     "base": "M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0",
     "filtro": "M2 4h20l-8 9v6l-4 2v-8z",
     "modelo": "M3 5h8v14h9M11 5h9M11 12h9M18 3l2 2-2 2m0 3 2 2-2 2m0 3 2 2-2 2",
@@ -316,12 +319,67 @@ def drift():
     )
 
 
+def nuvem():
+    partes = [
+        legenda(868, VERDE, "testado localmente"),
+        legenda(1050, CINZA, "proposto"),
+        faixa(94, "01   /   PUBLICAÇÃO DE UMA VERSÃO"),
+        faixa(312, "02   /   ATENDIMENTO"),
+    ]
+    componentes = [
+        (40, 144, "Imagem Docker", "API e dependências", "sem dados nem chaves", "pacote", True),
+        (334, 144, "Amazon ECR", "Imagem identificada", "pelo digest", "arquivo", False),
+        (
+            628,
+            144,
+            "ECS Fargate",
+            "Início da tarefa",
+            "e verificação dos arquivos",
+            "servidor",
+            False,
+        ),
+        (922, 144, "Amazon S3", "Modelo, guia e índice", "com versões fixadas", "base", False),
+        (40, 362, "Cliente", "Chamado enviado", "por HTTPS", "chamado", False),
+        (334, 362, "Balanceador", "ALB verifica /ready", "antes de enviar tráfego", "rede", False),
+        (628, 362, "FastAPI", "Triagem e busca local", "em cada réplica", "api", True),
+        (922, 362, "Gemini", "Pergunta tratada", "e trechos selecionados", "mascara", False),
+    ]
+    for x, y, titulo, a, b, icone, pronto in componentes:
+        partes.append(bloco(x, y, titulo, a, b, icone, largura=238, pronto=pronto))
+    for i, rota in enumerate(
+        [
+            "M279 203h53",
+            "M573 203h53",
+            "M921 203h-53",
+            "M747 263V360",
+            "M279 421h53",
+            "M573 421h53",
+            "M867 421h53",
+        ]
+    ):
+        partes.append(ligar(rota, i * 0.4))
+    partes.append(
+        texto(
+            40,
+            530,
+            "A triagem termina na API. Só perguntas técnicas com evidência seguem para o gerador.",
+        )
+    )
+    return figura(
+        "Como a API poderia escalar na AWS",
+        "Cada réplica inicia com a mesma versão da imagem, do classificador e do índice.",
+        556,
+        partes,
+    )
+
+
 def gerar():
     return {
         "pipeline.svg": triagem(),
         "consulta.svg": consulta(),
         "amostra.svg": amostra(),
         "drift.svg": drift(),
+        "nuvem.svg": nuvem(),
     }
 
 

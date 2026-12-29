@@ -43,6 +43,7 @@
   <a href="https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf">Manual</a> •
   <a href="docs/dados.md">Dados</a> •
   <a href="reports/drift.html">Drift</a> •
+  <a href="#nuvem">AWS</a> •
   <a href="docs/testes.md">Testes</a> •
   <a href="reports/validacao.md">Resultados</a> •
   <a href="docs/reproducao.md">Reprodução</a>
@@ -182,6 +183,26 @@ O [teste T12](tests/test_docker.py) constrói a imagem e abre um contêiner temp
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q -m docker tests/test_docker.py
 ```
+
+<a id="nuvem"></a>
+
+## <img src="docs/visual/arquitetura.svg" width="23" alt=""> Como escalar a API na AWS
+
+<p align="center">
+  <img src="docs/visual/nuvem.svg" width="100%" alt="Na proposta AWS, o Fargate combina a imagem do ECR com os artefatos do S3. O balanceador distribui os chamados e a réplica decide quando consultar o Gemini.">
+</p>
+
+Hoje o contêiner roda localmente com o Ollama. Para atender várias equipes, a proposta é distribuir as requisições entre tarefas do ECS Fargate em duas zonas de disponibilidade. O Gemini seria uma opção de geração externa, sujeita à aprovação do tratamento de dados. Nenhum recurso foi provisionado na AWS.
+
+| Momento | Como funcionaria |
+| --- | --- |
+| Publicação | A definição da tarefa fixaria o digest da imagem no ECR e um manifesto com as [versões dos objetos no S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html). Um contêiner de inicialização baixaria modelo, PDF, vetores, índice e E5, verificaria os hashes antes do carregamento e entregaria um volume somente para leitura à API. |
+| Entrada | O [Application Load Balancer](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb.html) receberia HTTPS, exigiria autenticação e usaria `/ready` para avaliar as réplicas em sub-redes privadas. O processo local atende em 8000. A API de produção também precisaria restringir acesso ao Swagger e validar permissões. |
+| Pico de chamados | O [Service Auto Scaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-autoscaling-targettracking.html) ajustaria o número de réplicas pela carga por destino. Cada réplica mantém o E5 e o índice na memória. Antes de definir limites, mediríamos memória, tempo de início e latência p95 em teste de carga. |
+| Limite do gerador | Limitar concorrência e chamadas por cliente de acordo com a cota do provedor. Se o gerador falhar, manter a triagem local e tratar 503 e 504 no canal de atendimento. A configuração em `/ready` não comprova a disponibilidade do provedor. |
+| Operação e reversão | Acompanhar erros, duração e decisões no CloudWatch. Se uma versão aumentar as falhas, voltar à definição anterior da tarefa, com o mesmo par de imagem e artefatos daquela versão. |
+
+Para acompanhar drift fora do horário de pico, uma tarefa agendada compararia os quatro atributos de uma janela recente com a referência. Isso exigiria uma coleta separada desses sinais, com retenção definida. Os eventos atuais guardam a decisão e a duração, sem os atributos do texto. O ensaio de hoje usa o treino sintético.
 
 ## <img src="docs/visual/guia.svg" width="23" alt=""> Guia de leitura
 

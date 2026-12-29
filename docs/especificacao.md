@@ -134,4 +134,8 @@ O [experimento](../scripts/drift.py) calcula os [quatro sinais](dados.md) localm
 
 Os limiares servem para esta demonstração. Os indicadores se relacionam entre si e as contagens têm valores repetidos. Consulte a [análise do controle e da simulação](../reports/validacao.md) antes de interpretar um alerta como mudança de qualidade.
 
-**Nuvem proposta.** Desenhar no README um balanceador na AWS, réplicas da API em ECS Fargate e artefatos versionados no S3. Carregar modelo e índice por réplica antes de aceitar tráfego. Prever escala por carga, limites de chamadas externas, Secrets Manager, permissões mínimas, métricas sem conteúdo e retorno à imagem e aos artefatos anteriores. Explicar o custo de memória por réplica e onde executar a análise de drift em lote.
+### Da execução local à proposta de nuvem
+
+O [Dockerfile](../Dockerfile) serve a FastAPI na porta 8000, com UID 10001 e verificação de processo em `/health`. O [T12](../tests/test_docker.py) monta os artefatos em modo somente leitura e testa o Ollama do host. Treino, criação do índice, MLflow e relatório de drift rodam fora da imagem.
+
+A [proposta na AWS](../README.md#nuvem) separa distribuição de tráfego, preparação da tarefa e inferência. O manifesto da implantação teria de vir de uma origem confiável e incluir o SHA-256 do classificador antes de `joblib.load`. Essa verificação de implantação e a coleta de sinais em produção ficam fora do protótipo.

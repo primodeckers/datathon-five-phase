@@ -35,6 +35,7 @@ def test_diagrams_are_embedded_without_playback_links():
         (readme, "pipeline"),
         (readme, "consulta"),
         (readme, "drift"),
+        (readme, "nuvem"),
         (spec, "pipeline"),
         (spec, "consulta"),
         (spec, "drift"),
@@ -83,7 +84,7 @@ def test_self_contained_vectors(image):
     assert all(target.startswith("#") for target in re.findall(r"url\(([^)]+)\)", css))
 
 
-@pytest.mark.parametrize("name", ["pipeline", "consulta", "drift"])
+@pytest.mark.parametrize("name", ["pipeline", "consulta", "drift", "nuvem"])
 def test_diagram_motion(name):
     root = ET.parse(PASTA / f"{name}.svg").getroot()
     css = root.findtext("{*}style")

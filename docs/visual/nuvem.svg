@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 556" width="1200" height="556" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Como a API poderia escalar na AWS</title>
+  <desc id="descricao">Cada réplica inicia com a mesma versão da imagem, do classificador e do índice.</desc>
+  <defs>
+    <linearGradient id="azul" x2="1" y2="1">
+      <stop stop-color="#14254A"/><stop offset="1" stop-color="#1D3870"/>
+    </linearGradient>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6"
+            markerHeight="6" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#F2C14E"/>
+    </marker>
+    <filter id="luz" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="3"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif }
+    .rota { stroke: #F2C14E; stroke-width: 2.3; stroke-dasharray: 7 6;
+            fill: none; animation: avancar .8s linear infinite }
+    @keyframes avancar { to { stroke-dashoffset: -13 } }
+    .icone { transform-origin: center; transform-box: fill-box;
+             animation: pulso 3s ease-in-out infinite; animation-delay: var(--inicio) }
+    .busca { animation-name: procurar }
+    .grafico { transform-origin: center bottom; animation-name: barras }
+    @keyframes pulso { 50% { transform: translateY(-2px) scale(1.12); stroke: #F2C14E } }
+    @keyframes procurar { 50% { transform: translate(4px,-2px) rotate(-12deg) } }
+    @keyframes barras { 50% { transform: scaleY(.65) } }
+    @media (prefers-reduced-motion: reduce) {
+      .icone { animation-duration: 5s }
+      .rota { animation-duration: 1.6s }
+    }
+  </style>
+  <rect width="1200" height="556" rx="18" fill="url(#azul)"/>
+  <text x="40" y="46" text-anchor="start" font-size="26" font-weight="700" fill="white">Como a API poderia escalar na AWS</text>
+  <text x="40" y="73" text-anchor="start" font-size="16" font-weight="400" fill="#CDDCF7">Cada réplica inicia com a mesma versão da imagem, do classificador e do índice.</text>
+  <circle cx="868" cy="40" r="6" fill="#4CC38A"/><text x="882" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">testado localmente</text>
+  <circle cx="1050" cy="40" r="6" fill="#99ACCC"/><text x="1064" y="45" text-anchor="start" font-size="14" font-weight="400" fill="#CDDCF7">proposto</text>
+  <rect x="20" y="94" width="1160" height="195" rx="14" fill="white" fill-opacity=".04" stroke="white" stroke-opacity=".16"/>
+  <g letter-spacing="1.5"><text x="40" y="123" text-anchor="start" font-size="14" font-weight="700" fill="#F2C14E">01   /   PUBLICAÇÃO DE UMA VERSÃO</text></g>
+  <rect x="20" y="312" width="1160" height="195" rx="14" fill="white" fill-opacity=".04" stroke="white" stroke-opacity=".16"/>
+  <g letter-spacing="1.5"><text x="40" y="341" text-anchor="start" font-size="14" font-weight="700" fill="#F2C14E">02   /   ATENDIMENTO</text></g>
+  <g class="bloco" transform="translate(40 144)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone pacote" style="--inicio:-2.2s" d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Imagem Docker</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">API e dependências</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">sem dados nem chaves</text>
+  </g>
+  <g class="bloco" transform="translate(334 144)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone arquivo" style="--inicio:-1.9s" d="M4 3h11l5 5v13H4zM14 3v6h6M8 12h8M8 16h5"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Amazon ECR</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Imagem identificada</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">pelo digest</text>
+  </g>
+  <g class="bloco" transform="translate(628 144)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone servidor" style="--inicio:-1.6s" d="M2 3h20v7H2zM2 14h20v7H2zM6 6h1M6 17h1M15 6h4M15 17h4"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">ECS Fargate</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Início da tarefa</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">e verificação dos arquivos</text>
+  </g>
+  <g class="bloco" transform="translate(922 144)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone base" style="--inicio:-1.3s" d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Amazon S3</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Modelo, guia e índice</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">com versões fixadas</text>
+  </g>
+  <g class="bloco" transform="translate(40 362)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone chamado" style="--inicio:-2.4s" d="M3 4h18v13H9l-5 4v-4H3zM7 9h10M7 13h6"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Cliente</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Chamado enviado</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">por HTTPS</text>
+  </g>
+  <g class="bloco" transform="translate(334 362)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone rede" style="--inicio:-2.1s" d="M9 2h6v5H9zM12 7v5M5 17v-5h14v5M2 17h6v5H2zM16 17h6v5h-6z"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Balanceador</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">ALB verifica /ready</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">antes de enviar tráfego</text>
+  </g>
+  <g class="bloco" transform="translate(628 362)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#4CC38A" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone api" style="--inicio:-1.8s" d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">FastAPI</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Triagem e busca local</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">em cada réplica</text>
+  </g>
+  <g class="bloco" transform="translate(922 362)">
+    <rect width="238" height="118" rx="12" fill="#1E3A6E"
+          stroke="#547EC3" stroke-width="1.6"/>
+    <circle cx="221" cy="0" r="6.5" fill="#99ACCC" stroke="#14254A" stroke-width="2.5"/>
+    <g transform="translate(107 11)" fill="none" stroke-linecap="round"
+       stroke-linejoin="round" stroke-width="2" stroke="#E8F1FF">
+      <path class="icone mascara" style="--inicio:-1.5s" d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6"/>
+    </g>
+    <text x="119" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="white">Gemini</text>
+    <text x="119" y="81" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">Pergunta tratada</text>
+    <text x="119" y="100" text-anchor="middle" font-size="14" font-weight="400" fill="#CDDCF7">e trechos selecionados</text>
+  </g>
+  <path class="rota" d="M279 203h53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M279 203h53" begin="-0.0s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M573 203h53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M573 203h53" begin="-0.4s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M921 203h-53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M921 203h-53" begin="-0.8s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M747 263V360" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M747 263V360" begin="-1.2000000000000002s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M279 421h53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M279 421h53" begin="-1.6s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M573 421h53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M573 421h53" begin="-2.0s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <path class="rota" d="M867 421h53" marker-end="url(#seta)"/>
+  <circle r="4.5" fill="#F2C14E" filter="url(#luz)">
+    <animateMotion path="M867 421h53" begin="-2.4000000000000004s" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="40" y="530" text-anchor="start" font-size="15" font-weight="400" fill="#CDDCF7">A triagem termina na API. Só perguntas técnicas com evidência seguem para o gerador.</text>
+</svg>
