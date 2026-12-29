@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/visual/tags/manual.svg" alt="PDF · TP-Link Archer AX12 + pypdf">
+  <img src="docs/visual/tags/manual.svg" alt="PDF · TP-Link Archer AX12 + PyPDFLoader">
   <img src="docs/visual/tags/planejamento.svg" alt="RAG · LangChain + FAISS + E5">
   <img src="docs/visual/tags/geracao.svg" alt="Geração · Ollama + Gemma 3 ou Gemini"><br>
   <img src="docs/visual/tags/vetores.svg" alt="Vetores · ONNX Runtime + Tokenizers + cosseno">
@@ -74,7 +74,9 @@ O treino salva o modelo em `artifacts/triagem.joblib` e registra uma cópia no M
 
 “Na instalação do roteador, qual cabo liga o modem à porta WAN?” O chat indica um cabo Ethernet e aponta para a [página 12 do PDF](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf#page=12). A página corresponde à contagem do visualizador. O campo `trecho_id` permite localizar o texto no índice.
 
-Na repetição da [bateria de 25 casos sintéticos](reports/validacao.md), o Gemma 3 via Ollama respondeu às dez dúvidas cobertas com a página correta. A API também registrou cinco abstenções, cinco bloqueios e cinco encaminhamentos. Os ajustes usaram erros da primeira rodada. O encaminhamento orienta o cliente a procurar a equipe. A API não abre tíquetes.
+“Por quantos segundos devo segurar o botão de reset do roteador?” O chat indica cerca de seis segundos, até o LED de alimentação piscar. O procedimento restaura as configurações de fábrica. A [página 9](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf#page=9) distingue essa ação do toque de um segundo para WPS. Veja [como o LangChain lê o guia e a API confere a fonte](docs/especificacao.md).
+
+Com Gemma 3 via Ollama, o chat acertou **25/25** casos conhecidos e as **duas reformulações sobre Reset**. Na primeira rodada com **20 perguntas inéditas**, acertou **17**. Depois do ajuste na leitura da tabela de botões, acertou **18** na repetição. O [relatório](reports/validacao.md#auditoria) detalha os dois casos restantes. Quando a triagem encaminha o chamado, a API orienta o cliente a procurar a equipe, sem abrir tíquete.
 
 ## <img src="docs/visual/resultado.svg" width="23" alt=""> Desempenho da triagem
 
@@ -94,7 +96,7 @@ No controle, **nenhum dos quatro sinais** mudou de forma significativa em relaç
 
 ## <img src="docs/visual/terminal.svg" width="23" alt=""> Execução no Windows
 
-Use Git, Python 3.12.10 e dois terminais na raiz do clone. As dependências, o guia oficial e os dados públicos requerem internet no primeiro uso. O download é verificado por SHA-256. Para repetir o chat local, instale o [Ollama](https://ollama.com/download) e reserve espaço para o modelo de 8,2 GB. O [guia de reprodução](docs/reproducao.md) também mostra como configurar o Gemini.
+Use Git, Python 3.12.10 e dois terminais na raiz do clone. As dependências, o guia oficial e os dados públicos requerem internet no primeiro uso. O download é verificado por SHA-256. Para repetir o chat local, instale o [Ollama](https://ollama.com/download) e reserve espaço para o modelo de 8,2 GB. O Ollama é o padrão. Para [avaliar o Gemini](docs/reproducao.md#ensaio-gemini) sem alterar o servidor, use a chave no `.env` local. Os testes publicados do Gemini usam transporte simulado.
 
 ### 01 · Instale as dependências e inicie o MLflow
 
