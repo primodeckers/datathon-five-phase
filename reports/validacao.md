@@ -189,7 +189,7 @@ A conferência inicial usou as páginas 2 a 4 do enunciado da Fase 5 e um [clone
 | RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). O LangChain lê e divide o PDF. Os 25 casos conhecidos e as duas reformulações passaram com Gemma 3 via Ollama. | [Gemini testado pela API](#gemini), com falhas de tempo de resposta |
 | Observabilidade e validação · 20% | O [script](../scripts/drift.py) reproduziu 0/4 sinais no controle e 4/4 na simulação. O [HTML publicado](drift.html) e o novo relatório abriram sem rede. Pydantic aceitou os limites de 1 e 1.000 caracteres nos dois POSTs e recusou entradas vazias e de 1.001 caracteres. | Atendido |
 | Nuvem e governança · 15% | O README detalha [escala na AWS](../README.md#nuvem) e [proteções antes da geração](../README.md#privacidade). A exigência é documental. Não houve implantação na AWS nem certificação jurídica de conformidade. | Atendido no escopo solicitado |
-| Engenharia e apresentação · 15% | [Dockerfile](../Dockerfile), [dependências](../requirements.txt) e [T12](../tests/test_docker.py) verificados com Ollama no host. A prévia anima os resultados. O vídeo STAR de cinco minutos ainda precisa mostrar Swagger ou Postman em execução, painel do MLflow e interpretação do relatório de drift. | Docker atendido, vídeo pendente |
+| Engenharia e apresentação · 15% | [Dockerfile](../Dockerfile), [dependências](../requirements.txt) e [T12](../tests/test_docker.py) verificados com Ollama no host. O [vídeo STAR](https://youtu.be/7IyqNbvRXXk) mostra o painel do MLflow, as requisições no Swagger e a interpretação do drift no Evidently. | [Atendido](#conferencia-final) |
 
 ### Como a conferência inicial foi feita
 
@@ -290,3 +290,11 @@ A [exportação](../docs/reproducao.md#previa) da montagem aprovada gerou um MP4
 Na inspeção de 20 quadros distribuídos pelas dez cenas, conferimos o painel do MLflow, as respostas no Swagger, os gráficos do Evidently, o encaixe do cabo e a formação do título no encerramento. Comparamos os primeiros cinco segundos de áudio de cada cena com a faixa aprovada. Os dez trechos mantiveram a sincronia. Os últimos dois segundos permaneceram em silêncio.
 
 O SHA-256 do arquivo conferido é `4240883b7fef3827817964a9c08d8dc4e8d02db2e766cfe0f055463e146c6f6a`. O identificador se aplica a esse arquivo. Uma nova codificação pode produzir outro hash.
+
+<a id="conferencia-final"></a>
+
+## <img src="../docs/visual/testes.svg" width="23" alt=""> Conferência final e publicação
+
+No [clone público de `2db0b03`](https://github.com/primodeckers/datathon-five-phase/tree/2db0b03f74cb21bc8d9198a77a3cfad560fd310b), passaram **228 testes**. Foram [218 sem rede externa](https://github.com/primodeckers/datathon-five-phase/actions/runs/52474993487), seis de integração, dois com Ollama e dois em Docker. A [reprodução](../docs/reproducao.md) usou Python 3.12.10, semente 42 e MLflow local. A execução `03f618bf3ef143f4a947971292a2301b` repetiu os 103 acertos nos 126 chamados de teste e o F1 macro de 0,8074. O novo resumo do drift diferiu do publicado apenas no identificador do treino.
+
+O [vídeo no YouTube](https://youtu.be/7IyqNbvRXXk) está público no canal Rene Estevam. O player mostrou 5 minutos de duração e ofereceu 1080p. Conferimos o início da reprodução e consultamos o título e o canal sem autenticação. O YouTube Studio concluiu as verificações iniciais de direitos autorais e diretrizes da comunidade sem apontar problemas.

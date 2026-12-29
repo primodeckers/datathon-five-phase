@@ -15,7 +15,7 @@
 > A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. A reserva teve **17 acertos em 20** na primeira medição e 18 na repetição. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Para conferir a demonstração**, confira as [respostas dos dois provedores](../reports/validacao.md#gemini) e as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo mostra a execução real da API, os registros do MLflow e a interpretação do drift.
+> [Assista à demonstração no YouTube](https://youtu.be/7IyqNbvRXXk). O vídeo mostra a execução da API, os registros do MLflow e a interpretação do drift. O relatório detalha as [respostas dos dois provedores](../reports/validacao.md#gemini) e as [ressalvas do RAG](../reports/validacao.md#auditoria).
 
 ## 📋 Entregas e dependências
 
@@ -27,7 +27,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
 | 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
 | 3. Observabilidade e validação | 🟢 Concluída | Eventos sem conteúdo do chamado e drift demonstrado no HTML |
-| 4. Docker, nuvem e governança | 🟡 Entrega pendente | MP4 final conferido localmente. Falta confirmar o canal de envio e o acesso |
+| 4. Docker, nuvem e governança | 🟡 Submissão pendente | Vídeo publicado. Falta confirmar o prazo e o canal de envio da turma |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
 
@@ -116,7 +116,7 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 - [x] **4.06** `docs: valida a instalação do zero` — usar um clone local limpo do commit candidato e registrar resultados T01–T12. Corrigir falhas em commits individuais.
 - [x] **4.07** Gravar e [exportar a demonstração STAR](reproducao.md#previa). Conferir áudio, imagem e encerramento no MP4 de cinco minutos.
 
-**Fechamento técnico** — os [223 testes](../reports/validacao.md#gemini) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade). A entrega depende da conferência do canal de envio, do acesso ao vídeo e do registro do SHA submetido.
+**Fechamento técnico** — os [228 testes](../reports/validacao.md#conferencia-final) passaram em um clone limpo. O README inclui a [execução em Docker](../README.md#docker), o [desenho de nuvem](../README.md#nuvem) e a [análise de privacidade](../README.md#privacidade).
 
 ---
 
@@ -158,4 +158,5 @@ O [roteiro cena a cena](star.md) associa as 40 falas de Rafael às animações e
 - [x] Reproduzir os testes, o treino, a indexação, o drift e o Docker em [clone limpo](../reports/validacao.md#auditoria).
 - [x] Conferir as dez cenas no MP4 local, a sincronia da narração, a legibilidade das demonstrações e os dois segundos finais de silêncio.
 - [x] A reprodução funciona sem a pasta privada de aulas. O histórico e os arquivos técnicos foram revisados.
-- [ ] Confirmar prazo, canal de envio, acesso ao vídeo e SHA da entrega final.
+- [x] Publicar o [vídeo STAR](https://youtu.be/7IyqNbvRXXk) e conferir a reprodução e a opção de 1080p.
+- [ ] Confirmar o prazo e o canal de envio da turma. Enviar a entrega e registrar o SHA submetido.
