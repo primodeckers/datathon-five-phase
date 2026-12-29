@@ -5,6 +5,7 @@ scikit-learn>=1.6,<1.9
 joblib
 numpy
 pypdf>=6
+langchain-community>=0.4,<1
 langchain-text-splitters>=1,<2
 faiss-cpu>=1.10
 onnxruntime>=1.20
