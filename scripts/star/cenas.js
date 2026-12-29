@@ -365,8 +365,7 @@ function drift(u, t) {
   );
 }
 function last(u, t) {
-  let z = ease((u - 1) * 6),
-    answer = ease((u - 2) * 6);
+  let z = ease((u - 1) * 6);
   group(1 - 2 * z, () => {
     for (let n = 0; n < 25; n++) {
       let k = n % 5,
@@ -384,26 +383,89 @@ function last(u, t) {
     }
     group(ease((u - 0.55) * 5), () => label("R03   ·   Tempo de espera excedido", 550, 495, 24, red));
   });
-  group((2 * z - 1) * (1 - 2 * answer), () => {
-    tile(65, 279, 273, 129, "Docker", "Teste local", green, t);
-    flow(340, 343, 490, 343, t);
-    tile(492, 279, 273, 129, "Balanceador", "Proposta AWS", blue, t);
-    for (let k = 0; k < 2; k++) {
-      flow(766, 342, 907, 255 + 182 * k, t);
-      tile(912, 193 + 182 * k, 286, 127, "Réplica " + (k + 1), "Mesma versão", blue, t);
+  group(2 * z - 1, () => cloud(t));
+}
+function cloud(t) {
+  tile(65, 279, 273, 129, "Docker", "Teste local", green, t);
+  flow(340, 343, 490, 343, t);
+  tile(492, 279, 273, 129, "Balanceador", "Proposta AWS", blue, t);
+  for (let k = 0; k < 2; k++) {
+    flow(766, 342, 907, 255 + 182 * k, t);
+    tile(912, 193 + 182 * k, 286, 127, "Réplica " + (k + 1), "Mesma versão", blue, t);
+  }
+}
+
+// Distribuir os mesmos 307 pontos da abertura pela silhueta do título.
+const endTitle = "Copiloto de suporte";
+const endFont = '750 93px "Segoe UI", Arial, sans-serif';
+function letterPoints() {
+  const mask = document.createElement("canvas");
+  mask.width = 1280;
+  mask.height = 140;
+  const g = mask.getContext("2d");
+  g.font = endFont;
+  g.textAlign = "center";
+  g.fillText(endTitle, 640, 100);
+  const pixels = g.getImageData(0, 0, 1280, 140).data;
+  const ink = [];
+  for (let x = 0; x < 1280; x += 5)
+    for (let y = 0; y < 140; y += 5)
+      if (pixels[4 * (y * 1280 + x) + 3] > 128) ink.push([x, y + 264]);
+  return Array.from({length: 307}, (_, i) => ink[Math.floor(i * ink.length / 307)]);
+}
+const letters = letterPoints();
+
+function closing(t) {
+  const enter = ease(t / 0.7), gather = ease((t - 2.1) / 3.7);
+  const title = ease((t - 5) / 1.05);
+  group(enter, () => {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1280, 720);
+    for (let j = 0; j < 3; j++) {
+      ctx.beginPath();
+      ctx.ellipse(640, 341, 554 + j * 55, 237 + j * 42, -0.16, 0, Math.PI * 2);
+      ctx.strokeStyle = "#74adfb18";
+      ctx.lineWidth = 1;
+      ctx.stroke();
     }
+    group(ease((t - 0.35) / 1.4) * (1 - title), () => {
+      for (let k = 0; k < 307; k++) {
+        const [tx, ty] = letters[k];
+        const order = (k * 89) % 307;
+        const a = order / 307 * 2 * Math.PI + t * 0.24;
+        const x = 640 + (537 + (k % 5) * 15) * Math.cos(a);
+        const y = 345 + (208 + (k % 7) * 9) * Math.sin(a);
+        const q = ease((t - 2.2 - (k % 17) * 0.043) / 2.55);
+        const arc = Math.sin(Math.PI * q) * (k % 2 ? 1 : -1);
+        dot(mix(x, tx, q) + 55 * arc, mix(y, ty, q) + 91 * arc,
+            2.4 + q * 1.9, order < 45 ? green : order < 223 ? gold : blue, q * 7);
+      }
+    });
+    group(1 - ease((t - 2.1) / 1.2), () => cloud(t + 10));
+    // O traço do balão se fecha no instante em que a frase final começa.
+    group(ease((t - 3.45) / 1.6), () => {
+      ctx.setLineDash([390 * gather, 400]);
+      path("M615 151 H665 Q687 151 687 173 V198 Q687 220 665 220 H644 L620 238 V220 H615 Q593 220 593 198 V173 Q593 151 615 151", green, 5);
+      ctx.setLineDash([]);
+      for (let n = 0; n < 3; n++)
+        dot(621 + n * 19, 185 - 3 * Math.sin(t * 4 - n), 5, [green, gold, blue][n], 11);
+    });
+    group(title, () => {
+      ctx.font = endFont;
+      ctx.textAlign = "center";
+      ctx.fillStyle = white;
+      ctx.fillText(endTitle, 640, 364);
+    });
+    group(ease((t - 5.65) / 0.8), () => {
+      label("DATATHON    /    MACHINE LEARNING ENGINEERING", 640, 430, 21, green, 700, "center");
+      const span = 166 * ease((t - 5.7) / 1.3);
+      box(640 - span, 461, span * 2, 3, gold);
+      label("github.com/primodeckers/datathon-five-phase", 640, 511, 23, dim, 500, "center");
+    });
   });
-  group(2 * answer - 1, () => {
-    for (let k = 0; k < 307; k++)
-      dot(
-        113 + (k % 23) * 22,
-        214 + Math.floor(k / 23) * 23,
-        5.3,
-        k < 45 ? green : k < 223 ? gold : "#527299",
-      );
-    label("+178", 730, 340, 110, gold, 750);
-    label("O que chegou no campo texto?", 731, 405, 29, white, 600);
-    label("Descrição ou número de protocolo?", 731, 449, 22, dim);
+  group(ease((t - 9.05) / 0.95), () => {
+    ctx.fillStyle = "#050b14";
+    ctx.fillRect(0, 0, 1280, 720);
   });
 }
 const scenes = [mystery, choices, split, compare, api, cable, guards, protocols, drift, last];

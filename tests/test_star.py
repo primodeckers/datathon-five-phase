@@ -45,6 +45,16 @@ def test_directors_script_matches_the_forty_lines():
     assert rows == [line for scene in scenes for line in scene["lines"]]
 
 
+def test_closing_uses_last_ten_seconds_of_the_same_preview():
+    from scripts.gerar_previa import build
+
+    html = build()
+    assert "Final · 4:50" in html
+    assert "closing(sec - 290)" in html
+    assert "seek(290)" in html
+    assert 'const endTitle = "Copiloto de suporte"' in html
+
+
 def test_preview_contains_only_local_drawings_and_optional_sound(tmp_path):
     from scripts.gerar_previa import build
 
