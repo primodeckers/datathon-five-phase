@@ -1,3 +1,5 @@
+from unittest.mock import Mock
+
 import joblib
 import pytest
 from fastapi.testclient import TestClient
@@ -81,3 +83,26 @@ def test_process_survives_unavailable_model(monkeypatch, tmp_path, corrupted):
 @pytest.mark.parametrize("text", ["x", "x" * 1000])
 def test_chat_low_confidence(client, text):
     assert client.post("/chat", json={"texto": text}).json()["status"] == "encaminhado"
+
+
+@pytest.mark.parametrize(
+    ("body", "reason"),
+    [
+        ({}, "obrigatório"),
+        ({"texto": False}, "string"),
+        ({"texto": "\u200b"}, "vazio"),
+        ({"texto": " " * 1000 + "x"}, "1.000"),
+        ({"texto": "x", "segredo": "não publicar"}, "somente"),
+    ],
+)
+def test_invalid_request_stops_before_processing(client, route, body, reason):
+    app.state.bundle["pipeline"] = Mock()
+    app.state.index = Mock()
+    app.state.provider = Mock()
+    response = client.post(route, json=body)
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert "texto" in detail and reason in detail and "segredo" not in detail
+    app.state.bundle["pipeline"].predict_proba.assert_not_called()
+    app.state.index.search.assert_not_called()
+    app.state.provider.assert_not_called()

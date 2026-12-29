@@ -1,5 +1,6 @@
 import logging
 import os
+import unicodedata
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -36,7 +37,7 @@ class Chamado(BaseModel):
     @classmethod
     def normalizar(cls, value: str) -> str:
         text = clean_text(value)
-        if not text:
+        if not any(not unicodedata.category(c).startswith("C") and not c.isspace() for c in text):
             raise ValueError("Texto vazio")
         return text
 
@@ -77,12 +78,17 @@ app = FastAPI(title="Copiloto de suporte", lifespan=lifespan)
 
 @app.exception_handler(RequestValidationError)
 async def invalid_request(request: Request, exc: RequestValidationError):
-    return JSONResponse(
-        status_code=422,
-        content={
-            "detail": "Envie somente o campo texto com 1 a 1000 caracteres e conteúdo não vazio."
-        },
-    )
+    # As mensagens do validador podem incluir o corpo ou nomes enviados pelo cliente.
+    reasons = {
+        "missing": "O campo texto é obrigatório.",
+        "string_type": "O campo texto deve ser uma string.",
+        "string_too_long": "O campo texto aceita até 1.000 caracteres.",
+        "string_too_short": "O campo texto não pode ser vazio.",
+        "value_error": "O campo texto não pode ser vazio.",
+        "extra_forbidden": "Envie somente o campo texto.",
+    }
+    reason = reasons.get(exc.errors()[0]["type"], "Envie um JSON válido com o campo texto.")
+    return JSONResponse(status_code=422, content={"detail": reason})
 
 
 def classify(text: str, bundle: dict) -> Triagem:
