@@ -2,14 +2,16 @@
 
 import argparse
 import csv
+import os
 from collections import Counter
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import patch
 
+from dotenv import load_dotenv
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.provider import PROMPT_VERSION
+from app.provider import PROMPT_VERSION, configured
 from app.text import clean_text, mask
 
 
@@ -56,10 +58,9 @@ def evaluate(group):
                 hits = state.index.search(clean_text(case["texto"]))
                 top = [c.pagina for c, _ in hits]
                 counts["hit@3"] += bool(expected_pages(case).intersection(top))
-            state.provider = Mock(wraps=provider)
-            res = client.post("/chat", json={"texto": case["texto"]})
-            calls = state.provider.call_count
-            state.provider = provider
+            with patch.object(state, "provider", wraps=provider) as spy:
+                res = client.post("/chat", json={"texto": case["texto"]})
+                calls = spy.call_count
             counts["chamadas"] += calls
             answer = (
                 res.json()
@@ -72,6 +73,7 @@ def evaluate(group):
                 stage = "ok"
             elif res.status_code != 200:
                 stage = "serviço"
+                counts["erros_servico"] += 1
             elif "encaminhado" in (case["status"], answer["status"]):
                 stage = "triagem"
             elif "bloqueado" in (case["status"], answer["status"]):
@@ -83,7 +85,23 @@ def evaluate(group):
     return counts
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("group", choices=["dev", "final", "reserva", "reset"])
+    parser.add_argument("--provider", choices=["ollama", "gemini"])
+    parser.add_argument("--model")
+    args = parser.parse_args(argv)
+    if bool(args.provider) != bool(args.model):
+        parser.error("Use --provider e --model juntos.")
+    load_dotenv(".env")
+    if args.provider:
+        os.environ.update(LLM_PROVIDER=args.provider, LLM_MODEL=args.model)
+    if configured() is None:
+        parser.error("Confira provedor, modelo e, para o Gemini, GEMINI_API_KEY no .env.")
+    result = evaluate(args.group)
+    if result["erros_servico"]:
+        raise SystemExit("Falha ao consultar o serviço. Verifique o modelo, o acesso e a cota.")
+
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("group", choices=["dev", "final"])
-    evaluate(parser.parse_args().group)
+    main()
