@@ -27,7 +27,7 @@ Os 944 IDs são distintos, mas há mensagens equivalentes dentro e entre conjunt
 
 ## <img src="visual/testes.svg" width="23" alt=""> O que a base consegue medir
 
-O alvo é a intenção da conversa inteira e uma saudação inicial pode trazer sinal insuficiente. Dos 88 exemplos técnicos no treino original, apenas dez são de telecomunicações. O teste dessa base mede triagem geral. Para o caso específico de roteadores, avaliar também perguntas independentes, inclusive frases curtas sem vocabulário típico de atendimento.
+O alvo é a intenção da conversa inteira e uma saudação inicial pode trazer sinal insuficiente. Dos 88 exemplos técnicos no treino original, apenas dez são de telecomunicações. O teste dessa base mede triagem geral. Na [avaliação do roteador](../reports/validacao.md#auditoria), a triagem encaminhou uma dúvida sobre a rede de convidados mesmo com a resposta no guia.
 
 ## <img src="visual/resultado.svg" width="23" alt=""> Ajuste para perguntas sobre roteadores
 
@@ -37,9 +37,9 @@ O modelo inicial confundiu uma pergunta sobre reinício com elogio. Acrescentamo
 
 A única fonte de orientação é o [Guia do Usuário do TP-Link Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf), edição em português de 2023, REV1.0.0, documento 1910013387. O [suporte da TP-Link](https://www.tp-link.com/br/support/download/archer-ax12/v1/) identifica a versão de hardware. Confira o modelo e a versão na etiqueta antes de aplicar qualquer procedimento.
 
-As referências contam a partir da capa. A página 12 do PDF, por exemplo, traz o número 9 no rodapé. Das 113 páginas, o [extrator](../app/manual.py) examina os capítulos e a seção de perguntas frequentes entre as páginas 7 e 104. Exclui aberturas e páginas sem conteúdo de suporte. Os números originais permanecem nos trechos. Imagens e telas sem texto extraível ficam fora da busca.
+As referências contam a partir da capa. A página 12 do PDF, por exemplo, traz o número 9 no rodapé. Das 113 páginas, o [carregador PyPDFLoader do LangChain](../app/manual.py) lê o texto página a página. O filtro de suporte examina os capítulos e a seção de perguntas frequentes entre as páginas 7 e 104. Exclui aberturas e páginas sem conteúdo de suporte. Os números originais permanecem nos trechos. Imagens e telas sem texto extraível ficam fora da busca.
 
-Separamos [15 exemplos de desenvolvimento](../tests/cases/dev.csv) e [25 casos finais](../tests/cases/final.csv). Os casos têm perguntas autorais, decisão esperada, página e um fato verificável quando há resposta. Não entram no treino. As perguntas usam vocabulário próximo ao dos exemplos de domínio, o que limita a interpretação dos [resultados](../reports/validacao.md).
+Os 62 casos estão separados em [15 exemplos de desenvolvimento](../tests/cases/dev.csv), [25 casos finais](../tests/cases/final.csv), [duas reformulações sobre Reset](../tests/cases/reset.csv) e [20 perguntas de reserva](../tests/cases/reserva.csv). As duas reformulações reproduzem falhas conhecidas. A reserva foi registrada antes da revisão da busca. Os casos têm perguntas autorais, decisão esperada, página e um fato verificável quando há resposta. Não entram no treino. As perguntas usam vocabulário próximo ao dos exemplos de domínio, o que limita a interpretação dos [resultados](../reports/validacao.md).
 
 ## <img src="visual/resultado.svg" width="23" alt=""> Amostragem para medir drift
 
