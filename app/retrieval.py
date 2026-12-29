@@ -28,9 +28,23 @@ def topics(text: str) -> set[str]:
     }
 
 
+def physical_reset(terms: set[str]) -> bool:
+    hardware = {"botao", "aperta", "aperto", "pressi", "segura"}
+    return (
+        "reset" in terms
+        and bool(terms & hardware)
+        and bool(terms & {"tempo", "segund", "fabric", "restau", "redefi"})
+    )
+
+
 def search_text(question: str) -> str:
     """Desambiguar perguntas curtas apenas para o encoder local."""
     terms = topics(question)
+    if physical_reset(terms):
+        return (
+            f"{question} Botão WPS/Reset. Pressione e segure o botão por segundos "
+            "para redefinir o roteador para as configurações de fábrica."
+        )
     if terms == {"reinic"}:
         return f"{question} Reiniciar o modem e o roteador."
     if terms == {"alter", "senha"} and re.search(r"wi-?fi|sem fio", question, re.I):
@@ -52,6 +66,9 @@ def rerank(question: str, hits: list[tuple[Chunk, float]]) -> list[tuple[Chunk, 
 def eligible(question: str, hits: list[tuple[Chunk, float]]) -> list[Chunk]:
     intent = topics(question)
     candidates = [c for c, score in hits if score >= MIN_SCORE and intent & topics(c.text)]
+    if physical_reset(intent):
+        # O comando RESTORE do painel não descreve o tempo de pressão do botão.
+        return [c for c in candidates if {"botao", "reset", "segund"} <= topics(c.text)][:1]
     if not candidates:
         return []
     # Se o primeiro trecho cobre menos da metade dos termos, oferecer uma alternativa.

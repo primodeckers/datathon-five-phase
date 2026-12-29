@@ -44,3 +44,20 @@ def test_only_short_unambiguous_queries_are_expanded():
     assert "SSID" in search_text("Quero trocar a senha do Wi-Fi")
     for q in ["Agendar reinício do roteador", "Mudar a senha do painel", "Reset de fábrica"]:
         assert search_text(q) == q
+
+
+def test_reset_requires_evidence_about_the_physical_button():
+    q = "Por quantos segundos devo segurar o botão de reset do roteador?"
+    expanded = search_text(q)
+    assert "WPS/Reset" in expanded and "6" not in expanded
+    panel = Chunk("v", 83, "Clique em RESTORE para restaurar as configurações de fábrica.", "a")
+    button = Chunk("v", 9, "Botão WPS/Reset. Pressione por alguns segundos.", "b")
+    assert eligible(q, [(panel, 0.96), (button, 0.91)]) == [button]
+    assert not eligible(q, [(panel, 0.96), (button, 0.87)])
+    for other in [
+        "Como reiniciar o roteador?",
+        "Como usar o botão WPS?",
+        "Reset de fábrica no painel",
+        "Quanto tempo demora o reset da senha?",
+    ]:
+        assert "WPS/Reset" not in search_text(other)

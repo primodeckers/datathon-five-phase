@@ -37,5 +37,8 @@ def test_distinguishes_immediate_and_scheduled_reboot():
         ("como reiniciar o roteador?", {99, 101}),
         ("como agendar o reinício do roteador?", {94}),
         ("como trocar a senha do wi-fi?", {35}),
+        ("por quanto tempo eu aperto o botão reset para restaurar o roteador?", {9}),
+        ("por quantos segundos devo segurar o botão de reset do roteador?", {9}),
+        ("como faço para restaurar as configurações de fábrica do roteador?", {83}),
     ]:
         assert eligible(question, index.search(question))[0].pagina in expected
