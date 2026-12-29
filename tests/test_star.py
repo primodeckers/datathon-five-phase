@@ -17,6 +17,10 @@ def test_storyboard_covers_five_minutes():
     for scene, end in zip(scenes, starts[1:], strict=True):
         assert 4 <= (end - scene["start"]) / len(scene["lines"]) <= 10
         assert scene["title"] and all(scene["lines"])
+        assert len(scene["lines"]) == len(scene["cues"])
+        assert scene["cues"][0] == 0
+        assert scene["cues"] == sorted(set(scene["cues"]))
+        assert scene["cues"][-1] < end - scene["start"]
 
 
 def test_story_uses_reported_drift_counts():
