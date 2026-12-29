@@ -16,6 +16,7 @@ from app.context import Blocked, generate
 from app.embeddings import Encoder
 from app.guards import unsafe
 from app.index import Index
+from app.observability import observe
 from app.provider import TimedOut, Unavailable, configured
 from app.retrieval import eligible
 from app.text import clean_text
@@ -74,6 +75,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Copiloto de suporte", lifespan=lifespan)
+app.middleware("http")(observe)
 
 
 @app.exception_handler(RequestValidationError)
@@ -142,7 +144,12 @@ def triagem(chamado: Chamado, request: Request) -> Triagem:
 
 @app.post("/chat", summary="Consultar o manual do roteador")
 def chat(chamado: Chamado, request: Request) -> Chat:
-    text = chamado.texto
+    answer = answer_chat(chamado.texto, request)
+    request.state.decision = answer.status
+    return answer
+
+
+def answer_chat(text: str, request: Request) -> Chat:
     if unsafe(text):
         return stop("bloqueado")
     result = classify(text, get_bundle(request))
