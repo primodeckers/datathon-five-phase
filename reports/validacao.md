@@ -1,6 +1,6 @@
 [Copiloto de suporte](../README.md)　/　Validação
 
-# <img src="../docs/visual/resultado.svg" width="30" alt=""> Resultados da triagem e do chat
+# <img src="../docs/visual/resultado.svg" width="30" alt=""> Resultados da triagem, do chat e do monitoramento
 
 [Base de dados](../docs/dados.md)　·　[Plano de testes](../docs/testes.md)　·　[Reprodução](../docs/reproducao.md)
 
@@ -122,4 +122,40 @@ Nos testes por HTTP, “Como reiniciar o roteador?” inicialmente retornou o ag
 
 T04 verifica os limites nos dois POSTs. T05–T07 cobrem roteamento, integridade do documento e recuperação. T08–T10 verificam bloqueios, referências inválidas, mascaramento no cliente simulado e respostas 503 e 504 sem interromper a triagem.
 
-**Próximo ensaio** — comparar um lote de controle com uma cópia degradada e inspecionar o relatório de drift.
+## <img src="../docs/visual/resultado.svg" width="23" alt=""> T11 · Quando o protocolo substitui a descrição
+
+[Baixar o HTML do Evidently](https://github.com/primodeckers/datathon-five-phase/raw/main/reports/drift.html)　·　[Conferir os valores de p](drift.json)　·　[Repetir o ensaio](../docs/reproducao.md)
+
+O controle ficou **sem alerta**. Ao substituir 215 descrições por códigos de quatro dígitos, a triagem passou a classificar **223 dos 307 chamados** como suporte técnico. No controle, eram 45. Os quatro sinais monitorados mudaram em relação à referência.
+
+A divisão estratificada com semente 42 separou os 613 exemplos de treino em dois lotes sem sobreposição. A simulação alterou uma cópia do controle e manteve 92 descrições intactas. Os 125 exemplos de validação e os 126 de teste ficaram fora das comparações.
+
+| Medida | Referência · 306 | Controle · 307 | Simulação · 307 | p do controle | p da simulação |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Caracteres por mensagem | 86,91 | 87,93 | 28,62 | 0,2021 | 5,42 × 10⁻⁷³ |
+| Palavras por mensagem | 17,20 | 17,46 | 5,88 | 0,2721 | 5,42 × 10⁻⁷³ |
+| Fração média de dígitos | 0,09% | 0,05% | 70,05% | 0,99999 | 5,42 × 10⁻⁷³ |
+| Previsões de suporte técnico | 44 (14,38%) | 45 (14,66%) | 223 (72,64%) | 0,999999 | 7,67 × 10⁻¹⁷⁸ |
+
+O Evidently 0.7.23 comparou cada lote com a mesma referência. O teste de Kolmogorov–Smirnov considera a distribuição de cada atributo numérico. As médias ajudam a interpretar a direção da mudança. O qui-quadrado compara as nove categorias previstas. A tabela destaca a que mais cresceu. Cada coluna sinaliza mudança se p < 0,05 e o alerta global exige pelo menos duas das quatro colunas.
+
+### O que investigar
+
+Nenhum dos 215 códigos ativou um termo do vocabulário TF-IDF. Com o vetor zerado, a regressão logística usa apenas os interceptos. Todos os códigos receberam `suporte_tecnico` com confiança de aproximadamente 0,246, acima do limiar de 0,20 da triagem.
+
+Se isso acontecer no atendimento, confira primeiro se o sistema de origem enviou o protocolo no campo `texto`. Depois de corrigir o envio, compare outro lote. Também vale acompanhar a proporção de vetores zerados e avaliar um pedido de esclarecimento antes de encaminhar entradas sem descrição.
+
+> [!CAUTION]
+> O ensaio mostra que o monitor detecta uma alteração deliberada nos dados sintéticos. Os códigos não têm uma intenção conhecida. Para medir perda de acurácia em produção, seria preciso revisar uma amostra de chamados reais e comparar as previsões com as categorias corretas.
+
+### Conferência da publicação
+
+O HTML abriu sem rede em janela larga e em tela de celular simulada. Conferimos os gráficos e os dados incorporados ao arquivo. A busca pelos textos e identificadores dos 864 exemplos preparados não encontrou correspondências.
+
+Em um clone isolado de `426066d`, repetimos a instalação, o preparo dos dados, o treino e o relatório com a semente 42. As contagens e as decisões coincidiram. O novo treino recebeu outro ID no MLflow. O valor de p do qui-quadrado na simulação variou cerca de 6 × 10⁻¹⁴ em termos relativos. O [teste de reprodução](../tests/test_drift.py) aceita até 10⁻¹⁰ de diferença relativa entre instalações e exige igualdade entre repetições no mesmo processo.
+
+### Verificações acumuladas · T01 a T11
+
+No Windows, em `b59cdeb`, passaram **192 testes sem acesso externo, 6 de integração e 1 ensaio com o Gemma 3 local**. A bateria repetiu as 25 decisões esperadas com as dez páginas corretas. O Ruff aprovou código e formatação, e o `uv pip check` confirmou a compatibilidade dos 160 pacotes. A importação do Evidently emitiu avisos de depreciação nas dependências. A atualização dessas bibliotecas deve repetir T11.
+
+Nas chamadas HTTP a `/triagem` e `/chat`, conferimos o identificador de resposta e o evento registrado pelo servidor. Os testes cobrem também as recusas com status 422 e verificam se o texto e os parâmetros da URL ficam fora dos eventos.
