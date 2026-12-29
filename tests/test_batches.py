@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from scripts.batches import batches
+from scripts.batches import batches, degrade
 
 
 def training(directory, texts):
@@ -28,3 +28,16 @@ def test_reject_normalized_overlap(tmp_path):
     training(tmp_path, ["Reinicie", "reinicie!"])
     with pytest.raises(ValueError, match="repetidos"):
         batches(42, tmp_path)
+
+
+def test_degradation_is_reproducible_and_paired():
+    control = [f"chamado {i}" for i in range(307)]
+    original = control.copy()
+    result = degrade(control, 42)
+    assert control == original
+    assert result == degrade(control, 42) and result != degrade(control, 43)
+    changed = [v for before, v in zip(control, result, strict=True) if v != before]
+    assert len(changed) == 215 and all(v.isdigit() and len(v) == 4 for v in changed)
+    assert degrade(control, 42, 0) == control
+    with pytest.raises(ValueError):
+        degrade(control, 42, 1.1)
