@@ -33,7 +33,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/visual/tags/governanca.svg" alt="Governança prevista · LGPD">
+  <img src="docs/visual/tags/governanca.svg" alt="Privacidade · Mascaramento + LGPD">
+</p>
+
+<p align="center">
   <img src="docs/visual/tags/infra.svg" alt="AWS prevista · ALB + ECS Fargate + ECR + S3 + CloudWatch">
 </p>
 
@@ -44,6 +47,7 @@
   <a href="docs/dados.md">Dados</a> •
   <a href="reports/drift.html">Drift</a> •
   <a href="#nuvem">AWS</a> •
+  <a href="#privacidade">LGPD</a> •
   <a href="docs/testes.md">Testes</a> •
   <a href="reports/validacao.md">Resultados</a> •
   <a href="docs/reproducao.md">Reprodução</a>
@@ -204,6 +208,26 @@ Hoje o contêiner roda localmente com o Ollama. Para atender várias equipes, a 
 
 Para acompanhar drift fora do horário de pico, uma tarefa agendada compararia os quatro atributos de uma janela recente com a referência. Isso exigiria uma coleta separada desses sinais, com retenção definida. Os eventos atuais guardam a decisão e a duração, sem os atributos do texto. O ensaio de hoje usa o treino sintético.
 
+<a id="privacidade"></a>
+
+## <img src="docs/visual/fluxo.svg" width="23" alt=""> Privacidade antes da chamada ao modelo
+
+Se alguém escrever “Meu e-mail é cliente@example.org. Qual cabo liga o modem à porta WAN?”, o endereço será substituído por `[dado]` antes da triagem. O [teste T09](tests/test_context.py) captura o conteúdo enviado a um provedor simulado e confere o mascaramento na pergunta e nos trechos do manual.
+
+| Ponto de controle | O que acontece hoje |
+| --- | --- |
+| Entrada | A API recebe o corpo original em memória. Aceita somente `texto`, normaliza a escrita e mascara padrões de CPF, telefone e e-mail. Erros 422 não repetem o valor enviado. |
+| Decisão local | `/triagem` usa apenas o classificador. Em `/chat`, as [regras de bloqueio](app/guards.py) procuram credenciais e instruções suspeitas. O chat encerra o atendimento antes da geração se bloquear o pedido, encaminhá-lo ou não encontrar evidência. |
+| Geração | O [cliente](app/provider.py) envia instruções fixas, pergunta tratada e até dois trechos filtrados com seus IDs. O Ollama roda no computador local. Se alguém configurar o Gemini, esse conteúdo sai do ambiente pela API externa. Não há troca automática de provedor. |
+| Resposta e registros | A aplicação valida a citação e a resposta. O evento da API inclui identificador aleatório, rota, duração, status, decisão e versão, sem pergunta ou resposta. A API não mantém histórico de conversas. A retenção de logs do Docker e do provedor depende da configuração de cada serviço. |
+
+> [!WARNING]
+> Use apenas exemplos fictícios. Nomes, endereços, dados de saúde e informações por extenso podem passar pelos filtros. O mascaramento reduz a exposição e não garante anonimização nem conformidade integral com a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).
+
+**Antes de atender clientes reais**, a equipe responsável precisaria definir finalidade, base legal, prazos de retenção e descarte, acesso aos registros e atendimento aos titulares. Também precisaria avaliar o contrato, a retenção e eventuais transferências internacionais do provedor. Em caso de dúvida sobre conteúdo sensível, a proposta é interromper o envio externo e encaminhar o pedido para revisão humana.
+
+Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html). A identidade de execução teria acesso ao segredo necessário e a tarefa de preparo leria somente os objetos autorizados no S3. A equipe de operação consultaria eventos com acesso restrito e prazo de exclusão configurado.
+
 ## <img src="docs/visual/guia.svg" width="23" alt=""> Guia de leitura
 
 | Para consultar | Documento |
@@ -215,4 +239,4 @@ Para acompanhar drift fora do horário de pico, uma tarefa agendada compararia o
 | Ambiente, comandos e verificação em clone limpo | [Reprodutibilidade](docs/reproducao.md) |
 | Commits pequenos e push ao final de cada etapa | [Fluxo de trabalho](AGENTS.md) |
 
-O [roteiro de entrega](docs/roteiro.md) detalha os próximos passos para o empacotamento com Docker, a proposta de nuvem, a proteção de dados e o vídeo de cinco minutos.
+O [roteiro de entrega](docs/roteiro.md) reúne a conferência final e a sequência da demonstração de cinco minutos.

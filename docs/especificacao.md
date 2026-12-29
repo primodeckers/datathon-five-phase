@@ -103,6 +103,8 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 
 ### O que sai da API
 
+A [análise de privacidade](../README.md#privacidade) separa controles locais de decisões de governança para uso com clientes reais. O [T09](../tests/test_context.py) inspeciona exatamente o que chega ao gerador simulado.
+
 O filtro procura tentativas de mudar instruções e padrões de credenciais. Antes da geração, a aplicação substitui e-mail, CPF e telefone por `[dado]`. O provedor recebe a pergunta tratada e o ID e o texto de até dois trechos, além das instruções fixas. A aplicação rejeita respostas com padrões de dados pessoais ou instruções bloqueadas.
 
 > [!WARNING]
