@@ -59,7 +59,7 @@ O fluxo termina cedo se a pergunta violar uma regra de segurança, se exigir ate
 
 As quatro rotas estão disponíveis no [Swagger local](http://127.0.0.1:8000/docs). A prontidão verifica a configuração do gerador sem testar a conexão ou consumir uma chamada.
 
-Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como reconectar?"}`. Usar Pydantic com string estrita, limite bruto de 1.000 caracteres, pelo menos um caractere após remover espaços externos e rejeição de campos extras. O cliente não pode escolher a categoria, substituir o prompt ou fornecer o caminho do PDF.
+Ambos os POSTs aceitam JSON como `{"texto":"Meu roteador perdeu a conexão. Como reconectar?"}`. O Pydantic exige uma string com até 1.000 caracteres antes da limpeza e rejeita campos extras. O valor normalizado deve conter algo além de espaços e caracteres de controle ou formatação. O cliente não pode escolher a categoria, substituir o prompt ou fornecer o caminho do PDF.
 
 | Rota | Comportamento verificável |
 | --- | --- |
@@ -108,13 +108,30 @@ O filtro procura tentativas de mudar instruções e padrões de credenciais. Ant
 > [!WARNING]
 > As regras podem deixar passar nomes, dados escritos por extenso ou instruções disfarçadas. Use apenas dados fictícios. A conferência literal evita passos inventados, mas uma frase verdadeira ainda pode ser inadequada à pergunta.
 
-O serviço não grava o corpo das perguntas e respostas. A medição de duração e decisão por requisição está prevista na etapa 3.
+## <img src="visual/terminal.svg" width="23" alt=""> Eventos de atendimento
+
+O [middleware](../app/observability.py) atribui um UUID aleatório a cada POST de triagem e de chat. O cabeçalho `X-Request-ID` permite localizar o evento correspondente, inclusive em rejeições 422. A duração vai da entrada na aplicação até a resposta estar disponível, antes da transferência do corpo.
+
+| Campo do evento | Conteúdo |
+| --- | --- |
+| `id` e `rota` | Identificador criado pelo servidor e caminho sem parâmetros |
+| `http` e `decisao` | Código HTTP e resultado do chat, `classificado`, `invalido`, `indisponivel`, `tempo_esgotado` ou `erro` |
+| `modelo_versao` | Execução do classificador carregado ou `null` se ausente |
+| `duracao_ms` | Duração medida com relógio monotônico em milissegundos |
+
+O evento não inclui o texto, a resposta, cabeçalhos ou detalhes de exceções. O comando do README desativa o log de acesso do Uvicorn para que a URL completa não seja registrada em paralelo. O relatório de drift é calculado em lote com dados sintéticos e não lê esses eventos.
 
 
 ---
 
 ## <img src="visual/resultado.svg" width="23" alt=""> Drift e desenho de nuvem
 
-**Drift.** Extrair comprimento do texto, número de palavras, fração de dígitos e categoria prevista. Comparar no Evidently uma referência com um controle independente e com uma cópia degradada do controle. Simular mensagens curtas e códigos numéricos em uma fração declarada do lote. Mostrar a mudança das distribuições e explicar o que investigar. Uma mudança de distribuição isolada não comprova perda de acurácia.
+<p align="center">
+  <img src="visual/drift.svg" width="100%" alt="A referência é comparada primeiro ao controle e depois à cópia com 215 códigos curtos. As quatro colunas mudam na simulação.">
+</p>
+
+O [experimento](../scripts/drift.py) calcula os [quatro sinais](dados.md) localmente. O [Evidently](https://docs.evidentlyai.com/metrics/preset_data_drift) compara cada cenário com a referência. Fixamos Kolmogorov–Smirnov para os três sinais numéricos e qui-quadrado para as categorias previstas. Cada teste sinaliza mudança com p abaixo de 0,05. O alerta global exige pelo menos duas das quatro colunas.
+
+Os limiares servem para esta demonstração. Os indicadores se relacionam entre si e as contagens têm valores repetidos. Consulte a [análise do controle e da simulação](../reports/validacao.md) antes de interpretar um alerta como mudança de qualidade.
 
 **Nuvem proposta.** Desenhar no README um balanceador na AWS, réplicas da API em ECS Fargate e artefatos versionados no S3. Carregar modelo e índice por réplica antes de aceitar tráfego. Prever escala por carga, limites de chamadas externas, Secrets Manager, permissões mínimas, métricas sem conteúdo e retorno à imagem e aos artefatos anteriores. Explicar o custo de memória por réplica e onde executar a análise de drift em lote.

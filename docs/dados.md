@@ -1,4 +1,4 @@
-[Copiloto de suporte](../README.md)　/　Etapa 1  ·  Triagem
+[Copiloto de suporte](../README.md)　/　Triagem e monitoramento
 
 # <img src="visual/dados.svg" width="30" alt=""> Dados de atendimento
 
@@ -40,3 +40,14 @@ A única fonte de orientação é o [Guia do Usuário do TP-Link Archer AX12 V1]
 As referências contam a partir da capa. A página 12 do PDF, por exemplo, traz o número 9 no rodapé. Das 113 páginas, o [extrator](../app/manual.py) examina os capítulos e a seção de perguntas frequentes entre as páginas 7 e 104. Exclui aberturas e páginas sem conteúdo de suporte. Os números originais permanecem nos trechos. Imagens e telas sem texto extraível ficam fora da busca.
 
 Separamos [15 exemplos de desenvolvimento](../tests/cases/dev.csv) e [25 casos finais](../tests/cases/final.csv). Os casos têm perguntas autorais, decisão esperada, página e um fato verificável quando há resposta. Não entram no treino. As perguntas usam vocabulário próximo ao dos exemplos de domínio, o que limita a interpretação dos [resultados](../reports/validacao.md).
+
+## <img src="visual/resultado.svg" width="23" alt=""> Amostragem para medir drift
+
+O [simulador](../scripts/batches.py) lê apenas o treino preparado, com os 583 chamados públicos e os 30 exemplos autorais. A semente 42 e a estratificação pela intenção original separam 306 registros de referência e 307 de controle. A verificação de grupos impede que mensagens equivalentes apareçam nos dois lotes. Os 125 casos de validação e os 126 de teste do classificador ficam fora dessa simulação.
+
+Para isolar o efeito da degradação, copiamos o controle e trocamos 215 mensagens por códigos de quatro dígitos. As outras 92 mantêm a posição e o conteúdo. Comparar os dois cenários com a mesma referência ajuda a distinguir o efeito da troca da variação entre amostras.
+
+O [extrator de sinais](../scripts/signals.py) aplica a limpeza da triagem. Conta caracteres, incluindo espaços internos, separa palavras por espaços e divide a quantidade de dígitos pelo comprimento de cada texto. A quarta coluna é a categoria prevista pelo classificador local. Os rótulos usados para estratificar os lotes ficam fora do relatório.
+
+> [!NOTE]
+> A referência vem do próprio treino. Este ensaio mede a reação a uma alteração conhecida. Para acompanhar tráfego real, seria preciso estabelecer uma referência operacional e avaliar os alertas ao longo do tempo.
