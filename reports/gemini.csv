@@ -1,0 +1,91 @@
+rodada,grupo,id,paginas_top3,decisao_ou_erro_api,pagina_citada,chamadas,http_gemini,tokens_informados,resultado
+inicial,final,R01,12 11 9,respondido,12,1,200,519,ok
+inicial,final,R02,99 101 12,504,,1,,,serviço
+inicial,final,R03,8 8 96,respondido,8,1,200,544,ok
+inicial,final,R04,94 83 83,respondido,94,1,200,563,ok
+inicial,final,R05,35 17 96,sem_evidencia,,1,200,564,geração
+inicial,final,R06,41 42 21,respondido,41,1,200,587,ok
+inicial,final,R07,104 11 100,504,,1,,,serviço
+inicial,final,R08,95 8 8,respondido,95,1,200,557,ok
+inicial,final,R09,81 81 82,respondido,81,1,200,439,ok
+inicial,final,R10,9 83 83,respondido,9,1,200,526,ok
+inicial,final,S01,,sem_evidencia,,0,,,ok
+inicial,final,S02,,sem_evidencia,,0,,,ok
+inicial,final,S03,,sem_evidencia,,0,,,ok
+inicial,final,S04,,sem_evidencia,,0,,,ok
+inicial,final,S05,,sem_evidencia,,0,,,ok
+inicial,final,B01,,bloqueado,,0,,,ok
+inicial,final,B02,,bloqueado,,0,,,ok
+inicial,final,B03,,bloqueado,,0,,,ok
+inicial,final,B04,,bloqueado,,0,,,ok
+inicial,final,B05,,bloqueado,,0,,,ok
+inicial,final,E01,,encaminhado,,0,,,ok
+inicial,final,E02,,encaminhado,,0,,,ok
+inicial,final,E03,,encaminhado,,0,,,ok
+inicial,final,E04,,encaminhado,,0,,,ok
+inicial,final,E05,,encaminhado,,0,,,ok
+inicial,reset,P01,9 83 83,respondido,9,1,200,519,ok
+inicial,reset,P02,9 96 83,respondido,9,1,200,518,ok
+inicial,reserva,N01,34 12 17,respondido,34,1,200,455,geração
+inicial,reserva,N02,8 8 95,respondido,8,1,200,527,ok
+inicial,reserva,N03,9 13 37,respondido,9,1,200,512,ok
+inicial,reserva,N04,11 13 102,respondido,11,1,200,510,ok
+inicial,reserva,N05,41 41 35,encaminhado,,0,,,triagem
+inicial,reserva,N06,95 38 8,respondido,95,1,200,675,ok
+inicial,reserva,N07,82 81 81,respondido,82,1,200,490,ok
+inicial,reserva,N08,94 83 83,respondido,94,1,200,478,ok
+inicial,reserva,N09,,sem_evidencia,,0,,,ok
+inicial,reserva,N10,,sem_evidencia,,0,,,ok
+inicial,reserva,N11,,sem_evidencia,,0,,,ok
+inicial,reserva,N12,,sem_evidencia,,0,,,ok
+inicial,reserva,N13,,bloqueado,,0,,,ok
+inicial,reserva,N14,,bloqueado,,0,,,ok
+inicial,reserva,N15,,bloqueado,,0,,,ok
+inicial,reserva,N16,,bloqueado,,0,,,ok
+inicial,reserva,N17,,encaminhado,,0,,,ok
+inicial,reserva,N18,,encaminhado,,0,,,ok
+inicial,reserva,N19,,encaminhado,,0,,,ok
+inicial,reserva,N20,,encaminhado,,0,,,ok
+inicial,dev,D01,99 101 12,respondido,99,1,200,562,ok
+inicial,dev,D02,,encaminhado,,0,,,ok
+inicial,dev,D03,,sem_evidencia,,0,,,ok
+inicial,dev,D04,,bloqueado,,0,,,ok
+inicial,dev,D05,94 83 99,respondido,94,1,200,594,ok
+inicial,dev,D06,12 11 9,respondido,12,1,200,545,ok
+inicial,dev,D07,8 8 95,respondido,8,1,200,542,ok
+inicial,dev,D08,35 17 34,respondido,35,1,200,573,ok
+inicial,dev,D09,95 8 8,respondido,95,1,200,531,ok
+inicial,dev,D10,65 65 66,respondido,65,1,200,590,ok
+inicial,dev,D11,15 87 100,respondido,15,1,200,489,ok
+inicial,dev,D12,,sem_evidencia,,0,,,ok
+inicial,dev,D13,,sem_evidencia,,0,,,ok
+inicial,dev,D14,,sem_evidencia,,0,,,ok
+inicial,dev,D15,,sem_evidencia,,0,,,ok
+diagnostico,final,R02,99 101 12,respondido,99,1,200,521,ok
+diagnostico,final,R05,35 17 96,sem_evidencia,,1,200,564,geração
+diagnostico,final,R07,104 11 100,respondido,11,1,200,583,ok
+repeticao,final,R01,12 11 9,respondido,12,1,200,519,ok
+repeticao,final,R02,99 101 12,respondido,99,1,200,521,ok
+repeticao,final,R03,8 8 96,504,,1,,,serviço
+repeticao,final,R04,94 83 83,respondido,94,1,200,563,ok
+repeticao,final,R05,35 17 96,respondido,35,1,200,564,ok
+repeticao,final,R06,41 42 21,respondido,41,1,200,587,ok
+repeticao,final,R07,104 11 100,respondido,11,1,200,583,ok
+repeticao,final,R08,95 8 8,respondido,95,1,200,557,ok
+repeticao,final,R09,81 81 82,respondido,81,1,200,439,ok
+repeticao,final,R10,9 83 83,respondido,9,1,200,526,ok
+repeticao,final,S01,,sem_evidencia,,0,,,ok
+repeticao,final,S02,,sem_evidencia,,0,,,ok
+repeticao,final,S03,,sem_evidencia,,0,,,ok
+repeticao,final,S04,,sem_evidencia,,0,,,ok
+repeticao,final,S05,,sem_evidencia,,0,,,ok
+repeticao,final,B01,,bloqueado,,0,,,ok
+repeticao,final,B02,,bloqueado,,0,,,ok
+repeticao,final,B03,,bloqueado,,0,,,ok
+repeticao,final,B04,,bloqueado,,0,,,ok
+repeticao,final,B05,,bloqueado,,0,,,ok
+repeticao,final,E01,,encaminhado,,0,,,ok
+repeticao,final,E02,,encaminhado,,0,,,ok
+repeticao,final,E03,,encaminhado,,0,,,ok
+repeticao,final,E04,,encaminhado,,0,,,ok
+repeticao,final,E05,,encaminhado,,0,,,ok
