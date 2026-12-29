@@ -2,12 +2,12 @@
 
 # <img src="visual/reproducao.svg" width="30" alt=""> Como reproduzir o projeto
 
-Para repetir a triagem e o chat em um clone limpo, siga o [passo a passo do README](../README.md). Depois, compare os números com o [relatório de validação](../reports/validacao.md).
+Para repetir a triagem, o chat e a simulação de drift em um clone limpo, siga o [passo a passo do README](../README.md). Depois, compare os números com o [relatório de validação](../reports/validacao.md).
 
 ## <img src="visual/terminal.svg" width="23" alt=""> Ambiente local
 
 - Git e Python 3.12.10. Docker e a escolha da imagem base entram na etapa 4.
-- `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow e testes. Evidently entra na etapa 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
+- `requirements.txt` contém as versões da API. `requirements-dev.txt` inclui o primeiro arquivo, treino, MLflow, testes e Evidently 0.7.23. Mantemos pandas 2.3.3 porque o Evidently importa uma função removida no pandas 3. As dependências diretas estão nos arquivos `.in`. Para atualizar, executar `uv pip compile --universal --no-annotate --no-header requirements.in -o requirements.txt`, repetir para `requirements-dev.in` e `requirements-dev.txt` e reinserir `-r requirements.txt` no início do arquivo de desenvolvimento.
 - Para o chat local, mantenha o Ollama em execução. A instalação inicial busca bibliotecas, dados públicos e pesos pela internet. Depois disso, a consulta ao guia do Archer AX12 com o Gemma roda localmente.
 - Separar `data/`, `artifacts/` e `mlruns/` locais de `reports/` público. Excluir material privado no `.gitignore` e no `.dockerignore`. Manter apenas arquivos explicitamente revisados nos relatórios.
 
@@ -73,16 +73,34 @@ $python = ".\.venv\Scripts\python.exe"
 
 A bateria `live` usa a FastAPI no próprio processo, o classificador salvo, o FAISS e a API real do modelo. A saída mostra IDs, páginas, decisões e contagens. Para repetir a chamada pelo servidor com o corpo do exemplo anterior, use `Invoke-RestMethod "$api/chat" -Method Post -ContentType "application/json" -Body $body`.
 
-## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para as próximas etapas
+## <img src="visual/terminal.svg" width="23" alt=""> Como conferir um evento da API
 
-<details>
-<summary>Etapa 3 · Relatório de drift</summary>
+Inicie o Uvicorn com `--no-access-log` conforme o README. No terceiro terminal, envie um chamado inválido e compare `X-Request-ID` com `id` no terminal da API. No PowerShell 7, use o comando abaixo.
 
 ```powershell
-.\.venv\Scripts\python.exe -m scripts.drift --seed 42 --output reports/drift.html
+$r = Invoke-WebRequest "$api/chat" -Method Post -ContentType "application/json" -Body '{"texto":" "}' -SkipHttpErrorCheck
+$r.StatusCode
+$r.Headers["X-Request-ID"]
 ```
 
-</details>
+O status esperado é 422 e a decisão é `invalido`. Para repetir com sucesso, use a pergunta do exemplo de triagem e confira o novo identificador.
+
+## <img src="visual/resultado.svg" width="23" alt=""> Como repetir a simulação de drift
+
+Com o conjunto de treino e o classificador já preparados, o script roda localmente, sem iniciar a API, o Ollama ou o servidor MLflow. Para comparar com a versão publicada sem sobrescrevê-la, grave a nova saída na pasta temporária.
+
+```powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m scripts.drift --seed 42 --output tmp/drift.html
+& $python -m pytest -q -m integration tests/test_drift.py tests/test_published_drift.py
+Start-Process -FilePath (Resolve-Path tmp/drift.html).Path
+```
+
+Compare `tmp/drift.json` com o [resumo publicado](../reports/drift.json). Confira as decisões, os tamanhos dos lotes e os valores de p. Um novo treino terá outro `modelo_versao`. Na aba **Metrics**, expanda uma linha para comparar as distribuições. Em **Tests**, a falha dos testes de estabilidade confirma a mudança simulada. O [relatório de validação](../reports/validacao.md) explica os números.
+
+Para atualizar os artefatos públicos, rode `python -m scripts.drift --seed 42 --output reports/drift.html` e depois `python -m scripts.gerar_diagramas`. O diagrama usa as contagens de `reports/drift.json`. Abra o HTML sem rede e repita os testes de publicação e das figuras antes do commit.
+
+## <img src="visual/roteiro.svg" width="23" alt=""> Comandos previstos para o contêiner
 
 <details>
 <summary>Etapa 4 · Contêiner de inferência</summary>
