@@ -1,0 +1,112 @@
+[
+  {
+    "start": 0,
+    "phase": "Situação",
+    "title": "O que aconteceu com o suporte?",
+    "lines": [
+      "Neste ensaio, cada ponto representa um chamado. Temos 307 mensagens. Vamos acompanhar as que a triagem marcou como suporte técnico.",
+      "No lote de controle, só 45 receberam essa classificação. Veja o que acontece quando repetimos a triagem com uma alteração nos dados.",
+      "Agora são 223. O tamanho do lote continua o mesmo. O modelo também.",
+      "De onde surgiram mais 178 classificações técnicas? Guarde essa pergunta. A primeira pista está no texto que chega à API."
+    ]
+  },
+  {
+    "start": 30,
+    "phase": "Tarefa",
+    "title": "Quem deve receber cada pedido?",
+    "lines": [
+      "Dois pedidos chegam pelo mesmo canal. Um cliente quer cancelar o plano. Outro precisa descobrir qual cabo liga o modem ao roteador.",
+      "Se o primeiro pedido cair no suporte técnico, o cliente vai perder tempo ouvindo instruções de instalação.",
+      "A tarefa do classificador é escolher entre nove categorias. Só uma delas pode abrir a consulta ao manual.",
+      "Mesmo nesse caminho, o assistente precisa encontrar uma fonte. Sem um trecho que responda à pergunta, ele deve parar."
+    ]
+  },
+  {
+    "start": 60,
+    "phase": "Ação",
+    "title": "Quem viu o teste antes da hora?",
+    "lines": [
+      "Começamos com 944 conversas sintéticas em português. Algumas mensagens se repetiam em divisões diferentes da base.",
+      "Se uma delas aparecer no treino e no teste, o resultado pode parecer melhor do que é.",
+      "Retiramos 102 repetições e oito exemplos com rótulos conflitantes. Depois separamos 583 para treino, 125 para validação e 126 para teste.",
+      "Acrescentamos 30 exemplos de atendimento só ao treino. Agora temos 613 para aprender e um teste reservado."
+    ]
+  },
+  {
+    "start": 90,
+    "phase": "Ação",
+    "title": "Acertar todo o suporte pode enganar",
+    "lines": [
+      "O primeiro modelo sempre escolhe suporte técnico. Na validação, ele encontra os 15 chamados técnicos. Parece ótimo, até olharmos os outros 110.",
+      "Todos esses 110 também vão para o suporte. Por isso, comparamos as execuções no MLflow pelo F1 macro, que dá o mesmo peso às nove categorias.",
+      "A regressão logística usa os pesos de palavras e pares de palavras calculados pelo TF-IDF. O F1 macro de validação sobe de 0,024 para 0,848.",
+      "No teste reservado, acertamos 103 dos 126 chamados. Dos 15 técnicos, identificamos 12. Um dos três que escaparam virou reclamação."
+    ]
+  },
+  {
+    "start": 124,
+    "phase": "Ação",
+    "title": "O pedido de cancelamento para aqui",
+    "lines": [
+      "É hora de voltar ao primeiro cliente. A API roda em Docker e carrega o modelo e o índice em modo somente leitura.",
+      "No Swagger, enviamos o pedido de cancelamento para a triagem. A frase é a única informação exigida.",
+      "A resposta traz a categoria cancelamento e o indicador técnico desligado. A versão liga a previsão ao treino registrado no MLflow.",
+      "O chat orienta o cliente a procurar a equipe. Essa decisão dispensa o manual e não gera uma chamada ao modelo de linguagem."
+    ]
+  },
+  {
+    "start": 154,
+    "phase": "Ação",
+    "title": "Que cabo entra na porta WAN?",
+    "lines": [
+      "O segundo cliente está instalando um Archer AX12. Ele quer saber qual cabo liga o modem à porta WAN.",
+      "Dividimos o guia em português em 164 trechos. Um modelo local transforma a pergunta em um vetor e a busca recupera dez candidatos.",
+      "Reordenamos os candidatos e conferimos a semelhança e os termos em comum. Nesta consulta, a página 12 do PDF traz a instrução.",
+      "O Gemma propõe a resposta. A API confere se a frase está no trecho citado antes de mostrá-la ao cliente.",
+      "Agora a ligação faz sentido. Uma ponta do cabo Ethernet vai ao modem. A outra vai à porta WAN do roteador."
+    ]
+  },
+  {
+    "start": 191,
+    "phase": "Ação",
+    "title": "O que pode chegar ao gerador?",
+    "lines": [
+      "Vamos voltar um passo. Se o cliente incluir um e-mail na dúvida, a aplicação substitui o endereço por um marcador antes de consultar o modelo.",
+      "Um pedido para ignorar o manual e inventar uma solução fica bloqueado. Um texto vazio recebe o erro 422.",
+      "Esses filtros têm limites. Um nome escrito na mensagem pode passar. É por isso que a demonstração usa dados fictícios.",
+      "E se a mensagem tiver só quatro dígitos? O campo tem conteúdo. A validação aceita o pedido. Mas o que o classificador consegue entender?"
+    ]
+  },
+  {
+    "start": 222,
+    "phase": "Resultado",
+    "title": "Quando a descrição vira protocolo",
+    "lines": [
+      "Aqui está a alteração do início. Copiamos o controle e trocamos 215 descrições por códigos de quatro dígitos. As outras 92 continuaram intactas.",
+      "Nenhum dos códigos ativou uma palavra do vocabulário. O vetor que chega à regressão fica zerado.",
+      "Sem termos para distinguir os pedidos, os interceptos do modelo decidem. Os 215 códigos recebem a mesma categoria, suporte técnico.",
+      "Por isso o total passou de 45 para 223. Parte das mensagens substituídas já era classificada como técnica."
+    ]
+  },
+  {
+    "start": 252,
+    "phase": "Resultado",
+    "title": "O alerta mostra onde investigar",
+    "lines": [
+      "O Evidently compara cada lote com os mesmos 306 exemplos de referência. No controle, nenhum dos quatro sinais disparou.",
+      "Na simulação, caem as médias de caracteres e palavras. Aumenta a fração de dígitos e muda a distribuição das categorias previstas.",
+      "Os quatro sinais disparam. Antes de treinar outro modelo, eu verificaria se a integração está enviando o número do protocolo no campo da descrição.",
+      "É uma mudança simulada nos dados. Para medir perda de acurácia em produção, precisaríamos de casos reais com a categoria correta."
+    ]
+  },
+  {
+    "start": 281,
+    "phase": "Resultado",
+    "title": "Para cada decisão, uma evidência",
+    "lines": [
+      "Na repetição de 25 casos, o chat respondeu dez perguntas com a página correta. Nos demais, se absteve, bloqueou ou encaminhou.",
+      "Para escalar, propomos réplicas na AWS com a mesma versão dos artefatos. O teste de hoje rodou em Docker local.",
+      "O primeiro passo para entender os 178 casos a mais foi conferir o que entrou no sistema."
+    ]
+  }
+]
