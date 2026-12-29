@@ -29,7 +29,7 @@ Os pesos seguem o enunciado do Datathon da Fase 5 (pp. 2–4). Os contratos HTTP
 | Engenharia e apresentação | 15% | Código completo, `Dockerfile`, `requirements.txt`, API local em execução e vídeo STAR de 5 minutos com API, MLflow e interpretação do drift |
 
 > [!IMPORTANT]
-> Na página 3, o enunciado cita LangChain ou LlamaIndex para o PDF e OpenAI ou Gemini via API. A leitura atual usa pypdf e a divisão usa LangChain. O cliente Gemini passou por simulação. A geração real foi testada com Ollama. Veja a [conferência dos requisitos](../reports/validacao.md#auditoria).
+> O LangChain carrega o PDF e divide as páginas. O Ollama continua como provedor local. O Gemini usa o mesmo contrato de resposta. A [conferência dos requisitos](../reports/validacao.md#auditoria) distingue os testes com transporte simulado das execuções com um modelo real.
 
 A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste fino de LLM e infraestrutura multicloud ficam fora do escopo inicial. O Swagger da API atende à demonstração.
 
@@ -98,11 +98,15 @@ Usamos a primeira mensagem de cada conversa para prever a intenção do cliente.
 
 ### Como o chat escolhe a fonte
 
-1. O pypdf lê o [Guia do Usuário do Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf). As 82 páginas de suporte geram 164 trechos. O divisor do LangChain prioriza seções e frases dentro de cada página, com limite de 800 caracteres e sobreposição de até 120.
+<p align="center">
+  <img src="visual/manual-rag.svg" width="100%" alt="O PyPDFLoader preserva a origem dos trechos. Para a pergunta sobre o botão Reset, o índice recupera a página 9 e a API confere a citação.">
+</p>
+
+1. O [PyPDFLoader do LangChain](https://reference.langchain.com/python/langchain-community/document_loaders/pdf/PyPDFLoader) usa pypdf para ler o [Guia do Usuário do Archer AX12 V1](https://static.tp-link.com/upload/manual/2023/202308/20230807/1910013387_Archer%20AX12%28EU_US%291.0_UG_V1_PT.pdf). O carregador gera um documento por página e conta a capa como página 1 ao converter o índice do LangChain. O código verifica o hash antes da leitura e confere se o arquivo mudou até o fim da extração. As 82 páginas de suporte geram 164 trechos. O divisor do LangChain prioriza seções e frases dentro de cada página, com limite de 800 caracteres e sobreposição de até 120.
 2. O E5 multilíngue usa os prefixos `query:` e `passage:`. Calculamos a média dos vetores dos tokens sem o preenchimento e normalizamos o resultado. O FAISS compara os vetores de 384 dimensões por produto interno em memória.
-3. Para perguntas curtas sobre reinício imediato ou troca da senha do Wi-Fi, o encoder local recebe termos adicionais do vocabulário do guia. O texto enviado ao gerador continua sendo a pergunta tratada. O FAISS retorna dez candidatos. Ao cosseno somamos 0,07 vezes a fração de termos da pergunta presentes em cada trecho. A [busca](../app/retrieval.py) compara prefixos de até seis caracteres, aproxima verbos de alteração e descarta termos genéricos. Entre os três primeiros após a reordenação, exigimos cosseno original de pelo menos 0,88 e um termo em comum. Se o melhor candidato elegível cobrir menos da metade dos termos, enviamos também o próximo elegível.
+3. Para perguntas curtas sobre reinício imediato ou troca da senha do Wi-Fi, o encoder local recebe termos adicionais do vocabulário do guia. O texto enviado ao gerador continua sendo a pergunta tratada. O FAISS retorna dez candidatos. Ao cosseno somamos 0,07 vezes a fração de termos da pergunta presentes em cada trecho. A [busca](../app/retrieval.py) compara prefixos de até seis caracteres, aproxima verbos de alteração e descarta termos genéricos. Entre os três primeiros após a reordenação, exigimos cosseno original de pelo menos 0,88 e um termo em comum. Se o melhor candidato elegível cobrir menos da metade dos termos, enviamos também o próximo elegível. Para perguntas sobre a duração do Reset físico, a consulta recebe termos sobre a pressão do botão, sem indicar a resposta nem a página. Só aceitamos o primeiro candidato elegível que mencione botão, Reset e segundos. Isso evita confundir o procedimento com um clique em RESTORE no painel.
 4. O [prompt ax12-guia-2](../app/provider.py) pede frases consecutivas de um único trecho ou uma resposta vazia. O servidor confere o ID, o texto literal e os limites das frases. A verificação reconhece notas, dicas e descrições da tabela de LEDs. A página vem do índice e corresponde à contagem do visualizador, incluindo a capa. A resposta está limitada a 800 caracteres, com até 512 tokens de geração.
-5. No [ensaio publicado](../reports/validacao.md), o Ollama serviu o Gemma 3 localmente. O adaptador do Gemini passou por testes simulados. Os limites de espera por operação HTTP são 90 segundos no Ollama e 45 no Gemini.
+5. No [ensaio publicado](../reports/validacao.md), o Ollama serviu o Gemma 3 localmente. O [adaptador Gemini](../app/provider.py) envia o esquema de resposta em `responseJsonSchema` e recusa gerações interrompidas. O servidor mantém a exigência de uma única fonte para uma resposta técnica nos dois provedores. Os limites de espera por operação HTTP são 90 segundos no Ollama e 45 no Gemini.
 
 ### O que sai da API
 

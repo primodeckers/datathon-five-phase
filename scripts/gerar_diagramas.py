@@ -210,6 +210,53 @@ def consulta():
     )
 
 
+def manual():
+    faixas = [
+        [
+            ("Guia do Archer AX12", "PDF oficial em português", "SHA-256 verificado", "arquivo"),
+            ("PyPDFLoader", "LangChain lê o PDF", "82 páginas de suporte", "livro"),
+            ("Divisão em trechos", "164 trechos com ID", "e página de origem", "filtro"),
+            ("Índice local", "E5 em 384 dimensões", "FAISS em memória", "base"),
+        ],
+        [
+            ("Pergunta técnica", "Por quanto tempo seguro", "o botão Reset?", "chamado"),
+            ("Busca local", "Distinguir botão físico", "e restauração pelo painel", "busca"),
+            ("Seleção de fonte", "10 candidatos → 3 trechos", "Botão físico · página 9", "filtro"),
+            ("Resposta verificada", "Cerca de 6 segundos", "Fonte conferida pela API", "resposta"),
+        ],
+    ]
+    partes = [
+        legenda(985, VERDE, "testado localmente"),
+        faixa(94, "01   /   PREPARO DO GUIA"),
+        faixa(312, "02   /   CONSULTA SOBRE O BOTÃO RESET"),
+    ]
+    for y, cards in zip((144, 362), faixas, strict=True):
+        for i, card in enumerate(cards):
+            x = 40 + 294 * i
+            partes.append(bloco(x, y, *card, largura=238))
+            if i:
+                partes.append(ligar(f"M{x - 55} {y + 59}h53", i * 0.5))
+    partes.extend(
+        [
+            ligar("M1041 263V300H747V360", 1.1, 4.5),
+            texto(775, 331, "Vetores do manual", 14, OURO, 700),
+            texto(
+                40,
+                530,
+                "O gerador recebe o trecho selecionado. "
+                "A API confere o identificador e a frase antes de citar o PDF.",
+                15,
+            ),
+        ]
+    )
+    return figura(
+        "Como a pergunta encontra a página certa",
+        "O exemplo acompanha a restauração de fábrica pelo botão WPS/Reset do roteador.",
+        556,
+        partes,
+    )
+
+
 def amostra():
     grupos = [
         ("Treino", 583, "#5079BC", "Ajuste do modelo"),
@@ -377,6 +424,7 @@ def gerar():
     return {
         "pipeline.svg": triagem(),
         "consulta.svg": consulta(),
+        "manual-rag.svg": manual(),
         "amostra.svg": amostra(),
         "drift.svg": drift(),
         "nuvem.svg": nuvem(),
