@@ -12,10 +12,10 @@
 </p>
 
 > [!IMPORTANT]
-> A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. Consulte os [resultados e limites](../reports/validacao.md).
+> A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Próxima tarefa · 3.01** — revisar a cobertura de T04 nos dois POSTs antes de registrar duração e decisão por requisição. O esquema de entrada já é compartilhado.
+> **Próxima tarefa · 4.01** — criar `.dockerignore` e conferir o contexto de construção. Credenciais, materiais do curso, dados brutos, registros do MLflow e artefatos locais devem ficar fora da imagem.
 
 ## 📋 Entregas e dependências
 
@@ -26,7 +26,7 @@ Cada item da lista inclui o teste do comportamento que introduz. Faça um commit
 | 0. Planejamento | 🟢 Concluída | Escopo, especificação, testes, reprodução e estratégia Git publicados juntos |
 | 1. Triagem, API e tracking | 🟢 Concluída | Mesmo classificador no MLflow e na API |
 | 2. IA generativa e RAG | 🟢 Concluída | Resposta técnica fundamentada e recusa segura demonstradas |
-| 3. Observabilidade e validação | ⚪ 2 dias | Rejeição de entradas inválidas e drift comprovado no HTML |
+| 3. Observabilidade e validação | 🟢 Concluída | Eventos sem conteúdo do chamado e drift demonstrado no HTML |
 | 4. Docker, nuvem e governança | ⚪ 2–3 dias | Clone reproduzido, entrega revisada e vídeo pronto |
 
 Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úteis incluía essa reserva. O enunciado consultado não informa data de entrega. Conferir o prazo e a forma de envio na plataforma do curso antes de fechar o calendário.
@@ -92,15 +92,15 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 **Objetivo** — impedir entradas inválidas e mostrar, com um experimento controlado, como uma mudança nos chamados aparece no relatório.
 
-- [ ] **3.01** `feat(api): aplica limites aos chamados` — compartilhar o esquema estrito dos POSTs e sanitizar os erros 422. Verificar T04.
-- [ ] **3.02** `feat(obs): registra decisões sem conteúdo` — medir duração, status e versão com um identificador de requisição. Repetir T09.
-- [ ] **3.03** `feat(drift): extrai sinais da triagem` — gerar somente os atributos agregáveis definidos na especificação.
-- [ ] **3.04** `feat(drift): constrói o lote de controle` — dividir dados de referência e controle em grupos disjuntos, preservando o teste reservado do classificador.
-- [ ] **3.05** `feat(drift): simula degradação` — copiar o controle e substituir, inicialmente, 70% das mensagens por códigos curtos com semente fixa. Registrar as contagens.
-- [ ] **3.06** `feat(drift): gera o relatório Evidently` — aplicar a mesma configuração ao controle e ao lote alterado. Registrar testes, limiares e colunas sinalizadas. Verificar T11.
-- [ ] **3.07** `docs(drift): publica o HTML revisado` — entregar `reports/drift.html` do lote alterado e uma comparação com o controle. Revisar o HTML inclusive dados incorporados.
+- [x] **3.01** `feat(api): aplica limites aos chamados` — compartilhar o esquema estrito dos POSTs e sanitizar os erros 422. Verificar T04.
+- [x] **3.02** `feat(obs): registra decisões sem conteúdo` — medir duração, status e versão com um identificador de requisição. Repetir T09.
+- [x] **3.03** `feat(drift): extrai sinais da triagem` — gerar somente os atributos agregáveis definidos na especificação.
+- [x] **3.04** `feat(drift): constrói o lote de controle` — dividir dados de referência e controle em grupos disjuntos, preservando o teste reservado do classificador.
+- [x] **3.05** `feat(drift): simula degradação` — copiar o controle e substituir 70% das mensagens por códigos curtos com semente fixa. Registrar as contagens.
+- [x] **3.06** `feat(drift): gera o relatório Evidently` — aplicar a mesma configuração ao controle e ao lote alterado. Registrar testes, limiares e colunas sinalizadas. Verificar T11.
+- [x] **3.07** `docs(drift): publica o HTML revisado` — entregar `reports/drift.html` do lote alterado e uma comparação com o controle. Revisar o HTML inclusive dados incorporados.
 
-**Fechamento 3** — repetir T01–T11. Se o controle disparar, investigar amostragem, tamanho e variabilidade. Se a alteração passar despercebida, conferir a transformação e os atributos. Registrar ajustes sem editar manualmente os resultados. Abrir o HTML, explicar o sinal e a ação sugerida, atualizar o roteiro e enviar os commits.
+**Fechamento 3** — T01–T11 passaram. Os dois POSTs rejeitam entradas inválidas e registram eventos com o identificador da resposta. Ao substituir 215 das 307 mensagens por códigos curtos, os quatro sinais dispararam. O controle permaneceu sem alerta. A repetição em clone limpo confirmou as contagens e as decisões. Consulte o [relatório do Evidently](../reports/drift.html), o [resumo em JSON](../reports/drift.json) e a [interpretação dos resultados](../reports/validacao.md).
 
 ---
 
@@ -136,8 +136,8 @@ Reservar mais um dia para imprevistos. A estimativa inicial de 12–15 dias úte
 
 ## <img src="visual/testes.svg" width="23" alt=""> Conferência da entrega
 
-- [ ] Código de preparação, treino, API, RAG e drift presente no repositório público.
-- [ ] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
+- [x] Código de preparação, treino, API, RAG e drift presente no repositório público.
+- [x] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
 - [ ] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
 - [ ] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
 - [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
