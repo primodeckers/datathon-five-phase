@@ -235,6 +235,7 @@ Na AWS, a tarefa receberia a chave pelo [Secrets Manager](https://docs.aws.amazo
 
 | Para consultar | Documento |
 | --- | --- |
+| Cobertura dos requisitos, limites do RAG e evidências pendentes | [Conferência do Datathon](reports/validacao.md#auditoria) |
 | Ordem das tarefas, estimativas, critérios de conclusão e vídeo STAR | [Roteiro](docs/roteiro.md) |
 | Pesos da avaliação, contratos HTTP e arquitetura | [Especificação](docs/especificacao.md) |
 | Métricas por classe, respostas com fonte e alertas de drift | [Resultados da triagem, do chat, do drift e do Docker](reports/validacao.md) |

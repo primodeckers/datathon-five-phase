@@ -28,6 +28,9 @@ Os pesos seguem o enunciado do Datathon da Fase 5 (pp. 2–4). Os contratos HTTP
 | Nuvem e governança | 15% | README explicando como escalar o contêiner na nuvem e proteger dados pessoais antes do envio ao LLM |
 | Engenharia e apresentação | 15% | Código completo, `Dockerfile`, `requirements.txt`, API local em execução e vídeo STAR de 5 minutos com API, MLflow e interpretação do drift |
 
+> [!IMPORTANT]
+> Na página 3, o enunciado cita LangChain ou LlamaIndex para o PDF e OpenAI ou Gemini via API. A leitura atual usa pypdf e a divisão usa LangChain. O cliente Gemini passou por simulação. A geração real foi testada com Ollama. Veja a [conferência dos requisitos](../reports/validacao.md#auditoria).
+
 A proposta de nuvem é teórica. Interface própria, agentes autônomos, ajuste fino de LLM e infraestrutura multicloud ficam fora do escopo inicial. O Swagger da API atende à demonstração.
 
 ---

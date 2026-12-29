@@ -15,7 +15,7 @@
 > A triagem acertou **103 de 126 chamados** no teste reservado. Na repetição dos casos do Archer AX12, o chat com o Gemma local acertou as **25 decisões** da bateria sintética e citou a página correta nas dez respostas técnicas. O Evidently sinalizou **0 de 4 atributos no controle e 4 de 4 na simulação**. Consulte os [resultados e limites](../reports/validacao.md).
 
 > [!TIP]
-> **Próxima tarefa · 4.07** — revisar a prévia animada, escolher a locução e preparar a demonstração real. Exportação em MP4, revisão e acesso ao vídeo continuam pendentes.
+> **Antes de gravar o item 4.07**, confira as [ressalvas do RAG](../reports/validacao.md#auditoria). O vídeo deve incluir a execução real da API, os registros do MLflow e a interpretação do drift.
 
 ## 📋 Entregas e dependências
 
@@ -152,6 +152,8 @@ Ensaiar com dados fictícios e ocultar contas, caminhos pessoais, chaves e notif
 - [x] `reports/drift.html` abre no navegador depois do download e mostra o drift detectado.
 - [x] `Dockerfile` e `requirements.txt` funcionam a partir das instruções publicadas.
 - [x] README traz execução, resultados, arquitetura de nuvem e proteção de dados antes do provedor.
+- [ ] Conferir a aderência do carregador do PDF ao enunciado e registrar a geração real com um dos provedores citados.
+- [ ] Revisar as duas reformulações sobre o botão Reset que ficaram sem resposta na [conferência adicional](../reports/validacao.md#auditoria).
 - [ ] Vídeo STAR de 5 minutos tem áudio legível, telas visíveis, links acessíveis e nenhuma credencial exposta.
 - [x] A reprodução funciona sem a pasta privada de aulas. O histórico e os arquivos técnicos foram revisados.
 - [ ] Confirmar prazo, canal de envio, acesso ao vídeo e SHA da entrega final.

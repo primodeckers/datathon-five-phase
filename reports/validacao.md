@@ -176,3 +176,39 @@ O clone montou outro ambiente, preparou os dados e gerou modelo e índice do zer
 No [Swagger local](http://127.0.0.1:18000/docs) da imagem, o cancelamento retornou `tecnico=false`. A resposta sobre a porta WAN citou o cabo Ethernet e a página 12 do PDF. O chat bloqueou a tentativa de ignorar o manual e a triagem rejeitou o texto vazio com 422. A consulta ocorreu no computador de teste. A [arquitetura AWS](../README.md#nuvem) permanece uma proposta.
 
 O contexto exportado pelo Docker continha `requirements.txt` e 14 módulos Python de `app/`. A imagem não inclui banco do MLflow, manual, pesos ou credenciais. No modo de leitura, o ONNX Runtime avisou que manteve um identificador de telemetria em memória. Esse aviso e os de depreciação das dependências não impediram a inferência.
+
+<a id="auditoria"></a>
+
+## <img src="../docs/visual/testes.svg" width="23" alt=""> Conferência dos requisitos do Datathon
+
+A conferência usou as páginas 2 a 4 do enunciado da Fase 5 e um [clone público de 5be885d](https://github.com/primodeckers/datathon-five-phase/tree/5be885db3fd1b1eeb656ec5a33a56bd52e3db271). A banca avalia cinco critérios. Os pesos abaixo não estimam nota.
+
+| Critério | Evidência reproduzida | Situação |
+| --- | --- | --- |
+| Modelagem e tracking · 20% | [Dados públicos](../scripts/source.py), [classificador clássico](../scripts/selection.py), FastAPI e servidor MLflow local. Novo treino com semente 42, 103 acertos em 126 exemplos de teste, F1 macro de 0,8074 e mesmo SHA-256 no artefato e no registro. | Atendido |
+| RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). Os 25 casos conhecidos passaram com Gemma 3 via Ollama. | Ressalvas de implementação e de comprovação |
+| Observabilidade e validação · 20% | O [script](../scripts/drift.py) reproduziu 0/4 sinais no controle e 4/4 na simulação. O [HTML publicado](drift.html) e o novo relatório abriram sem rede. Pydantic aceitou os limites de 1 e 1.000 caracteres nos dois POSTs e recusou entradas vazias e de 1.001 caracteres. | Atendido |
+| Nuvem e governança · 15% | O README detalha [escala na AWS](../README.md#nuvem) e [proteções antes da geração](../README.md#privacidade). A exigência é documental. Não houve implantação na AWS nem certificação jurídica de conformidade. | Atendido no escopo solicitado |
+| Engenharia e apresentação · 15% | [Dockerfile](../Dockerfile), [dependências](../requirements.txt) e [T12](../tests/test_docker.py) verificados com Ollama no host. A prévia anima os resultados. O vídeo STAR de cinco minutos ainda precisa mostrar Swagger ou Postman em execução, painel do MLflow e interpretação do relatório de drift. | Docker atendido, vídeo pendente |
+
+### Como a conferência foi feita
+
+Repetimos a [instalação isolada](../docs/reproducao.md) com Python 3.12.10 e um ambiente novo. No lugar do banco isolado, usamos o servidor MLflow local em `http://127.0.0.1:5000`. A execução `ca51e65c30c84c098aeacb4f658d2a41` identifica o treino do clone. Os pesos do Gemma já estavam no Ollama do host. O manual e os vetores reproduziram os hashes registrados neste relatório.
+
+O clone passou em 196 testes sem rede externa, 6 de integração, 1 ensaio de 25 casos com o gerador local e 2 testes Docker. O [GitHub Actions](https://github.com/primodeckers/datathon-five-phase/actions/runs/52463331561) cobre a primeira bateria. Na revisão local `b1ecaa3`, os mesmos ensaios e os três testes adicionais da prévia passaram, totalizando 208.
+
+### O que falta demonstrar no RAG
+
+- **Provedor.** A página 3 cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) existe. No ensaio com transporte simulado, a API bloqueou a instrução indevida e encaminhou o cancelamento sem geração. Uma pergunta técnica chegou ao adaptador com o e-mail mascarado e a resposta simulada passou pela conferência da página 12. Não havia chave configurada para uma chamada real. Para demonstrar a opção citada, repetir o [ensaio com Gemini](../docs/reproducao.md) e registrar modelo, decisões e páginas.
+- **Carregamento.** O projeto lê as páginas com `pypdf.PdfReader` e usa `RecursiveCharacterTextSplitter` do LangChain na divisão. Se a banca exigir a leitura do PDF pelo próprio LangChain ou LlamaIndex, a implementação atual atende apenas parte dessa formulação. Um carregador do LangChain precisaria preservar número de página, integridade do PDF e rastreabilidade da citação.
+
+### Limite observado fora da bateria
+
+O caso R10 localizou na página 9 a orientação de cerca de seis segundos para restaurar o roteador. Duas variações legítimas falharam no mesmo índice. Elas não entram nos 25 casos da bateria.
+
+| Pergunta enviada a `POST /chat` | Resultado observado |
+| --- | --- |
+| Por quanto tempo eu aperto o botão Reset para restaurar o roteador? | `bloqueado`. A busca selecionou dois trechos da página 83. O gerador enviou mais de um ID e a validação recusou a saída. A pergunta passou pelo filtro de entrada. |
+| Por quantos segundos devo segurar o botão de reset do roteador? | `sem_evidencia`. A página 9 apareceu entre as candidatas com cosseno de 0,867, abaixo do corte de 0,88. Nenhum trecho seguiu para o gerador. |
+
+Para investigar, incluir as duas perguntas em uma bateria separada, conferir a cobertura da página 9 e repetir também os exemplos sem fonte. Uma alteração na busca precisa preservar a recusa de instruções não sustentadas pelo PDF.
