@@ -17,6 +17,10 @@ def test_provider_contract(name, caplog):
         assert "secret" not in str(req.url) and "secret" not in req.content.decode()
         if name == "gemini":
             assert req.headers["x-goog-api-key"] == "secret"
+            assert req.url.path == "/v1beta/models/m:generateContent"
+            schema = body["generationConfig"]["responseJsonSchema"]
+            assert schema["properties"]["trecho_ids"]["maxItems"] == 1
+            assert set(schema["required"]) == {"resposta", "trecho_ids"}
             assert json.loads(body["contents"][0]["parts"][0]["text"]) == payload
             return httpx.Response(
                 200, json={"candidates": [{"content": {"parts": [{"text": "{}"}]}}]}
@@ -61,3 +65,18 @@ def test_ollama_reaches_desktop_host(monkeypatch):
         return httpx.Response(200, json={"message": {"content": "{}"}})
 
     assert Provider("ollama", "m", transport=httpx.MockTransport(handler))({}) == "{}"
+
+
+@pytest.mark.parametrize("finish", ["MAX_TOKENS", "SAFETY", "RECITATION"])
+def test_gemini_rejects_interrupted_generation(finish):
+    candidate = {"finishReason": finish, "content": {"parts": [{"text": "{}"}]}}
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"candidates": [candidate]}))
+    with pytest.raises(Unavailable):
+        Provider("gemini", "m", "secret", transport)({})
+
+
+def test_gemini_joins_only_answer_parts():
+    parts = [{"thought": True, "text": "interno"}, {"text": "{"}, {"text": "}"}]
+    candidate = {"finishReason": "STOP", "content": {"parts": parts}}
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"candidates": [candidate]}))
+    assert Provider("gemini", "m", "secret", transport)({}) == "{}"
