@@ -37,7 +37,13 @@ Duas baterias complementam o teste final.
 - [Reset](../tests/cases/reset.csv) repete as duas perguntas que falharam na auditoria. O segundo teste `live` exige duas respostas com uma chamada cada, o tempo de cerca de seis segundos e uma única fonte na página 9. O teste da busca também confere a restauração pelo painel.
 - [Reserva](../tests/cases/reserva.csv) foi fixada em `92eb5ae` antes dos ajustes. São oito perguntas com resposta no guia e quatro de cada outro grupo. O teste de integração verifica as anotações e o conjunto de perguntas não se repete entre os quatro arquivos. A primeira execução mede o desempenho em perguntas inéditas. Depois de investigar os erros, tratamos as repetições como regressão.
 
-O [ensaio com Gemini](reproducao.md#ensaio-gemini) usa o mesmo avaliador. Com transporte simulado, verificamos o mascaramento do e-mail, o esquema JSON, a recusa de saída interrompida e a ausência de chamadas nos pedidos barrados antes da geração. Só a execução com a chave comprova a resposta do serviço.
+O [ensaio com Gemini](reproducao.md#ensaio-gemini) usa o mesmo avaliador. Com transporte simulado, verificamos o mascaramento do e-mail, o esquema JSON, a recusa de saída interrompida e a ausência de chamadas nos pedidos barrados antes da geração. Na execução real, registre o identificador do modelo, a versão do prompt, os IDs dos casos, as páginas e o total de chamadas. Separe três situações.
+
+- **Decisão local** — a API resolve o pedido antes da geração. São zero chamadas ao Gemini.
+- **Geração** — o provedor respondeu. Confira se a API aceitou o fato e a fonte. O código HTTP 200 do serviço, sozinho, não comprova acerto.
+- **Falha de serviço** — a API devolveu 503 ou 504. Conte a tentativa como falha na rodada. Se repetir o caso, mantenha o resultado inicial e registre a nova medição à parte.
+
+A meta de oito respostas técnicas corretas se aplica à bateria final de dez dúvidas com fonte. Registre também as cinco abstenções, os cinco bloqueios e os cinco encaminhamentos. O [teste de metas](../tests/test_evaluation.py) e o código de saída do [avaliador](../scripts/evaluate_chat.py) têm funções diferentes. O primeiro confere as contagens. O segundo sinaliza falhas de configuração ou serviço.
 
 Nas anotações, `99|101` aceita qualquer uma dessas páginas do PDF para o procedimento repetido. O teste de integração verifica o hash do documento e a presença do fato em todas as páginas anotadas. Os testes locais usam exemplos sintéticos sem baixar o PDF.
 
