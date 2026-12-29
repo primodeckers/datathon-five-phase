@@ -1,0 +1,30 @@
+#painel {font: 16px/1.5 "Segoe UI", Arial, sans-serif; color: #132b50; background:#fff; font-variant-numeric: tabular-nums}
+#painel .faixa {background:linear-gradient(120deg,#10254b,#214584); color:#fff; display:grid; grid-template-columns: 1.5fr 1fr; gap:6%; align-items:center; padding:38px max(5%, (100% - 1150px)/2)}
+#painel .marca {display:flex; align-items:center; gap:12px; font:bold 13px/1.5 "Segoe UI",Arial,sans-serif; letter-spacing:1.6px; color:#ffd061}
+#painel h1 {font-size:clamp(32px,4vw,54px); line-height:1.1; letter-spacing:-1px; margin:18px 0 12px}
+#painel .faixa p {font-size:18px; color:#e8f1ff; max-width:620px; margin:0 0 18px}
+#painel small {color:#c5d9ff; font-size:14px}
+#painel .placar {padding:22px 26px; background:#112e5c; border:1px solid #5579b2; border-radius:14px}
+#painel .linha {margin-top:18px; display:flex; justify-content:space-between; align-items:center}
+#painel .linha strong {color:var(--tom)}
+#painel .barra {display:flex; gap:6px; margin-top:7px}
+#painel .barra i {height:7px; border-radius:2px; background:#405f8c; flex:1}
+#painel .barra .ativo {background:var(--tom)}
+#painel .leitura {padding:24px max(5%, (100% - 1150px)/2) 15px; border-bottom:1px solid #ced8e8}
+#painel h2 {font-size:24px; margin:0 0 14px}
+#painel .rolagem {overflow:auto}
+#painel table {width:100%; border-collapse:collapse; font:inherit}
+#painel td, #painel th {padding:9px 14px; border-bottom:1px solid #dae3ef; text-align:right}
+#painel th:first-child {text-align:left}
+#painel thead {background:#e8eff9}
+#painel tbody th {font-weight:500}
+#painel td:last-child {font-weight:700; color:#124783}
+#painel .leitura p {margin:15px 0 0}
+#painel .leitura p:last-child {font-size:14px; color:#465e7b}
+@media(max-width:760px) {
+  #painel .faixa {grid-template-columns:1fr; gap:24px; padding:28px 5%}
+  #painel .marca {font-size:11px}
+  #painel .placar {padding:18px}
+  #painel td, #painel th {padding:7px 4px; font-size:12px}
+  #painel h2 {font-size:20px}
+}

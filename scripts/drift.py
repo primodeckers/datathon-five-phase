@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 
 from scripts.batches import batches, degrade
 from scripts.drift_metrics import ALPHA, SHARE, compare
+from scripts.drift_report import render
 from scripts.signals import CATEGORY, NUMERIC, signals
 
 
@@ -49,7 +50,7 @@ def run(seed: int, output: Path):
         "simulacao": {**describe(current), **simulation},
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    snapshot.save_html(str(output))
+    output.write_bytes(render(snapshot, summary).encode("utf8"))
     output.with_suffix(".json").write_text(
         json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n", encoding="utf8"
     )

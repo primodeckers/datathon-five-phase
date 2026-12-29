@@ -26,3 +26,5 @@ def test_drift_replays_decisions_and_scores(tmp_path):
     for stem in ["first", "second"]:
         html = (tmp_path / f"{stem}.html").read_text(encoding="utf8")
         assert "window.drawDashboard" in html and "categoria_prevista" in html
+        assert "215 de 307 mensagens" in html
+        assert "Sem alerta · 0/4" in html and "Drift detectado · 4/4" in html
