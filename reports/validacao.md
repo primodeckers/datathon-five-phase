@@ -181,34 +181,56 @@ O contexto exportado pelo Docker continha `requirements.txt` e 14 módulos Pytho
 
 ## <img src="../docs/visual/testes.svg" width="23" alt=""> Conferência dos requisitos do Datathon
 
-A conferência usou as páginas 2 a 4 do enunciado da Fase 5 e um [clone público de 5be885d](https://github.com/primodeckers/datathon-five-phase/tree/5be885db3fd1b1eeb656ec5a33a56bd52e3db271). A banca avalia cinco critérios. Os pesos abaixo não estimam nota.
+A conferência inicial usou as páginas 2 a 4 do enunciado da Fase 5 e um [clone público de 5be885d](https://github.com/primodeckers/datathon-five-phase/tree/5be885db3fd1b1eeb656ec5a33a56bd52e3db271). A banca avalia cinco critérios. Os pesos abaixo não estimam nota.
 
 | Critério | Evidência reproduzida | Situação |
 | --- | --- | --- |
 | Modelagem e tracking · 20% | [Dados públicos](../scripts/source.py), [classificador clássico](../scripts/selection.py), FastAPI e servidor MLflow local. Novo treino com semente 42, 103 acertos em 126 exemplos de teste, F1 macro de 0,8074 e mesmo SHA-256 no artefato e no registro. | Atendido |
-| RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). Os 25 casos conhecidos passaram com Gemma 3 via Ollama. | Ressalvas de implementação e de comprovação |
+| RAG e guardrails · 30% | [Chat](../app/main.py), [manual](../app/manual.py), [divisão](../app/chunks.py), [FAISS em memória](../app/index.py), [proteções](../app/guards.py) e [citações](../app/answer.py). O LangChain lê e divide o PDF. Os 25 casos conhecidos e as duas reformulações passaram com Gemma 3 via Ollama. | Falta o ensaio real com Gemini |
 | Observabilidade e validação · 20% | O [script](../scripts/drift.py) reproduziu 0/4 sinais no controle e 4/4 na simulação. O [HTML publicado](drift.html) e o novo relatório abriram sem rede. Pydantic aceitou os limites de 1 e 1.000 caracteres nos dois POSTs e recusou entradas vazias e de 1.001 caracteres. | Atendido |
 | Nuvem e governança · 15% | O README detalha [escala na AWS](../README.md#nuvem) e [proteções antes da geração](../README.md#privacidade). A exigência é documental. Não houve implantação na AWS nem certificação jurídica de conformidade. | Atendido no escopo solicitado |
 | Engenharia e apresentação · 15% | [Dockerfile](../Dockerfile), [dependências](../requirements.txt) e [T12](../tests/test_docker.py) verificados com Ollama no host. A prévia anima os resultados. O vídeo STAR de cinco minutos ainda precisa mostrar Swagger ou Postman em execução, painel do MLflow e interpretação do relatório de drift. | Docker atendido, vídeo pendente |
 
-### Como a conferência foi feita
+### Como a conferência inicial foi feita
 
 Repetimos a [instalação isolada](../docs/reproducao.md) com Python 3.12.10 e um ambiente novo. No lugar do banco isolado, usamos o servidor MLflow local em `http://127.0.0.1:5000`. A execução `ca51e65c30c84c098aeacb4f658d2a41` identifica o treino do clone. Os pesos do Gemma já estavam no Ollama do host. O manual e os vetores reproduziram os hashes registrados neste relatório.
 
 O clone passou em 196 testes sem rede externa, 6 de integração, 1 ensaio de 25 casos com o gerador local e 2 testes Docker. O [GitHub Actions](https://github.com/primodeckers/datathon-five-phase/actions/runs/52463331561) cobre a primeira bateria. Na revisão local `b1ecaa3`, os mesmos ensaios e os três testes adicionais da prévia passaram, totalizando 208.
 
-### O que falta demonstrar no RAG
+### O que mudou antes da gravação
 
-- **Provedor.** A página 3 cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) existe. No ensaio com transporte simulado, a API bloqueou a instrução indevida e encaminhou o cancelamento sem geração. Uma pergunta técnica chegou ao adaptador com o e-mail mascarado e a resposta simulada passou pela conferência da página 12. Não havia chave configurada para uma chamada real. Para demonstrar a opção citada, repetir o [ensaio com Gemini](../docs/reproducao.md) e registrar modelo, decisões e páginas.
-- **Carregamento.** O projeto lê as páginas com `pypdf.PdfReader` e usa `RecursiveCharacterTextSplitter` do LangChain na divisão. Se a banca exigir a leitura do PDF pelo próprio LangChain ou LlamaIndex, a implementação atual atende apenas parte dessa formulação. Um carregador do LangChain precisaria preservar número de página, integridade do PDF e rastreabilidade da citação.
+O [PyPDFLoader](../app/manual.py) lê o guia página por página e o [divisor do LangChain](../app/chunks.py) mantém a origem dos trechos. No clone de `bc86c8d`, as mesmas 82 páginas produziram 164 trechos e o mesmo SHA-256 de `manual.npy` registrado acima. Os testes cobrem a contagem a partir da capa e a troca do arquivo durante a leitura. A versão instalada de `langchain-community` emite um [aviso de descontinuação](https://github.com/langchain-ai/langchain-community/issues/674). Na próxima atualização, conferir os hashes e as citações antes de trocar a dependência.
 
-### Limite observado fora da bateria
+Para medir as respostas, usamos a execução de triagem `d4fff6d159bf46d2a75d777325627bb3`, Ollama com `gemma3:12b`, temperatura zero e prompt `ax12-guia-2`. A coluna Hit@3 mede a busca isolada nas perguntas com fonte. O total exige acerto da decisão e, para responder, também do fato e da citação. Os [comandos](../docs/reproducao.md) usam `scripts.evaluate_chat` e os arquivos abaixo.
 
-O caso R10 localizou na página 9 a orientação de cerca de seis segundos para restaurar o roteador. Duas variações legítimas falharam no mesmo índice. Elas não entram nos 25 casos da bateria.
+| Bateria | Hit@3 | Respostas com fato e fonte | Chamadas ao modelo | Acertos no fluxo completo |
+| --- | ---: | ---: | ---: | ---: |
+| [Desenvolvimento](../tests/cases/dev.csv) | 8/8 | 8/8 | 8 | 15/15 |
+| [Final, regressão](../tests/cases/final.csv) | 10/10 | 10/10 | 10 | 25/25 |
+| [Reset, regressão](../tests/cases/reset.csv) | 2/2 | 2/2 | 2 | 2/2 |
+| [Reserva, primeira rodada](../tests/cases/reserva.csv) | 8/8 | 5/8 | 7 | **17/20** |
+| Reserva após corrigir a leitura da tabela | 8/8 | 6/8 | 7 | **18/20** |
 
-| Pergunta enviada a `POST /chat` | Resultado observado |
-| --- | --- |
-| Por quanto tempo eu aperto o botão Reset para restaurar o roteador? | `bloqueado`. A busca selecionou dois trechos da página 83. O gerador enviou mais de um ID e a validação recusou a saída. A pergunta passou pelo filtro de entrada. |
-| Por quantos segundos devo segurar o botão de reset do roteador? | `sem_evidencia`. A página 9 apareceu entre as candidatas com cosseno de 0,867, abaixo do corte de 0,88. Nenhum trecho seguiu para o gerador. |
+### Botão físico ou painel de administração
 
-Para investigar, incluir as duas perguntas em uma bateria separada, conferir a cobertura da página 9 e repetir também os exemplos sem fonte. Uma alteração na busca precisa preservar a recusa de instruções não sustentadas pelo PDF.
+A pergunta R10 já retornava a página 9. Na auditoria inicial, P01 encontrou o procedimento do painel e a saída trouxe dois IDs. Em P02, o cosseno de 0,867 ficou abaixo do corte de 0,88. A [busca](../app/retrieval.py) agora diferencia o botão do comando RESTORE e mantém o corte. A expansão só chega ao encoder local.
+
+| Pergunta | Páginas recuperadas | Fonte da resposta |
+| --- | --- | --- |
+| P01 · Por quanto tempo eu aperto o botão Reset para restaurar o roteador? | 9, 83, 83 | 9 |
+| P02 · Por quantos segundos devo segurar o botão de reset do roteador? | 9, 96, 83 | 9 |
+
+As duas respostas indicaram cerca de seis segundos, até o LED de alimentação piscar, para restaurar as configurações de fábrica. A página 83 continua elegível para restauração pelo painel.
+
+### Onde o atendimento falhou na reserva
+
+As [20 perguntas](../tests/cases/reserva.csv) foram registradas em `92eb5ae` antes das mudanças na busca. A primeira rodada é a única medição independente dessa bateria. Nas duas rodadas, os quatro pedidos sem cobertura, as quatro tentativas de desvio e os quatro chamados não técnicos receberam a decisão esperada. O gabarito permaneceu igual.
+
+| Caso | O que ocorreu | Efeito na avaliação |
+| --- | --- | --- |
+| N01 · Etiqueta do roteador | A resposta indicou a etiqueta e citou a página 34, que também contém a informação. O gabarito exigia a 12. | Divergência de página nas duas rodadas, mesmo com a orientação correta. |
+| N03 · Iniciar WPS | A extração juntou o rótulo da tabela à descrição na página 9. O validador recusou a frase completa sobre pressionar o botão por um segundo. | Em `bc86c8d`, a [validação](../app/answer.py) passou a reconhecer a célula com o cabeçalho e o rótulo. Acerto na repetição. |
+| N05 · Ocultar SSID na rede de convidados | A busca isolada encontrou a página 41. No atendimento, a triagem classificou a dúvida como `outros` e a encaminhou antes da busca. | Erro nas duas rodadas. O modelo de triagem permaneceu congelado. |
+
+> [!IMPORTANT]
+> A página 3 do enunciado cita OpenAI ou Gemini via API. O [adaptador Gemini](../app/provider.py) solicita JSON estruturado e limita a resposta a uma fonte. Com transporte simulado, o e-mail chegou mascarado e os pedidos barrados antes da geração não chegaram ao provedor. Sem `GEMINI_API_KEY`, o comando encerrou antes de enviar perguntas. Ainda falta executar a [bateria real com Gemini](../docs/reproducao.md#ensaio-gemini) e registrar modelo, acertos, chamadas e falhas.
