@@ -47,6 +47,8 @@ Get-FileHash artifacts/archer-ax12-v1-pt.pdf -Algorithm SHA256
 Get-Content artifacts/index.json
 ```
 
+O [PyPDFLoader](../app/manual.py) do LangChain lê uma página por vez. O primeiro documento recebe o número 1, que corresponde à capa no leitor de PDF. Se o ambiente já existia antes dessa mudança, instale as dependências com `& $python -m pip install -r requirements-dev.txt`, repita a indexação e reinicie a API. Para Docker, [reconstrua a imagem](../README.md#docker).
+
 O hash esperado é `20c93199620aef5ab613d8aa9e666418e0476ac5d81785b887d256f522214540`. A indexação produz 164 trechos em 82 páginas úteis. Se já havia um índice de outra edição, rode o comando e reinicie a API. Se a cópia local falhar na verificação, mova o PDF afetado para fora de `artifacts/` e repita. Se a origem mudar, revise a edição e as anotações antes de atualizar o hash.
 
 O primeiro preparo também baixa o [E5 quantizado](https://huggingface.co/Xenova/multilingual-e5-small/tree/761b726dd34fb83930e26aab4e9ac3899aa1fa78) e o tokenizador para `artifacts/e5/`. O [encoder](../app/embeddings.py) confere os dois hashes. O manifesto vincula `manual.npy` ao PDF, aos trechos e à revisão do E5. Ao mudar o manual, gere o índice de novo e reinicie a API. Se um peso estiver corrompido, remova apenas o arquivo afetado e repita a indexação.
@@ -58,18 +60,33 @@ Copie `.env.example` para `.env` na primeira execução. Variáveis já definida
 | Opção | Configuração |
 | --- | --- |
 | [Ollama local](https://docs.ollama.com/api/chat) | `LLM_PROVIDER=ollama` e `LLM_MODEL=gemma3:12b`. Execute `ollama pull gemma3:12b` e confira com `ollama list`. A API nativa acessa `127.0.0.1:11434`. A imagem usa `host.docker.internal:11434`. |
-| [Gemini](https://ai.google.dev/api/generate-content) | `LLM_PROVIDER=gemini`, `LLM_MODEL` com o identificador do modelo habilitado e `GEMINI_API_KEY` apenas no ambiente local. Selecione um modelo compatível com JSON. |
+| [Gemini](https://ai.google.dev/api/generate-content) | `LLM_PROVIDER=gemini`, `LLM_MODEL` com o identificador do modelo habilitado e `GEMINI_API_KEY` apenas no ambiente local. Use um modelo com [saída estruturada](https://ai.google.dev/gemini-api/docs/structured-output). |
 
 > [!IMPORTANT]
 > O Gemini recebe a pergunta tratada e os trechos selecionados. Pode haver cobrança. O ensaio publicado usou o Ollama local. Não há troca automática de provedor.
+
+<a id="ensaio-gemini"></a>
+
+### Como testar o Gemini mantendo o Ollama como padrão
+
+Preencha apenas `GEMINI_API_KEY` no `.env` local. Mantenha os valores de `LLM_PROVIDER` e `LLM_MODEL` do [exemplo](../.env.example). Escolha um modelo habilitado na conta. Os dois argumentos abaixo valem só para esta execução.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.evaluate_chat final --provider gemini --model gemini-3.1-flash-lite
+```
+
+Confira na segunda linha o provedor, o modelo e a versão do prompt. Guarde as contagens, os IDs dos erros e as páginas citadas. Sem chave, o comando para antes da primeira chamada. Uma falha de serviço aparece na linha do caso e o processo termina com erro. Uma resposta incorreta aparece na avaliação por caso, mesmo quando o processo termina com sucesso. Para usar o Gemini no servidor, altere também as duas variáveis da tabela e reinicie a API. Mantenha o arquivo com a chave fora do Git e da imagem Docker.
 
 ### Avaliação com o modelo escolhido
 
 ```powershell
 $python = ".\.venv\Scripts\python.exe"
 & $python -m scripts.evaluate_chat dev
+& $python -m scripts.evaluate_chat reserva
 & $python -m pytest -q -s -m live
 ```
+
+Os dois testes `live` cobrem `final` (25 casos) e `reset` (duas reformulações). Para inspecionar somente o botão, use `& $python -m scripts.evaluate_chat reset`. A bateria `reserva` tem 20 perguntas separadas. Compare a primeira medição com as repetições no [relatório](../reports/validacao.md#auditoria).
 
 A bateria `live` usa a FastAPI no próprio processo, o classificador salvo, o FAISS e a API real do modelo. A saída mostra IDs, páginas, decisões e contagens. Para repetir a chamada pelo servidor com o corpo do exemplo anterior, use `Invoke-RestMethod "$api/chat" -Method Post -ContentType "application/json" -Body $body`.
 
